@@ -1,17 +1,17 @@
 :host {
   --gd-max-width: 1240px;
   --gd-gutter: clamp(16px, 4vw, 48px);
-  --gd-shadow-card: none;
-  --gd-shadow-soft: none;
 }
 
 .page-shell {
   --section-scroll-offset: 0px;
-  --showcase: #eaf0f6;
+  --glass-tint: rgba(233, 242, 252, .45);
+  --glass-surface: linear-gradient(155deg, rgba(255, 255, 255, .86) 0%, rgba(255, 255, 255, .56) 55%, var(--glass-tint) 100%);
+  --glass-filter: blur(18px) saturate(155%);
 }
 
 .trends-page {
-  --showcase: #e6f0ec;
+  --glass-tint: rgba(222, 241, 230, .45);
 }
 
 .topbar a:focus-visible,
@@ -130,7 +130,8 @@
   min-width: 0;
   padding: clamp(18px, 3vw, 36px);
   border-radius: 16px;
-  background: var(--showcase);
+  border: 1px solid rgba(255, 255, 255, .88);
+  box-shadow: inset 0 1px 0 #fff, var(--gd-shadow-soft);
 }
 
 .trends-gallery-intro h2 {
@@ -139,22 +140,8 @@
   font-weight: 400;
 }
 
-.trends-gallery-track swiper-slide {
-  border-radius: 10px;
-  box-shadow: none;
-}
-
-.trends-gallery-track swiper-slide.swiper-slide-active {
-  box-shadow: 0 8px 20px #1c34491a;
-}
-
 .trends-gallery-caption {
   min-height: 0;
-}
-
-.trends-gallery-zoom,
-.trends-gallery-controls button {
-  box-shadow: none;
 }
 
 .gallery-direction {
@@ -180,42 +167,38 @@
   margin-top: 30px;
 }
 
-.hero-highlight,
-.hero-highlight-story,
-.development-update,
-.navigator-command-center {
-  border-color: var(--gd-line);
-  border-radius: 10px;
-  background: #f5f7f9;
-  box-shadow: none;
-}
-
 .hero-highlight {
   font-size: .875rem;
 }
 
-.hero-highlight::before,
-.hero-highlight-story::after {
-  content: none;
+.page-shell .pricing {
+  background: rgba(255, 255, 255, .27);
 }
 
-.hero-highlight:hover,
-.hero-highlight:focus-visible,
-.hero-highlight-selected {
-  border-color: var(--gd-blue);
+.page-shell :is(
+  .site-header, .hero-visual, .hero-highlight, .hero-highlight-story,
+  .development-update, .navigator-command-center, .price-card, .known-issues-card,
+  .feedback-card, .homebrew-card, .commit-feed, .preview-card, .feature-cluster,
+  .faq-item, .roadmap-card, .improvement-grid article, .quick-strip-item,
+  .trends-reference-card, .trends-gallery-track swiper-slide
+) {
+  background: var(--glass-surface);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+}
+
+:host ::ng-deep :is(.prime-workflow, .navigator-command-center) .p-card {
+  background: var(--glass-surface);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+}
+
+.page-shell .site-header {
+  box-shadow: 0 8px 26px rgba(13, 31, 74, .11), inset 0 1px 0 #fff;
+}
+
+.page-shell .hero-highlight-selected {
   background: var(--gd-blue-soft);
-  box-shadow: none;
-}
-
-.page-shell .pricing,
-.page-shell .footer {
-  background: #f5f7f9;
-}
-
-.page-shell :is(.price-card, .commit-feed, .preview-card, .feature-cluster, .faq-item, .roadmap-card) {
-  border-color: var(--gd-line);
-  border-radius: 10px;
-  box-shadow: none;
 }
 
 .page-shell .section-kicker {

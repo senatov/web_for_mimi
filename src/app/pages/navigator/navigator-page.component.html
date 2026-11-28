@@ -117,48 +117,171 @@
                         </div>
                     </div>
                 </section>
+            </div>
+        </section>
 
-                <!--suppress HtmlUnknownTag -->
-                <p-galleria
-                        [visible]="heroGalleryVisible"
-                        (visibleChange)="onHeroGalleryVisibleChange($event)"
-                        [value]="heroGalleryImages"
-                        [(activeIndex)]="heroGalleryActiveIndex"
-                        (activeIndexChange)="onHeroGalleryActiveIndexChange($event)"
-                        [fullScreen]="true"
-                        [showItemNavigators]="true"
-                        [showItemNavigatorsOnHover]="false"
-                        [showThumbnailNavigators]="true"
-                        [showThumbnails]="true"
-                        [showIndicators]="false"
-                        [circular]="true"
-                        [numVisible]="5"
-                        [responsiveOptions]="galleryResponsiveOptions"
-                        [containerStyle]="{ 'max-width': '100vw' }">
-                    <ng-template #itempreviousicon><span aria-hidden="true">‹</span><span class="gallery-control-label">Previous screenshot</span></ng-template>
-                    <ng-template #itemnexticon><span aria-hidden="true">›</span><span class="gallery-control-label">Next screenshot</span></ng-template>
-                    <ng-template #item let-item>
-                        <div class="gallery-popup-frame">
-                            <img [src]="item.itemImageSrc"
-                                 [alt]="item.alt"
-                                 [attr.width]="item.width"
-                                 [attr.height]="item.height"
-                                 class="gallery-popup-image"
-                                 [style.max-width]="'min(94vw, ' + (item.width / displayPixelRatio) + 'px)'">
-                            <div class="gallery-popup-meta">
-                                <span class="gallery-popup-counter">{{ heroGalleryDialogProgressLabel }}</span>
-                                <span class="gallery-popup-title">{{ item.title }}</span>
-                                <span class="gallery-popup-dimensions">{{ item.width }} × {{ item.height }} px</span>
-                                <button type="button" class="button button-secondary" (click)="openGalleryDetail()">Zoom &amp; inspect</button>
-                            </div>
+        <section class="pricing" id="download" aria-labelledby="navigator-release-section-title">
+            <div class="release-section-header">
+                <div class="section-kicker">Release Centre</div>
+                <h2 id="navigator-release-section-title">Download, install, and inspect the latest build</h2>
+            </div>
+            <div class="release-panel">
+                <section class="commit-feed" aria-label="Latest commits and release changes">
+                    <div class="commit-feed-scroller" aria-label="Recent MiMiNavigator commits and latest release changes">
+                        <h3 class="release-feed-title">Development activity</h3>
+                        <p class="release-feed-note">Recent commits may include changes not yet included in the downloadable release.</p>
+                        <div class="commit-list" role="list" aria-label="Recent MiMiNavigator commits">
+                            @if (recentCommits.length > 0) {
+                                <a *ngFor="let commit of recentCommits; trackBy: trackRecentCommit"
+                                   class="commit-item"
+                                   [href]="commit.url"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   [attr.aria-label]="'Open commit ' + commit.shortHash + ' on GitHub'"
+                                   [attr.title]="commit.message">
+                                    <span class="commit-time">{{ commit.time }}</span>
+                                    <span class="commit-message">{{ commit.message }}</span>
+                                </a>
+                            } @else {
+                                <div class="commit-feed-empty">
+                                    Unable to load recent commits.
+                                </div>
+                            }
                         </div>
-                    </ng-template>
-                    <ng-template #thumbnail let-item>
-                        <img [src]="item.thumbnailImageSrc"
-                             alt="" [attr.width]="item.width" [attr.height]="item.height" loading="lazy"
-                             class="gallery-popup-thumbnail">
-                    </ng-template>
-                </p-galleria>
+                        @if (releaseNoteSections.length > 0) {
+                            <div class="release-notes-inline" aria-label="Latest release changes">
+                                <h3 class="release-feed-title">Release notes · {{ latestVersion }}</h3>
+                                <section *ngFor="let section of releaseNoteSections; trackBy: trackReleaseNoteSection"
+                                         class="release-note-section">
+                                    <h3>{{ section.title }}</h3>
+                                    <ul>
+                                        <li *ngFor="let item of section.items; trackBy: trackReleaseNoteItem">{{ item }}</li>
+                                    </ul>
+                                </section>
+                            </div>
+                        } @else {
+                            <div class="commit-feed-empty">
+                                @if (releaseNotesLoading) {
+                                    Release changes are loading.
+                                } @else {
+                                    Release notes are unavailable here.
+                                    <a [href]="latestReleaseUrl" target="_blank" rel="noopener noreferrer">See releases on GitHub</a>.
+                                }
+                            </div>
+                        }
+                    </div>
+                </section>
+            </div>
+
+            <div class="pricing-card-column">
+                <div class="price-card">
+                    <div class="download-release-heading">
+                        <h2 [innerHTML]="highlightKeywordsHtml(latestReleaseHeadline)"></h2>
+                        <p [innerHTML]="highlightKeywordsHtml(latestReleaseSummary)"></p>
+                    </div>
+                    <div class="price-meta">
+                        <p class="price-copy"><span class="price-label">Version</span> <strong>{{ latestVersion }}</strong></p>
+                        <p class="price-copy"><span class="price-label">Released</span> <span class="price-value"><span class="price-file-date">{{ latestReleaseDate }}</span><span class="price-release-age">{{ latestReleaseAge }}</span></span></p>
+                        <p class="price-copy"><span class="price-label">DMG updated</span> <span class="price-value"><span data-seo-dynamic
+                                class="price-file-date">{{ latestDmgFileDate }}</span>@if (latestDmgReleaseNote) { <small class="price-release-note">{{ latestDmgReleaseNote }}</small>}@if (latestDmgFileAge) { <span class="price-release-age">{{ latestDmgFileAge }}</span>}</span></p>
+                        <p class="price-copy price-copy-platform">Signed and notarized DMG for Apple silicon and <span>{{ minimumMacOSVersion }}</span> or newer.</p>
+                    </div>
+                    <div class="download-direct-label">Download directly</div>
+                    @if (!isMobileDevice) {
+                        <a class="button button-primary button-block dmg-download-button" [href]="latestDmgUrl" target="_blank" rel="noopener noreferrer"
+                           [attr.aria-label]="'Download MiMiNavigator DMG for ' + minimumMacOSVersion + ' or newer'"
+                           (click)="trackDownloadClick('pricing')">
+                            <span class="download-platform-badge" aria-hidden="true">
+                                <span class="download-platform-icon">&#63743;</span>
+                                <span class="download-platform-os">{{ minimumMacOSVersion }}</span>
+                            </span>
+                            <span>Download DMG</span>
+                        </a>
+                    } @else {
+                        <p class="mobile-download-hint">Open this page on a Mac to download.</p>
+                    }
+                    <div class="download-pitch">
+                        <h2>Free, open-source, native macOS software</h2>
+                        <p>{{ downloadPitchText }}</p>
+                    </div>
+                    <p class="price-copy release-card-link">
+                        <a [href]="latestReleaseUrl" target="_blank" rel="noopener noreferrer">Open this release on GitHub</a>
+                    </p>
+                    <p class="price-copy release-card-link">
+                        <a [href]="releasesPageUrl" target="_blank" rel="noopener noreferrer"
+                           (click)="trackReleasesClick('pricing')">Browse all releases</a>
+                    </p>
+                </div>
+
+                <aside class="known-issues-card" aria-labelledby="known-issues-title">
+                    <div class="known-issues-copy">
+                        <span class="known-issues-kicker">Before you install</span>
+                        <h2 id="known-issues-title">Known issues and fixes</h2>
+                        <p>Review reported limitations, resolved problems, and the improvements already applied.</p>
+                    </div>
+                    <a class="button known-issues-button"
+                       href="https://miminavi.blogspot.com/2026/05/blog-post.html"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Read about known MiMiNavigator issues and fixes">
+                        <span class="material-icons-outlined" aria-hidden="true">fact_check</span>
+                        <span>Known Issues &amp; Fixes</span>
+                        <span class="material-icons-outlined known-issues-arrow" aria-hidden="true">open_in_new</span>
+                    </a>
+                </aside>
+
+                <aside class="feedback-card" aria-labelledby="feedback-title">
+                    <div>
+                        <span class="feedback-kicker">Help improve MiMiNavigator</span>
+                        <h2 id="feedback-title">Found a bug or have a suggestion?</h2>
+                        <p>Please share it in the comments or send me an email. I read every report and idea with care, and appreciate your help.</p>
+                    </div>
+                    <div class="feedback-links">
+                        <a href="https://miminavi.blogspot.com/2026/05/blog-post.html#comments"
+                           target="_blank" rel="noopener noreferrer">Leave a comment</a>
+                        <a href="mailto:javaentwickler@gmail.com">javaentwickler@gmail.com</a>
+                    </div>
+                </aside>
+
+                <section class="homebrew-card" aria-labelledby="homebrew-title">
+                    <div class="homebrew-card-heading">
+                        <span class="homebrew-kicker">Command line</span>
+                        <h2 id="homebrew-title">Install MiMiNavigator with Homebrew</h2>
+                        <p>One command installs the current Homebrew release on your Mac.</p>
+                    </div>
+                    <div class="homebrew-step">
+                        <span class="homebrew-step-number" aria-hidden="true">1</span>
+                        <div class="homebrew-step-content">
+                            <h3>Copy and run the installer</h3>
+                            <div class="homebrew-command">
+                                <div class="homebrew-terminal-bar" aria-hidden="true">
+                                    <span class="homebrew-terminal-dots"><i></i><i></i><i></i></span>
+                                    <span>Terminal</span>
+                                </div>
+                                <div class="homebrew-terminal-body">
+                                    <pre aria-label="Homebrew installation command"><code><span class="homebrew-prompt" aria-hidden="true">$ </span>{{ homebrewInstallCommand }}</code></pre>
+                                    <button type="button"
+                                            class="homebrew-copy-button"
+                                            [class.homebrew-copy-button-copied]="homebrewCopied"
+                                            [attr.aria-label]="homebrewCopied ? 'Homebrew command copied' : 'Copy Homebrew installation command'"
+                                            [attr.title]="homebrewCopied ? 'Copied' : 'Copy command'"
+                                            (click)="copyHomebrewCommands()">
+                                        <span class="material-icons-outlined" aria-hidden="true">{{ homebrewCopied ? 'check' : 'content_copy' }}</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <span class="homebrew-copy-status" role="status" aria-live="polite">{{ homebrewCopyStatus }}</span>
+                        </div>
+                    </div>
+                    <div class="homebrew-step">
+                        <span class="homebrew-step-number" aria-hidden="true">2</span>
+                        <div class="homebrew-step-content">
+                            <h3>Open MiMiNavigator</h3>
+                            <p>Launch it from Applications. The installer updates the app only when the Homebrew release is newer than the installed copy.</p>
+                        </div>
+                    </div>
+                    <p class="homebrew-requirement">Requires <a href="https://brew.sh/" target="_blank" rel="noopener noreferrer">Homebrew</a> and an Apple silicon Mac running {{ minimumMacOSVersion }} or newer for the current Homebrew release.</p>
+                </section>
             </div>
         </section>
 
@@ -328,171 +451,6 @@
             </div>
         </section>
 
-        <section class="pricing" id="download" aria-labelledby="navigator-release-section-title">
-            <div class="release-section-header">
-                <div class="section-kicker">Release center</div>
-                <h2 id="navigator-release-section-title">Download, install, and inspect the latest build</h2>
-            </div>
-            <div class="release-panel">
-                <section class="commit-feed" aria-label="Latest commits and release changes">
-                    <div class="commit-feed-scroller" aria-label="Recent MiMiNavigator commits and latest release changes">
-                        <h3 class="release-feed-title">Development activity</h3>
-                        <p class="release-feed-note">Recent commits may include changes not yet included in the downloadable release.</p>
-                        <div class="commit-list" role="list" aria-label="Recent MiMiNavigator commits">
-                            @if (recentCommits.length > 0) {
-                                <a *ngFor="let commit of recentCommits; trackBy: trackRecentCommit"
-                                   class="commit-item"
-                                   [href]="commit.url"
-                                   target="_blank"
-                                   rel="noopener noreferrer"
-                                   [attr.aria-label]="'Open commit ' + commit.shortHash + ' on GitHub'"
-                                   [attr.title]="commit.message">
-                                    <span class="commit-time">{{ commit.time }}</span>
-                                    <span class="commit-message">{{ commit.message }}</span>
-                                </a>
-                            } @else {
-                                <div class="commit-feed-empty">
-                                    Unable to load recent commits.
-                                </div>
-                            }
-                        </div>
-                        @if (releaseNoteSections.length > 0) {
-                            <div class="release-notes-inline" aria-label="Latest release changes">
-                                <h3 class="release-feed-title">Release notes · {{ latestVersion }}</h3>
-                                <section *ngFor="let section of releaseNoteSections; trackBy: trackReleaseNoteSection"
-                                         class="release-note-section">
-                                    <h3>{{ section.title }}</h3>
-                                    <ul>
-                                        <li *ngFor="let item of section.items; trackBy: trackReleaseNoteItem">{{ item }}</li>
-                                    </ul>
-                                </section>
-                            </div>
-                        } @else {
-                            <div class="commit-feed-empty">
-                                @if (releaseNotesLoading) {
-                                    Release changes are loading.
-                                } @else {
-                                    Release notes are unavailable here.
-                                    <a [href]="latestReleaseUrl" target="_blank" rel="noopener noreferrer">See releases on GitHub</a>.
-                                }
-                            </div>
-                        }
-                    </div>
-                </section>
-            </div>
-
-            <div class="pricing-card-column">
-                <div class="price-card">
-                    <div class="download-release-heading">
-                        <h2 [innerHTML]="highlightKeywordsHtml(latestReleaseHeadline)"></h2>
-                        <p [innerHTML]="highlightKeywordsHtml(latestReleaseSummary)"></p>
-                    </div>
-                    <div class="price-meta">
-                        <p class="price-copy"><span class="price-label">Version</span> <strong>{{ latestVersion }}</strong></p>
-                        <p class="price-copy"><span class="price-label">Released</span> <span class="price-value"><span class="price-file-date">{{ latestReleaseDate }}</span><span class="price-release-age">{{ latestReleaseAge }}</span></span></p>
-                        <p class="price-copy"><span class="price-label">DMG updated</span> <span class="price-value"><span data-seo-dynamic
-                                class="price-file-date">{{ latestDmgFileDate }}</span>@if (latestDmgReleaseNote) { <small class="price-release-note">{{ latestDmgReleaseNote }}</small>}@if (latestDmgFileAge) { <span class="price-release-age">{{ latestDmgFileAge }}</span>}</span></p>
-                        <p class="price-copy price-copy-platform">Signed and notarized DMG for Apple silicon and <span>{{ minimumMacOSVersion }}</span> or newer.</p>
-                    </div>
-                    <div class="download-direct-label">Download directly</div>
-                    @if (!isMobileDevice) {
-                        <a class="button button-primary button-block dmg-download-button" [href]="latestDmgUrl" target="_blank" rel="noopener noreferrer"
-                           [attr.aria-label]="'Download MiMiNavigator DMG for ' + minimumMacOSVersion + ' or newer'"
-                           (click)="trackDownloadClick('pricing')">
-                            <span class="download-platform-badge" aria-hidden="true">
-                                <span class="download-platform-icon">&#63743;</span>
-                                <span class="download-platform-os">{{ minimumMacOSVersion }}</span>
-                            </span>
-                            <span>Download DMG</span>
-                        </a>
-                    } @else {
-                        <p class="mobile-download-hint">Open this page on a Mac to download.</p>
-                    }
-                    <div class="download-pitch">
-                        <h2>Free, open-source, native macOS software</h2>
-                        <p>{{ downloadPitchText }}</p>
-                    </div>
-                    <p class="price-copy release-card-link">
-                        <a [href]="latestReleaseUrl" target="_blank" rel="noopener noreferrer">Open this release on GitHub</a>
-                    </p>
-                    <p class="price-copy release-card-link">
-                        <a [href]="releasesPageUrl" target="_blank" rel="noopener noreferrer"
-                           (click)="trackReleasesClick('pricing')">Browse all releases</a>
-                    </p>
-                </div>
-
-                <aside class="known-issues-card" aria-labelledby="known-issues-title">
-                    <div class="known-issues-copy">
-                        <span class="known-issues-kicker">Before you install</span>
-                        <h2 id="known-issues-title">Known issues and fixes</h2>
-                        <p>Review reported limitations, resolved problems, and the improvements already applied.</p>
-                    </div>
-                    <a class="button known-issues-button"
-                       href="https://miminavi.blogspot.com/2026/05/blog-post.html"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       aria-label="Read about known MiMiNavigator issues and fixes">
-                        <span class="material-icons-outlined" aria-hidden="true">fact_check</span>
-                        <span>Known Issues &amp; Fixes</span>
-                        <span class="material-icons-outlined known-issues-arrow" aria-hidden="true">open_in_new</span>
-                    </a>
-                </aside>
-
-                <aside class="feedback-card" aria-labelledby="feedback-title">
-                    <div>
-                        <span class="feedback-kicker">Help improve MiMiNavigator</span>
-                        <h2 id="feedback-title">Found a bug or have a suggestion?</h2>
-                        <p>Please share it in the comments or send me an email. I read every report and idea with care, and appreciate your help.</p>
-                    </div>
-                    <div class="feedback-links">
-                        <a href="https://miminavi.blogspot.com/2026/05/blog-post.html#comments"
-                           target="_blank" rel="noopener noreferrer">Leave a comment</a>
-                        <a href="mailto:javaentwickler@gmail.com">javaentwickler@gmail.com</a>
-                    </div>
-                </aside>
-
-                <section class="homebrew-card" aria-labelledby="homebrew-title">
-                    <div class="homebrew-card-heading">
-                        <span class="homebrew-kicker">Command line</span>
-                        <h2 id="homebrew-title">Install MiMiNavigator with Homebrew</h2>
-                        <p>One command installs the current Homebrew release on your Mac.</p>
-                    </div>
-                    <div class="homebrew-step">
-                        <span class="homebrew-step-number" aria-hidden="true">1</span>
-                        <div class="homebrew-step-content">
-                            <h3>Copy and run the installer</h3>
-                            <div class="homebrew-command">
-                                <div class="homebrew-terminal-bar" aria-hidden="true">
-                                    <span class="homebrew-terminal-dots"><i></i><i></i><i></i></span>
-                                    <span>Terminal</span>
-                                </div>
-                                <div class="homebrew-terminal-body">
-                                    <pre aria-label="Homebrew installation command"><code><span class="homebrew-prompt" aria-hidden="true">$ </span>{{ homebrewInstallCommand }}</code></pre>
-                                    <button type="button"
-                                            class="homebrew-copy-button"
-                                            [class.homebrew-copy-button-copied]="homebrewCopied"
-                                            [attr.aria-label]="homebrewCopied ? 'Homebrew command copied' : 'Copy Homebrew installation command'"
-                                            [attr.title]="homebrewCopied ? 'Copied' : 'Copy command'"
-                                            (click)="copyHomebrewCommands()">
-                                        <span class="material-icons-outlined" aria-hidden="true">{{ homebrewCopied ? 'check' : 'content_copy' }}</span>
-                                    </button>
-                                </div>
-                            </div>
-                            <span class="homebrew-copy-status" role="status" aria-live="polite">{{ homebrewCopyStatus }}</span>
-                        </div>
-                    </div>
-                    <div class="homebrew-step">
-                        <span class="homebrew-step-number" aria-hidden="true">2</span>
-                        <div class="homebrew-step-content">
-                            <h3>Open MiMiNavigator</h3>
-                            <p>Launch it from Applications. The installer updates the app only when the Homebrew release is newer than the installed copy.</p>
-                        </div>
-                    </div>
-                    <p class="homebrew-requirement">Requires <a href="https://brew.sh/" target="_blank" rel="noopener noreferrer">Homebrew</a> and an Apple silicon Mac running {{ minimumMacOSVersion }} or newer for the current Homebrew release.</p>
-                </section>
-            </div>
-        </section>
-
         <section class="details" id="gallery-details">
             <div class="details-copy">
                 <div class="section-kicker">Screenshots</div>
@@ -658,6 +616,48 @@
             </a>
         </section>
     </main>
+
+    <!--suppress HtmlUnknownTag -->
+    <p-galleria
+            [visible]="heroGalleryVisible"
+            (visibleChange)="onHeroGalleryVisibleChange($event)"
+            [value]="heroGalleryImages"
+            [(activeIndex)]="heroGalleryActiveIndex"
+            (activeIndexChange)="onHeroGalleryActiveIndexChange($event)"
+            [fullScreen]="true"
+            [showItemNavigators]="true"
+            [showItemNavigatorsOnHover]="false"
+            [showThumbnailNavigators]="true"
+            [showThumbnails]="true"
+            [showIndicators]="false"
+            [circular]="true"
+            [numVisible]="5"
+            [responsiveOptions]="galleryResponsiveOptions"
+            [containerStyle]="{ 'max-width': '100vw' }">
+        <ng-template #itempreviousicon><span aria-hidden="true">‹</span><span class="gallery-control-label">Previous screenshot</span></ng-template>
+        <ng-template #itemnexticon><span aria-hidden="true">›</span><span class="gallery-control-label">Next screenshot</span></ng-template>
+        <ng-template #item let-item>
+            <div class="gallery-popup-frame">
+                <img [src]="item.itemImageSrc"
+                     [alt]="item.alt"
+                     [attr.width]="item.width"
+                     [attr.height]="item.height"
+                     class="gallery-popup-image"
+                     [style.max-width]="'min(94vw, ' + (item.width / displayPixelRatio) + 'px)'">
+                <div class="gallery-popup-meta">
+                    <span class="gallery-popup-counter">{{ heroGalleryDialogProgressLabel }}</span>
+                    <span class="gallery-popup-title">{{ item.title }}</span>
+                    <span class="gallery-popup-dimensions">{{ item.width }} × {{ item.height }} px</span>
+                    <button type="button" class="button button-secondary" (click)="openGalleryDetail()">Zoom &amp; inspect</button>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template #thumbnail let-item>
+            <img [src]="item.thumbnailImageSrc"
+                 alt="" [attr.width]="item.width" [attr.height]="item.height" loading="lazy"
+                 class="gallery-popup-thumbnail">
+        </ng-template>
+    </p-galleria>
 
     <footer class="footer">
         <a class="brand footer-brand brand-logo-link" [routerLink]="['/']" fragment="top" aria-label="MiMiNavigator home">
