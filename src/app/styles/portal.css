@@ -102,8 +102,7 @@
 }
 
 .page-shell .button::after,
-.page-shell .dmg-download-button::before,
-.hero-actions .whats-new-button-icon {
+.page-shell .dmg-download-button::before {
   display: none;
 }
 
@@ -181,7 +180,7 @@
   .site-header, .hero-visual, .hero-summary, .hero-note, .hero-highlight,
   .development-update, .navigator-command-center, .price-card, .known-issues-card,
   .feedback-card, .homebrew-card, .commit-feed, .preview-card, .feature-cluster,
-  .faq-item, .roadmap-card, .improvement-grid article, .quick-strip-item,
+  .faq-item, .roadmap-card, .improvement-grid article,
   .trends-reference-card, .linkedin-card, .trends-gallery-track swiper-slide
 ) {
   background: var(--glass-surface);
@@ -225,11 +224,6 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-}
-
-.footer .brand-logo-gloss,
-.footer .brand-subtitle {
-  display: none;
 }
 
 @media (max-width: 850px) {

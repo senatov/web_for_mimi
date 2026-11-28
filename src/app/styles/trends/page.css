@@ -27,7 +27,6 @@
 .trends-hero-gallery { min-width: 0; width: 100%; }
 .trends-gallery-intro { margin: 0 0 10px; }
 .trends-gallery-intro h2 { margin: 4px 0 2px; color: var(--gd-ink); font-family: var(--gd-font-display), sans-serif; font-size: 22px; font-weight: 560; }
-.trends-gallery-intro p { margin: 0; color: var(--gd-ink-soft); font-size: 13px; line-height: 1.5; }
 
 .trends-page #features,
 .trends-page #download,
@@ -73,8 +72,7 @@
 
 .trends-reference-card h3 { margin: 0 0 5px; color: var(--gd-ink); font-size: 16px; }
 .trends-reference-card p { margin: 0 0 10px; color: var(--gd-ink-soft); font-size: 13px; line-height: 1.5; }
-.trends-reference-card a, .trends-reference-note a { color: var(--gd-blue-dark); font-size: 13px; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.trends-reference-note { margin: 18px 0 0; color: var(--gd-ink-soft); font-size: 13px; line-height: 1.5; }
+.trends-reference-card a { color: var(--gd-blue-dark); font-size: 13px; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
 .trends-prototype-notice {
   max-width: calc(var(--gd-max-width) - var(--gd-gutter) - var(--gd-gutter));

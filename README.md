@@ -70,4 +70,4 @@ GitHub will then call the private Deploy Hook URL when release state changes. Ve
 
 ## Deployment checks
 
-Run `npm run build` followed by `node scripts/render-static-routes.mjs` to validate the production bundle and route-specific static metadata. Before publishing, inspect `/` and `/mimitrendsios` at desktop and mobile widths, test screenshot zoom, and confirm the download link against the GitHub release.
+Run `npm run build:production` to validate the production bundle and route-specific static metadata. Before publishing, inspect `/` and `/mimitrendsios` at desktop and mobile widths, test screenshot zoom, and confirm the download link against the GitHub release.

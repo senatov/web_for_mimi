@@ -20,4 +20,4 @@ jobs:
           ref: ${{ github.event.deployment.sha }}
 
       - name: Notify IndexNow
-        run: node scripts/notify-indexnow.mjs
+        run: npm run notify:indexnow

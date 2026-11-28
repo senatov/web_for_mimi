@@ -2,10 +2,11 @@
   "name": "web-for-mimi",
   "version": "0.1.5",
   "private": true,
-  "description": "Angular landing page for MiMiNavigator inspired by Fork.",
+  "description": "Product portal for MiMiNavigator and mimiTrendsIOS.",
   "scripts": {
     "start": "ng serve",
     "build": "ng build",
+    "build:production": "npm run build && node scripts/render-static-routes.mjs",
     "watch": "ng build --watch --configuration development",
     "notify:indexnow": "node scripts/notify-indexnow.mjs"
   },
@@ -30,7 +31,6 @@
     "@angular/build": "^22.2.7",
     "@angular/cli": "^22.2.7",
     "@angular/compiler-cli": "^22.2.6",
-    "tar": "^7.5.13",
     "typescript": "^6.0.3",
     "vercel": "^65.16.0"
   }

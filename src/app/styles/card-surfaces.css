@@ -7,12 +7,7 @@
   background: transparent;
 }
 
-.quick-strip {
-  gap: 12px;
-}
-
 .improvement-grid article,
-.quick-strip .quick-strip-item,
 .feature-cluster,
 .preview-card,
 .faq-item,

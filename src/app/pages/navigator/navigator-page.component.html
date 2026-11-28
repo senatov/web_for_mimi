@@ -28,10 +28,7 @@
                                     class="button button-secondary"
                                     aria-label="Show what changed in the latest release"
                                     (click)="releasePopover.toggle($event)">
-                                <span class="whats-new-button-icon" aria-hidden="true">
-                                    <span class="whats-new-spark"></span>
-                                </span>
-                                <span>What's new</span>
+                                What's new
                             </button>
                         } @else {
                             <span class="mobile-download-hint">Open this page on a Mac to download.</span>
@@ -670,7 +667,6 @@
         <a class="brand footer-brand brand-logo-link" [routerLink]="['/']" fragment="top" aria-label="MiMiNavigator home">
             <span class="brand-logo-shell brand-logo-shell-footer">
                 <img class="brand-logo-image" src="/images/navigator/appstore.png" alt="MiMiNavigator logo" width="1024" height="1024">
-                <span class="brand-logo-gloss" aria-hidden="true"></span>
             </span>
             <span class="brand-text">MiMiNavigator</span>
         </a>
