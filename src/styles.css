@@ -2,24 +2,24 @@
 
 :root {
     color-scheme: light;
-    --gd-font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-    --gd-font-text: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-    --gd-blue: #426f9f;
-    --gd-blue-dark: #183f6f;
-    --gd-blue-soft: #e8f0fe;
+    --gd-font-display: system-ui, "Helvetica Neue", sans-serif;
+    --gd-font-text: system-ui, "Helvetica Neue", sans-serif;
+    --gd-blue: #254f79;
+    --gd-blue-dark: #24486a;
+    --gd-blue-soft: #edf2f6;
     --gd-teal: #0f766e;
     --gd-ink: #15171a;
     --gd-ink-soft: #2f3640;
     --gd-green: #1e8e3e;
     --gd-red: #d93025;
     --gd-yellow: #f9ab00;
-    --gd-grey-900: #414d72;
+    --gd-grey-900: #353e48;
     --gd-grey-700: #3c4043;
     --gd-grey-500: #5f6368;
     --gd-grey-300: #dadce0;
     --gd-grey-100: #f1f3f4;
     --gd-grey-50: #f8f9fa;
-    --gd-page-bg: #f7f4ee;
+    --gd-page-bg: #ffffff;
     --gd-surface: #ffffff;
     --gd-surface-raised: #ffffff;
     --gd-line: rgba(13, 31, 74, 0.14);
@@ -43,18 +43,17 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 90px;
+    scroll-padding-top: 76px;
 }
 
-@media (max-width: 760px) {
-    html { scroll-padding-top: 180px; }
+@media (max-width: 850px) {
+    html { scroll-padding-top: 112px; }
 }
 
 body {
     margin: 0;
     min-width: 320px;
-    background: radial-gradient(circle at 50% -160px, rgba(66, 111, 159, 0.07), transparent 360px),
-    var(--gd-page-bg);
+    background: var(--gd-page-bg);
 }
 
 /* PrimeNG hero tooltips are appended to body, so their speech-bubble skin must be global. */
@@ -70,7 +69,7 @@ body {
     padding: 8px 11px;
     border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 13px 13px 13px 5px;
-    background: #183f6f;
+    background: #24486a;
     color: #fff;
     font-family: var(--gd-font-text), sans-serif;
     font-size: 11.5px;
@@ -82,8 +81,8 @@ body {
 }
 
 .hero-speech-tooltip.p-tooltip-top .p-tooltip-arrow {
-    border-top-color: #183f6f;
-    border-bottom-color: #183f6f;
+    border-top-color: #24486a;
+    border-bottom-color: #24486a;
 }
 
 @keyframes heroSpeechBubbleIn {

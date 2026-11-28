@@ -8,13 +8,8 @@ import {RouterLink, RouterLinkActive} from '@angular/router';
         <nav aria-label="MiMi projects">
             @for (project of projects; track project.path) {
                 <a [routerLink]="project.path" routerLinkActive="active"
-                   [routerLinkActiveOptions]="matchProject" ariaCurrentWhenActive="page"
-                   [class.trends]="project.path === '/mimitrendsios'">
-                    <img [src]="project.icon" alt="" width="32" height="32">
-                    <span class="project-copy">
-                        <strong>{{ project.name }}</strong>
-                        <span>{{ project.kind }}</span>
-                    </span>
+                   [routerLinkActiveOptions]="matchProject" ariaCurrentWhenActive="page">
+                    {{ project.name }}
                 </a>
             }
         </nav>
@@ -24,8 +19,8 @@ import {RouterLink, RouterLinkActive} from '@angular/router';
 })
 export class ProjectSwitcherComponent {
     protected readonly projects = [
-        {path: '/', name: 'MiMiNavigator', kind: 'File manager', icon: '/images/navigator/appstore.png'},
-        {path: '/mimitrendsios', name: 'mimiTrendsIOS', kind: 'Market radar', icon: '/images/trends/AppIcon-1024.png'}
+        {path: '/', name: 'MiMiNavigator'},
+        {path: '/mimitrendsios', name: 'mimiTrendsIOS'}
     ] as const;
 
     protected readonly matchProject = {

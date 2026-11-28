@@ -46,7 +46,7 @@ type AnalyticsEventName =
         imports: [SeoKeywordHighlightDirective, CommonModule, MatDialogModule, GalleriaModule, PopoverModule, CardModule, DividerModule, TagModule, RouterLink, ProjectSwitcherComponent],
         schemas: [CUSTOM_ELEMENTS_SCHEMA],
         templateUrl: './navigator-page.component.html',
-        styleUrls: ['../../styles/app.css', '../../styles/trends/page.css', '../../styles/navigator/prime.css', '../../styles/navigator/gallery.css'],
+        styleUrls: ['../../styles/app.css', '../../styles/trends/page.css', '../../styles/navigator/prime.css', '../../styles/navigator/gallery.css', '../../styles/portal.css'],
         changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class NavigatorPageComponent implements OnInit, AfterViewInit, OnDestroy {

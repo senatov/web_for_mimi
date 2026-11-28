@@ -138,42 +138,6 @@
     --section-scroll-offset: 164px;
   }
 
-  .site-header {
-    padding: 0;
-  }
-
-  .topbar {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    padding: 12px min(16px, var(--gd-gutter));
-    gap: 10px;
-  }
-
-  .brand-subtitle {
-    display: none;
-  }
-
-  .topnav {
-    width: 100%;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    gap: 4px;
-    overflow-x: auto;
-    padding-bottom: 2px;
-    scrollbar-width: none;
-  }
-
-  .topnav::-webkit-scrollbar {
-    display: none;
-  }
-
-  .topnav a {
-    flex: 0 0 auto;
-    padding: 8px 10px;
-    font-size: 13px;
-  }
-
   .hero {
     padding: 34px var(--gd-gutter) 24px;
     gap: 24px;

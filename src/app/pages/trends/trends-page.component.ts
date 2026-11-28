@@ -31,7 +31,7 @@ register();
         imports: [CommonModule, RouterLink, SeoKeywordHighlightDirective, ProjectSwitcherComponent],
         schemas: [CUSTOM_ELEMENTS_SCHEMA],
         templateUrl: './trends-page.component.html',
-        styleUrls: ['../../styles/app.css', '../../styles/trends/page.css'],
+        styleUrls: ['../../styles/app.css', '../../styles/trends/page.css', '../../styles/portal.css'],
         encapsulation: ViewEncapsulation.None,
         changeDetection: ChangeDetectionStrategy.OnPush
 })

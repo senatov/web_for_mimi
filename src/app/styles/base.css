@@ -7,27 +7,6 @@
   box-sizing: border-box;
 }
 
-main {
-  display: flex;
-  flex-direction: column;
-}
-
-main > .mobile-banner {
-  order: -2;
-}
-
-main > .hero {
-  order: -1;
-}
-
-main > .pricing {
-  order: 0;
-}
-
-main > section:not(.hero):not(.pricing) {
-  order: 1;
-}
-
 .page-shell {
   --section-scroll-offset: 82px;
   position: relative;
@@ -37,19 +16,6 @@ main > section:not(.hero):not(.pricing) {
 
 .page-shell main > section[id] {
   scroll-margin-top: var(--section-scroll-offset);
-}
-
-.page-shell::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  background-image: url("../../../public/images/background_editor.jpeg");
-  background-repeat: repeat;
-  background-size: 1343px 335px;
-  background-position: center top;
-  opacity: 0.08;
-  pointer-events: none;
 }
 
 .page-shell > main,
