@@ -15,65 +15,67 @@
     <main id="top" appSeoKeywordHighlight>
         <section class="hero">
             <div class="hero-copy">
-                <p class="product-platform">Native file manager · macOS</p>
-                <h1>MiMiNavigator</h1>
-                <p class="hero-lede">Two panels. One focused workspace.</p>
+                <div class="hero-summary">
+                    <p class="product-platform">Native file manager · macOS</p>
+                    <h1>MiMiNavigator</h1>
+                    <p class="hero-lede">Two panels. One focused workspace.</p>
+
+                    <div class="hero-actions">
+                        @if (!isMobileDevice) {
+                            <a class="button button-primary" [href]="latestDmgUrl" target="_blank" rel="noopener noreferrer"
+                               (click)="trackDownloadClick('hero')">Download for Mac</a>
+                            <button type="button"
+                                    class="button button-secondary"
+                                    aria-label="Show what changed in the latest release"
+                                    (click)="releasePopover.toggle($event)">
+                                <span class="whats-new-button-icon" aria-hidden="true">
+                                    <span class="whats-new-spark"></span>
+                                </span>
+                                <span>What's new</span>
+                            </button>
+                        } @else {
+                            <span class="mobile-download-hint">Open this page on a Mac to download.</span>
+                        }
+                        <a class="button button-secondary" [routerLink]="['/']" fragment="preview">View screenshots</a>
+                    </div>
+                    @if (!isMobileDevice) {
+                        <p class="hero-download-note">Signed DMG · {{ minimumMacOSVersion }}+ · Free</p>
+                    }
+
+                    <!--suppress HtmlUnknownTag -->
+                    <p-popover #releasePopover styleClass="release-popover-panel" aria-label="Latest release highlights">
+                        <div class="release-popover-content">
+                            <div class="release-popover-header">
+                                <span>Latest release</span>
+                                <strong>{{ latestVersion }}</strong>
+                            </div>
+
+                            <p [innerHTML]="highlightKeywordsHtml(latestReleaseSummary)"></p>
+
+                            @if (releaseNoteSections.length > 0) {
+                                <div class="release-popover-sections">
+                                    <section *ngFor="let section of releaseNoteSections | slice:0:1; trackBy: trackReleaseNoteSection">
+                                        <h3>{{ section.title }}</h3>
+                                        <ul>
+                                            <li *ngFor="let item of section.items | slice:0:4; trackBy: trackReleaseNoteItem">{{ item }}</li>
+                                        </ul>
+                                    </section>
+                                </div>
+                            } @else {
+                                <div class="release-popover-loading">Release highlights are loading.</div>
+                            }
+
+                            <div class="release-popover-actions">
+                                <a [routerLink]="['/']" fragment="download" (click)="releasePopover.hide()">Full release notes</a>
+                            </div>
+                        </div>
+                    </p-popover>
+                </div>
+
                 <p class="hero-note">
                     Browse two folders side by side, find and rename files, open archives, and work with remote servers
                     in one Commander-style workspace.
                 </p>
-
-                <div class="hero-actions">
-                    @if (!isMobileDevice) {
-                        <a class="button button-primary" [href]="latestDmgUrl" target="_blank" rel="noopener noreferrer"
-                           (click)="trackDownloadClick('hero')">Download for Mac</a>
-                        <button type="button"
-                                class="button button-secondary"
-                                aria-label="Show what changed in the latest release"
-                                (click)="releasePopover.toggle($event)">
-                            <span class="whats-new-button-icon" aria-hidden="true">
-                                <span class="whats-new-spark"></span>
-                            </span>
-                            <span>What's new</span>
-                        </button>
-                    } @else {
-                        <span class="mobile-download-hint">Open this page on a Mac to download.</span>
-                    }
-                    <a class="button button-secondary" [routerLink]="['/']" fragment="preview">View screenshots</a>
-                </div>
-                @if (!isMobileDevice) {
-                    <p class="hero-download-note">Signed DMG · {{ minimumMacOSVersion }}+ · Free</p>
-                }
-
-                <!--suppress HtmlUnknownTag -->
-                <p-popover #releasePopover styleClass="release-popover-panel" aria-label="Latest release highlights">
-                    <div class="release-popover-content">
-                        <div class="release-popover-header">
-                            <span>Latest release</span>
-                            <strong>{{ latestVersion }}</strong>
-                        </div>
-
-                        <p [innerHTML]="highlightKeywordsHtml(latestReleaseSummary)"></p>
-
-                        @if (releaseNoteSections.length > 0) {
-                            <div class="release-popover-sections">
-                                <section *ngFor="let section of releaseNoteSections | slice:0:1; trackBy: trackReleaseNoteSection">
-                                    <h3>{{ section.title }}</h3>
-                                    <ul>
-                                        <li *ngFor="let item of section.items | slice:0:4; trackBy: trackReleaseNoteItem">{{ item }}</li>
-                                    </ul>
-                                </section>
-                            </div>
-                        } @else {
-                            <div class="release-popover-loading">Release highlights are loading.</div>
-                        }
-
-                        <div class="release-popover-actions">
-                            <a [routerLink]="['/']" fragment="download" (click)="releasePopover.hide()">Full release notes</a>
-                        </div>
-                    </div>
-                </p-popover>
-
             </div>
 
             <div class="hero-visual" aria-label="MiMiNavigator screenshot gallery">
