@@ -292,36 +292,41 @@
         </aside>
 
         <div class="hero-highlights" aria-label="MiMiNavigator at a glance">
-            <section class="hero-highlight-group" aria-labelledby="hero-product-details-title">
-                <div class="hero-highlight-heading">
-                    <h2 id="hero-product-details-title">Product details</h2>
-                </div>
-                <ul class="hero-highlight-grid">
-                    @for (item of productDetailCards; track item.title) {
-                        <li><div class="hero-highlight hero-highlight-proof" [class.hero-highlight-selected]="selectedHighlight === item" role="button" tabindex="0" [attr.aria-expanded]="selectedHighlight === item" (click)="toggleHighlight(item)" (keydown)="onHighlightKeydown($event, item)"><span class="material-icons-outlined" aria-hidden="true">{{ item.icon }}</span>{{ item.title }}</div></li>
-                    }
-                </ul>
-            </section>
-
-            <section class="hero-highlight-group" aria-labelledby="hero-core-tools-title">
-                <div class="hero-highlight-heading">
-                    <h2 id="hero-core-tools-title">Core tools</h2>
-                </div>
-                <ul class="hero-highlight-grid">
-                    @for (item of coreToolCards; track item.title) {
-                        <li><div class="hero-highlight" [class.hero-highlight-selected]="selectedHighlight === item" role="button" tabindex="0" [attr.aria-expanded]="selectedHighlight === item" (click)="toggleHighlight(item)" (keydown)="onHighlightKeydown($event, item)"><span class="material-icons-outlined" aria-hidden="true">{{ item.icon }}</span>{{ item.title }}</div></li>
-                    }
-                </ul>
-            </section>
-            @if (selectedHighlight; as detail) {
-                <aside class="hero-highlight-story" aria-live="polite">
-                    <span class="hero-highlight-story-mascot" aria-hidden="true">{{ detail.emoji }}</span>
-                    <div class="hero-highlight-story-copy">
-                        <div class="hero-highlight-story-heading"><strong>{{ detail.title }}</strong><button type="button" aria-label="Close explanation" (click)="selectedHighlight = null">×</button></div>
-                        <p>{{ detail.description }}</p>
-                        <a [href]="detail.commitUrl" target="_blank" rel="noopener noreferrer">Why it works this way <span aria-hidden="true">↗</span></a>
+            @for (group of highlightGroups; track group.id) {
+                <section class="hero-highlight-group" [attr.aria-labelledby]="group.id">
+                    <div class="hero-highlight-heading">
+                        <h2 [id]="group.id">{{ group.title }}</h2>
                     </div>
-                </aside>
+                    <ul class="hero-highlight-grid">
+                        @for (item of group.cards; track item.title) {
+                            <li>
+                                <button #trigger type="button" class="hero-highlight"
+                                        [class.hero-highlight-proof]="group.proof"
+                                        [class.hero-highlight-selected]="bubble.overlayVisible()"
+                                        [attr.aria-expanded]="bubble.overlayVisible()"
+                                        aria-haspopup="dialog" (click)="bubble.toggle($event)">
+                                    <span class="material-icons-outlined" aria-hidden="true">{{ item.icon }}</span>
+                                    <span>{{ item.title }}</span>
+                                </button>
+
+                                <p-popover #bubble appendTo="body" styleClass="highlight-bubble" [ariaLabel]="item.title">
+                                    <div class="hero-highlight-story" (keydown.escape)="bubble.hide(); trigger.focus()">
+                                        <span class="hero-highlight-story-mascot" aria-hidden="true">{{ item.emoji }}</span>
+                                        <div class="hero-highlight-story-copy">
+                                            <div class="hero-highlight-story-heading">
+                                                <strong>{{ item.title }}</strong>
+                                                <button type="button" autofocus aria-label="Close explanation"
+                                                        (click)="bubble.hide(); trigger.focus()">×</button>
+                                            </div>
+                                            <p>{{ item.description }}</p>
+                                            <a [href]="item.commitUrl" target="_blank" rel="noopener noreferrer">Why it works this way</a>
+                                        </div>
+                                    </div>
+                                </p-popover>
+                            </li>
+                        }
+                    </ul>
+                </section>
             }
         </div>
 

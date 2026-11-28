@@ -25,7 +25,7 @@ import {ProjectSwitcherComponent} from '../../project-switcher.component';
 import {highlightKeywordsHtml, SeoKeywordHighlightDirective} from '../../seo-keyword-highlight.directive';
 import {PageMetadataService} from '../../page-metadata.service';
 import {navigatorMinimumMacOS} from '../../navigator-platform';
-import {coreToolCards, HighlightCard, productDetailCards} from './navigator-feature-cards';
+import {coreToolCards, productDetailCards} from './navigator-feature-cards';
 import {GalleryImageItem, navigatorGalleryImages, navigatorImageBasePath} from './navigator-gallery';
 import {createReleaseHeadline, extractReleaseNoteSections, extractReleaseSummary, ReleaseNoteSection} from './navigator-release-notes';
 import {register, SwiperContainer} from 'swiper/element/bundle';
@@ -77,9 +77,10 @@ export class NavigatorPageComponent implements OnInit, AfterViewInit, OnDestroy 
         private releaseAgeTimerId: number | null = null;
 
         protected recentCommits: RecentCommitViewModel[] = [];
-        protected selectedHighlight: HighlightCard | null = null;
-        protected readonly productDetailCards = productDetailCards;
-        protected readonly coreToolCards = coreToolCards;
+        protected readonly highlightGroups = [
+                {id: 'hero-product-details-title', title: 'Product details', cards: productDetailCards, proof: true},
+                {id: 'hero-core-tools-title', title: 'Core tools', cards: coreToolCards, proof: false}
+        ];
         protected releaseNotesLoading = true;
         protected releaseNoteSections: ReleaseNoteSection[] = [];
         protected heroGalleryVisible = false;
@@ -103,17 +104,6 @@ export class NavigatorPageComponent implements OnInit, AfterViewInit, OnDestroy 
                         this.loadLatestRelease(),
                         this.loadRecentCommits()
                 ]);
-        }
-
-        protected toggleHighlight(item: HighlightCard): void {
-                this.selectedHighlight = this.selectedHighlight === item ? null : item;
-        }
-
-        protected onHighlightKeydown(event: KeyboardEvent, item: HighlightCard): void {
-                if (event.key === 'Enter' || event.key === ' ') {
-                        event.preventDefault();
-                        this.toggleHighlight(item);
-                }
         }
 
         ngAfterViewInit(): void {

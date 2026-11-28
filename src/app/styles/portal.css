@@ -176,11 +176,11 @@
 }
 
 .page-shell :is(
-  .site-header, .hero-visual, .hero-highlight, .hero-highlight-story,
+  .site-header, .hero-visual, .hero-highlight,
   .development-update, .navigator-command-center, .price-card, .known-issues-card,
   .feedback-card, .homebrew-card, .commit-feed, .preview-card, .feature-cluster,
   .faq-item, .roadmap-card, .improvement-grid article, .quick-strip-item,
-  .trends-reference-card, .trends-gallery-track swiper-slide
+  .trends-reference-card, .linkedin-card, .trends-gallery-track swiper-slide
 ) {
   background: var(--glass-surface);
   -webkit-backdrop-filter: var(--glass-filter);
@@ -191,6 +191,10 @@
   background: var(--glass-surface);
   -webkit-backdrop-filter: var(--glass-filter);
   backdrop-filter: var(--glass-filter);
+}
+
+.page-shell :is(.feedback-card, .trends-reference-card, .development-update) {
+  box-shadow: inset 0 1px 0 #fff, var(--gd-shadow-card);
 }
 
 .page-shell .site-header {
