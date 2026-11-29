@@ -3,8 +3,8 @@ import screenshots from './trends-screenshots.json';
 const pageUrl = 'https://miminavi.tech/mimitrendsios';
 export const trendsRepositoryUrl = 'https://github.com/senatov/mimiTrendsIOS';
 const iconUrl = 'https://miminavi.tech/images/trends/AppIcon-1024.png';
-const title = 'mimiTrendsIOS — SwiftUI market radar for iPad and Mac';
-const description = 'A SwiftUI market radar for iPad and macOS 27+: TradingView candidates checked against EIX observations, Yahoo candle signals, a local watchlist and charts. Mac DMG available; iPad App Store release in preparation.';
+const title = 'mimiTrendsIOS — Stock Market Radar for iPad and Mac';
+const description = 'Track recent stock price moves, inspect price charts, and keep a local watchlist on iPad and Mac. A notarized download is available for macOS 27 or newer.';
 
 export function applyTrendsMetadata(document: Document, latestVersion: string, latestDmgUrl: string): void {
     document.title = title;

@@ -81,7 +81,6 @@ await writeFile(sourcePath, navigatorHtml);
 
 let sitemap = await readFile(sitemapPath, 'utf8');
 sitemap = updateSitemapDate(sitemap, 'https://miminavi.tech/', navigatorRelease.datePublished);
-sitemap = updateSitemapDate(sitemap, 'https://miminavi.tech/media-converter', navigatorRelease.datePublished);
 sitemap = updateSitemapDate(sitemap, 'https://miminavi.tech/mimitrendsios', trendsRelease.datePublished);
 await writeFile(sitemapPath, sitemap);
 
@@ -101,8 +100,8 @@ const navigatorSnapshot = {
     structuredData: $navigator('script[type="application/ld+json"]').toArray().map(element => $navigator(element).html())
 };
 const navigatorSnapshotTag = `<script id="navigator-metadata" type="application/json">${JSON.stringify(navigatorSnapshot).replace(/</g, '\\u003c')}</script>`;
-const title = 'mimiTrendsIOS — SwiftUI market radar for iPad and Mac';
-const description = 'A SwiftUI prototype for iPad and macOS 27+: market radar, source telemetry, saved signals and price charts. Download the notarized Mac DMG; iPad App Store release is in preparation.';
+const title = 'mimiTrendsIOS — Stock Market Radar for iPad and Mac';
+const description = 'Track recent stock price moves, inspect price charts, and keep a local watchlist on iPad and Mac. A notarized download is available for macOS 27 or newer.';
 const keywords = 'mimiTrendsIOS, SwiftUI, iPad market radar, macOS market radar, stock charts';
 const imageUrl = 'https://miminavi.tech/images/trends/AppIcon-1024.png';
 const pageUrl = 'https://miminavi.tech/mimitrendsios';
@@ -148,9 +147,15 @@ const structuredData = {
 trendsHtml = trendsHtml.replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
 const structuredDataTag = `<script type="application/ld+json">${JSON.stringify(structuredData)}</script>`;
 trendsHtml = replaceOnce(trendsHtml, /(<script src="\/analytics\.js" defer><\/script>)/, `${navigatorSnapshotTag}${structuredDataTag}$1`, 'analytics script insertion point');
-const staticFallback = `<div class="seo-static-fallback"><h1>mimiTrendsIOS</h1><p>${description}</p><p>SwiftUI market radar for iPad and Mac. The previous Kotlin prototype is archived. The current notarized DMG requires macOS 27 or newer.</p><a href="${trendsRelease.downloadUrl}">Download the Mac release</a> · <a href="https://github.com/senatov/mimiTrendsIOS">Current source</a></div>`;
-trendsHtml = trendsHtml.replace(/<app-root>\s*<noscript>[\s\S]*?<\/noscript>/, '<app-root>');
-trendsHtml = replaceOnce(trendsHtml, /<app-root>/, `<app-root>${staticFallback}`, 'application root');
+const staticFallback = `<main class="seo-static-fallback">
+    <h1>mimiTrendsIOS — Stock Market Radar for iPad and Mac</h1>
+    <p>${description}</p>
+    <p>The radar checks TradingView candidates against EIX observations and completed Yahoo minute candles. Review recent price moves, inspect sources and charts, and save stocks to a local watchlist.</p>
+    <p>The iPad App Store release is in preparation.</p>
+    <p><a href="${trendsRelease.downloadUrl}">Download the Mac release</a> · <a href="https://github.com/senatov/mimiTrendsIOS">View the source code</a></p>
+    <nav aria-label="Product pages"><a href="/">MiMiNavigator dual-pane file manager for Mac</a></nav>
+</main>`;
+trendsHtml = replaceOnce(trendsHtml, /<main class="seo-static-fallback">[\s\S]*?<\/main>/, staticFallback, 'static product content');
 await mkdir(trendsDirectory, {recursive: true});
 await writeFile(trendsPath, trendsHtml);
 console.log(`Rendered current release metadata: ${sourcePath}`);
