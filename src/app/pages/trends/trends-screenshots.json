@@ -4,8 +4,8 @@
         "alt": "Radar with recent signals, a sources sidebar, and a Hewlett Packard Enterprise candlestick chart",
         "title": "Radar and sources",
         "description": "Review recent signals, source status, and the selected price chart together.",
-        "width": 1376,
-        "height": 1313
+        "width": 1534,
+        "height": 1418
     },
     {
         "src": "/images/trends/002.png",
@@ -20,16 +20,16 @@
         "alt": "Expanded Radar table with signal sparklines above a CoreWeave candlestick chart",
         "title": "Expanded Radar",
         "description": "Compare events, price moves, time windows, and signal age in the expanded table.",
-        "width": 1376,
-        "height": 1313
+        "width": 1534,
+        "height": 1418
     },
     {
         "src": "/images/trends/004.png",
         "alt": "Radar table and CoreWeave candlestick chart alongside source status and EIX candidates",
         "title": "Radar with source details",
         "description": "Inspect the selected chart while keeping source status and candidates in view.",
-        "width": 1376,
-        "height": 1313
+        "width": 1534,
+        "height": 1418
     },
     {
         "src": "/images/trends/005.png",
