@@ -6,7 +6,7 @@ export interface HighlightCard {
     commitUrl: string;
 }
 
-const navigatorCommit = 'https://github.com/senatov/MiMiNavigator/commits/main/';
+const navigatorCommit = 'https://github.com/senatov/MiMiNavigator/commits/master/';
 const portalCommit = 'https://github.com/senatov/web_for_mimi/commit/da7d83b';
 export const productDetailCards: HighlightCard[] = [
     {
@@ -44,8 +44,15 @@ export const coreToolCards: HighlightCard[] = [
         title: 'Dual panels',
         icon: 'view_column',
         emoji: '🧭',
-        description: 'Keep two locations visible at once. Move or compare files while each panel retains its own tabs and browsing context.',
+        description: 'Browse two locations side by side, each with its own tabs and view mode. Use Open in Other Panel to reveal a file in the opposite panel, or press F2 to rename it directly in the thumbnail grid.',
         commitUrl: navigatorCommit
+    },
+    {
+        title: 'Photo previews & maps',
+        icon: 'photo_library',
+        emoji: '🌍',
+        description: 'Browse photo thumbnails in local and OneDrive folders. Capture dates and GPS links appear as metadata finishes loading, keeping the grid steady. Set the globe to open Apple Maps, Google Maps, Google Earth (Web), or OpenStreetMap in Settings → Panels.',
+        commitUrl: 'https://github.com/senatov/MiMiNavigator/commit/80f946e6'
     },
     {
         title: 'Find & clean',
