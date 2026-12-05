@@ -11,7 +11,7 @@ export const navigatorImageBasePath = '/images';
 
 const galleryImageSpecs = [
     ['navigator/gallery/001.png', 'MiMiNavigator Dual Panel Workspace', 1353, 1258],
-    ['navigator/gallery/017.png', 'Dual-Pane Workspace and File Operation History', 1295, 1214],
+    ['navigator/gallery/017.png', 'Dual-Pane Workspace and File Operation History', 1486, 1392],
     ['navigator/gallery/002.png', 'MiMiNavigator Advanced File Search', 967, 900],
     ['navigator/gallery/003.png', 'MiMiNavigator Media Converter Video', 1528, 1394],
     ['navigator/gallery/004.png', 'MiMiNavigator Favorites', 1870, 1418],
