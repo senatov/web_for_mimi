@@ -223,6 +223,14 @@
       "destination": "/media-converter/index.html"
     },
     {
+      "source": "/photo-metadata",
+      "destination": "/photo-metadata/index.html"
+    },
+    {
+      "source": "/photo-metadata/",
+      "destination": "/photo-metadata/index.html"
+    },
+    {
       "source": "/share-link",
       "destination": "/share-link/index.html"
     },

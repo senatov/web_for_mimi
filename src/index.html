@@ -7,13 +7,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta
             name="description"
-            content="Free, open-source dual-pane file manager for macOS. A keyboard-first Finder alternative with tabs, batch rename, archive browsing, file search, and SFTP."
+            content="Free, open-source dual-pane file manager for macOS. A keyboard-first Finder alternative with tabs, batch rename, photo EXIF metadata, batch image conversion, archives, search, and SFTP."
     >
     <meta name="author" content="Iakov Senatov">
     <meta name="application-name" content="MiMiNavigator">
     <meta
             name="keywords"
-            content="MiMiNavigator, macOS file manager, dual-panel file manager for Mac, Total Commander for Mac, Finder alternative, Mac Cleanup, macOS disk cleanup, app leftovers cleanup, Apple Intelligence cleanup review, duplicate finder, media converter for Mac, video converter, audio converter, image converter, Google Drive share link, Dropbox share link, short file links, PDF and Office content search, batch rename, SFTP and FTP client, archive manager"
+            content="MiMiNavigator, macOS file manager, dual-panel file manager for Mac, Total Commander for Mac, Finder alternative, Mac Cleanup, macOS disk cleanup, app leftovers cleanup, Apple Intelligence cleanup review, duplicate finder, media converter for Mac, video converter, audio converter, image converter, photo EXIF dates, GPS Finder Comments, batch HEIC conversion, Google Drive share link, Dropbox share link, short file links, PDF and Office content search, batch rename, SFTP and FTP client, archive manager"
     >
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#f4f0e8">
@@ -89,6 +89,7 @@
                 "Two independent file panels with visible source and destination",
                 "Exact active-panel mirroring for path, view mode, thumbnail size, filter, selection, and column layout",
                 "Persistent tabs plus per-tab List, Preview, and Tree views",
+                "Photo EXIF capture dates, GPS maps, Finder Comments, and batch image conversion",
                 "Finder metadata columns including Last Open, Version, Comments, and Tags for local files",
                 "Favorites, history, remembered selections, TC-style menus, and keyboard-first navigation",
                 "Inline file and folder renaming plus F2 rename, F5 copy, F6 move, and F7 new folder shortcuts",
@@ -110,7 +111,7 @@
                 "Security-focused OAuth PKCE and macOS Keychain credential storage",
                 "Free signed and notarized DMG with no subscription"
             ],
-            "keywords": "macOS file manager, dual-panel file manager for Mac, Total Commander for Mac, Finder alternative, Finder metadata columns, PDF and Office content search, batch rename, SFTP and FTP client, archive manager, media converter, Telegram TGS converter, Homebrew installation",
+            "keywords": "macOS file manager, dual-panel file manager for Mac, Total Commander for Mac, Finder alternative, Finder metadata columns, PDF and Office content search, batch rename, SFTP and FTP client, archive manager, media converter, photo EXIF dates, GPS Finder Comments, batch HEIC conversion, Telegram TGS converter, Homebrew installation",
             "author": {
                 "@type": "Person",
                 "@id": "https://miminavi.tech/#iakov-senatov",
@@ -239,12 +240,14 @@
 	       comparing or synchronizing files and directories. OAuth PKCE, macOS Keychain credential storage, signed and
 	       notarized DMG releases, and AGPL-3.0 source code support a transparent security model. No subscription,
 	       no App Store requirement, and no extra installer.</p>
+    <p>Restore photo creation dates from EXIF, add GPS locations to Finder Comments, or batch convert HEIC to JPEG and PNG while keeping image metadata.</p>
     <p><strong>v0.9.1.2 is the last release for macOS 26. v0.9.1.3 and newer require macOS 27 or newer.</strong></p>
     <p><a href="https://github.com/senatov/MiMiNavigator/releases">Download MiMiNavigator</a></p>
     <nav aria-label="Product pages and guides">
         <ul>
             <li><a href="/mimitrendsios">mimiTrendsIOS stock market radar for iPad and Mac</a></li>
             <li><a href="/cleanup">Mac disk cleanup and app leftover review</a></li>
+            <li><a href="/photo-metadata">Photo EXIF dates, GPS Finder Comments, and batch HEIC conversion on Mac</a></li>
             <li><a href="/media-converter">Mac video, audio, and image converter</a></li>
             <li><a href="/share-link">Create Google Drive and Dropbox share links on Mac</a></li>
         </ul>

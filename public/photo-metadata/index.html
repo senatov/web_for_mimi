@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photo EXIF Metadata and Batch HEIC Conversion for Mac | MiMiNavigator</title>
+  <meta name="description" content="Set Mac photo file creation dates from EXIF, add GPS locations to Finder Comments, and batch convert HEIC to JPEG or PNG while keeping photo metadata.">
+  <meta name="keywords" content="photo EXIF metadata Mac, restore photo creation date macOS, EXIF date taken, Finder Comments GPS, batch HEIC to JPEG preserve metadata, HEIC to PNG retain EXIF, preserve photo timestamps">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Photo EXIF Metadata and Batch HEIC Conversion for Mac">
+  <meta property="og:description" content="Restore Mac file dates from EXIF, add GPS place names to Finder Comments, and convert batches of photos with metadata.">
+  <meta property="og:url" content="https://miminavi.tech/photo-metadata">
+  <link rel="canonical" href="https://miminavi.tech/photo-metadata">
+  <link rel="icon" type="image/png" href="/images/navigator/appstore.png">
+  <link rel="stylesheet" href="/cleanup/guide.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Photo EXIF Metadata and Batch HEIC Conversion for Mac",
+      "description": "Set photo file creation dates from EXIF, add GPS locations to Finder Comments, and batch convert HEIC with metadata.",
+      "url": "https://miminavi.tech/photo-metadata",
+      "inLanguage": "en",
+      "dateModified": "2026-12-05",
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "MiMiNavigator",
+        "operatingSystem": "macOS 27 or later",
+        "applicationCategory": "UtilitiesApplication",
+        "url": "https://miminavi.tech/",
+        "featureList": ["EXIF photo capture dates", "GPS photo maps", "Finder Comments from GPS", "Batch image conversion", "Preserve file creation and modification dates from EXIF"]
+      }
+    }
+  </script>
+  <script src="/analytics.js" data-static-page defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/"><img src="/images/navigator/appstore.png" alt="" width="42" height="42"><span><strong>MiMiNavigator</strong><small>Dual-panel file manager for macOS</small></span></a>
+    <nav aria-label="Site navigation"><a href="/">Overview</a><a href="/media-converter">Media converter</a><a href="/photo-metadata" aria-current="page">Photo metadata</a></nav>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Photo EXIF metadata and batch HEIC conversion on Mac</h1>
+      <p class="lead">Restore a photo’s file creation date from its EXIF date taken, add an English GPS place name to Finder Comments, and convert a batch of HEIC photos to JPEG, PNG, or another supported image format while keeping metadata.</p>
+      <div class="actions"><a class="primary" href="/#download">Download MiMiNavigator</a><a href="/media-converter">See media conversion formats</a></div>
+    </div>
+    <section aria-labelledby="exif-dates">
+      <h2 id="exif-dates">Restore Mac photo file creation dates from EXIF</h2>
+      <ol>
+        <li>Open your photo folder in <strong>Thumbnail view</strong>. You can use a local folder or mounted cloud storage such as OneDrive.</li>
+        <li>Select the photos and right-click one of them. Choose <strong>Apply Photo Metadata</strong>.</li>
+        <li>Check the notification for updated dates, dates that already match, missing capture dates, and errors.</li>
+      </ol>
+      <p>This changes the filesystem creation date to the embedded capture time, including photos without GPS. The gallery command leaves the existing modification date in place. If no capture date is available, the file date stays as it was.</p>
+    </section>
+    <section aria-labelledby="gps-comments">
+      <h2 id="gps-comments">Read photo GPS coordinates and add Finder Comments</h2>
+      <p>Thumbnail previews show the capture date and a globe when GPS coordinates are available. Choose Apple Maps, Google Maps, Google Earth (Web), or OpenStreetMap in <strong>Settings → Panels → Thumbnail map</strong>.</p>
+      <p><strong>Apply Photo Metadata</strong> also uses Apple Maps to look up an English place name. When a photo has GPS and a capture date, it adds a line such as <code>Italy, Pinerolo · 15.10.2026</code> in <strong>Finder → Get Info → Comments</strong>. Existing text stays in place, and reapplying the command skips an identical line.</p>
+    </section>
+    <section aria-labelledby="batch-heic">
+      <h2 id="batch-heic">Batch convert HEIC to JPEG or PNG with EXIF metadata</h2>
+      <p>Select at least two files with the same extension, then right-click a selected file and choose <strong>Convert Selected Media…</strong> and a target format. MiMiNavigator always enables metadata preservation for batches, saves outputs in the source folders, and keeps the originals. Available formats depend on the input. The output format determines which embedded metadata fields it can store.</p>
+      <p>For one file, open <strong>Media Info &amp; Convert</strong> and enable <strong>Keep image metadata</strong>. The default folder is <strong>Same as Source</strong>. Select <strong>Choose Folder…</strong> to remember a custom folder. <strong>Convert</strong> returns focus to the file list and selects the next file.</p>
+      <p>When image conversion preserves metadata and the source has an EXIF capture date, both filesystem timestamps on the result, creation and modification, use the capture time.</p>
+    </section>
+    <section aria-labelledby="photo-release">
+      <h2 id="photo-release">Photo workflow changes since MiMiNavigator v0.9.2.3</h2>
+      <p>Version 0.9.2.4 improved cloud thumbnail loading, added photo dates and configurable GPS map links, and restored inline F2 rename in the gallery. <strong>Open in Other Panel</strong> reveals the file in its folder in the opposite panel. Version 0.9.2.5 adds EXIF file dates, GPS-based Finder Comments, and batch conversion.</p>
+      <p>These features are available in MiMiNavigator v0.9.2.5 for Apple silicon and macOS 27 or later.</p>
+      <div class="actions"><a href="https://github.com/senatov/MiMiNavigator/releases/tag/v0.9.2.5">Read the release notes</a><a href="/#download">Get MiMiNavigator</a></div>
+    </section>
+  </main>
+  <footer><span>MiMiNavigator · Free and open source</span><a href="/">Back to overview</a></footer>
+</body>
+</html>

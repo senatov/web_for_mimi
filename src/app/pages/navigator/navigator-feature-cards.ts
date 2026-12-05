@@ -48,11 +48,11 @@ export const coreToolCards: HighlightCard[] = [
         commitUrl: navigatorCommit
     },
     {
-        title: 'Photo previews & maps',
+        title: 'Photo EXIF dates & GPS',
         icon: 'photo_library',
         emoji: '🌍',
-        description: 'Browse photo thumbnails in local and OneDrive folders. Capture dates and GPS links appear as metadata finishes loading, keeping the grid steady. Set the globe to open Apple Maps, Google Maps, Google Earth (Web), or OpenStreetMap in Settings → Panels.',
-        commitUrl: 'https://github.com/senatov/MiMiNavigator/commit/80f946e6'
+        description: 'View EXIF capture dates and GPS maps in local and OneDrive galleries. Apply Photo Metadata restores the file creation date and can append an English place name to Finder Comments.',
+        commitUrl: 'https://github.com/senatov/MiMiNavigator/commit/d869e7e1'
     },
     {
         title: 'Find & clean',
@@ -86,7 +86,7 @@ export const coreToolCards: HighlightCard[] = [
         title: 'Media tools',
         icon: 'perm_media',
         emoji: '🎞️',
-        description: 'Convert images, audio, and video in a focused workflow. The portal’s media guide describes supported formats and the practical steps.',
+        description: 'Batch convert files with the same extension and keep supported metadata. Convert HEIC to JPEG or PNG with EXIF dates, or use media presets for audio and video including WMA, WMV, and ASF.',
         commitUrl: portalCommit
     }
 ];
