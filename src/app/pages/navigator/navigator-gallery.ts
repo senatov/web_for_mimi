@@ -11,6 +11,7 @@ export const navigatorImageBasePath = '/images';
 
 const galleryImageSpecs = [
     ['navigator/gallery/001.png', 'MiMiNavigator Dual Panel Workspace', 1353, 1258],
+    ['navigator/gallery/017.png', 'Dual-Pane Workspace and File Operation History', 1295, 1214],
     ['navigator/gallery/002.png', 'MiMiNavigator Advanced File Search', 967, 900],
     ['navigator/gallery/003.png', 'MiMiNavigator Media Converter Video', 1528, 1394],
     ['navigator/gallery/004.png', 'MiMiNavigator Favorites', 1870, 1418],
@@ -26,7 +27,6 @@ const galleryImageSpecs = [
     ['navigator/gallery/014.png', 'MiMiNavigator Connections Menu', 1544, 1415],
     ['navigator/gallery/015.png', 'MiMiNavigator Network Neighborhood', 1878, 1405],
     ['navigator/gallery/016.png', 'MiMiNavigator Column Presets', 1878, 1405],
-    ['navigator/gallery/017.png', 'MiMiNavigator Sidebar And Dual Panels', 640, 491],
     ['navigator/gallery/018.png', 'MiMiNavigator File Preview Panel', 1870, 1418],
     ['navigator/gallery/019.png', 'MiMiNavigator Media Converter Gif', 1528, 1394],
     ['navigator/gallery/020.png', 'MiMiNavigator Media Converter', 1528, 1394],

@@ -161,3 +161,14 @@ await writeFile(trendsPath, trendsHtml);
 console.log(`Rendered current release metadata: ${sourcePath}`);
 console.log(`Rendered current release metadata: ${trendsPath}`);
 console.log(`Updated release dates: ${sitemapPath}`);
+
+const $sitemap = load(sitemap, {xml: true});
+for (const location of $sitemap('url > loc').toArray()) {
+    const url = new URL($sitemap(location).text().trim());
+    const html = await readFile(join(outputDirectory, url.pathname, 'index.html'), 'utf8');
+    const $page = load(html);
+    const headings = $page('body h1');
+    if (headings.length !== 1 || !headings.text().trim()) {
+        throw new Error(`Expected one non-empty <h1> in the HTML body for ${url.href}; found ${headings.length}.`);
+    }
+}
