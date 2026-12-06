@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build MiMiNavigator from Source | Developer Guide</title>
+  <meta name="description" content="Build MiMiNavigator on Apple silicon with Xcode 27 and Swift 6.4. Find build instructions, binary package documentation, third-party notices, and reporting channels.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Build MiMiNavigator from Source">
+  <meta property="og:description" content="Build the public SwiftUI project and find its dependency, licensing, and contribution documentation.">
+  <meta property="og:url" content="https://miminavi.tech/developers">
+  <link rel="canonical" href="https://miminavi.tech/developers">
+  <link rel="icon" type="image/png" href="/images/navigator/appstore.png">
+  <link rel="stylesheet" href="/cleanup/guide.css">
+  <script src="/analytics.js" data-static-page defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/"><img src="/images/navigator/appstore.png" alt="" width="42" height="42"><span><strong>MiMiNavigator</strong><small>Dual-panel file manager for macOS</small></span></a>
+    <nav aria-label="Site navigation"><a href="/">Overview</a><a href="/developers" aria-current="page">Developers</a></nav>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Build MiMiNavigator from source</h1>
+      <p class="lead">Build the public SwiftUI and AppKit project on an Apple silicon Mac with macOS 27 or later, Xcode 27 with Swift 6.4, Git, and CMake for the bundled rlottie renderer.</p>
+      <div class="actions"><a class="primary" href="https://github.com/senatov/MiMiNavigator">Browse the source on GitHub</a><a href="https://github.com/senatov/MiMiNavigator/releases/latest">Download the signed release</a></div>
+    </div>
+    <section aria-labelledby="debug-build">
+      <h2 id="debug-build">Run a Debug build</h2>
+      <p>Install CMake with <code>brew install cmake</code>, then run these commands:</p>
+      <pre><code>git clone https://github.com/senatov/MiMiNavigator.git
+cd MiMiNavigator
+zsh Scripts/build_debug.zsh</code></pre>
+      <p>To run from Xcode, run <code>zsh Scripts/stamp_version.zsh</code>, open <code>MiMiNavigator.xcodeproj</code>, select the MiMiNavigator scheme, and press <kbd>⌘R</kbd>.</p>
+      <p>Swift Package Manager resolves checksum-pinned MiMiKits XCFrameworks through the public wrappers. The public checkout contains everything needed to resolve them.</p>
+      <a href="https://github.com/senatov/MiMiNavigator/blob/master/GUI/Docs/Binary_Packages.md">Read the binary package distribution guide</a>
+    </section>
+    <section aria-labelledby="dependencies">
+      <h2 id="dependencies">Dependencies and licenses</h2>
+      <p>MiMiNavigator’s source is licensed under AGPL-3.0 with an additional permission for linking the MiMiKits libraries. Citadel lives in the repository as a local Swift package for SSH and SFTP. The app bundles the rlottie renderer for TGS and Lottie JSON. Tools such as FFmpeg and 7-Zip are installed separately for workflows that use them.</p>
+      <ul>
+        <li><a href="https://github.com/senatov/MiMiNavigator/blob/master/THIRD_PARTY_NOTICES.md">Third-Party Notices</a> for package versions, bundled source, and external tools.</li>
+        <li><a href="https://github.com/senatov/MiMiNavigator/blob/master/Vendor/Citadel/UPSTREAM.md">Citadel provenance</a> for the fork revision and local SFTP patches.</li>
+        <li><a href="https://github.com/senatov/MiMiNavigator/blob/master/AGPL_ADDITIONAL_PERMISSION.md">MiMiKits linking permission</a> for the scope of the exception.</li>
+      </ul>
+    </section>
+    <section aria-labelledby="contributing">
+      <h2 id="contributing">Contribute and report issues</h2>
+      <p>Use the contribution guide for build and test instructions. For an ordinary bug report, include the app version, macOS version, and the steps that trigger the problem. Use the private channel described in the security policy for suspected vulnerabilities.</p>
+      <div class="actions">
+        <a href="https://github.com/senatov/MiMiNavigator/blob/master/CONTRIBUTING.md">Contribution guide</a>
+        <a href="https://github.com/senatov/MiMiNavigator/issues">GitHub Issues</a>
+        <a href="https://github.com/senatov/MiMiNavigator/blob/master/SECURITY.md">Security policy</a>
+      </div>
+    </section>
+  </main>
+  <footer><span>MiMiNavigator · Free and open source</span><a href="/">Back to overview</a></footer>
+</body>
+</html>

@@ -28,3 +28,7 @@ footer{display:flex;justify-content:space-between;gap:16px;max-width:1100px;marg
 @media(max-width:780px){.telegram-flow{grid-template-columns:1fr}.telegram-section{padding:24px}}
 @media(max-width:900px){.provider-cards{grid-template-columns:1fr}}
 @media(max-width:700px){.site-header{align-items:flex-start;flex-direction:column;padding:16px 20px}main{padding:25px 20px 58px}.intro{margin-bottom:45px}.cards{grid-template-columns:1fr}section{margin-top:48px}.lead{font-size:18px}footer{padding:20px;flex-direction:column}}
+main figure{max-width:520px;margin:32px 0 0}
+main figure img{display:block;width:100%;height:auto;border-radius:12px}
+main figcaption{margin-top:8px;color:var(--muted);font-size:14px}
+main pre{max-width:850px;overflow-x:auto;padding:16px 20px;border:1px solid var(--line);border-radius:12px;background:var(--wash)}
