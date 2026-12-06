@@ -249,11 +249,12 @@
 
 .page-shell :is(
   .site-header, .hero-visual, .hero-summary, .hero-note, .hero-highlight,
-  .development-update, .navigator-command-center, .price-card, .known-issues-card,
+  .development-update, .navigator-command-center, .known-issues-card,
   .feedback-card, .homebrew-card, .commit-feed, .preview-card, .feature-cluster,
   .faq-item, .roadmap-card, .improvement-grid article,
   .trends-reference-card, .linkedin-card, .trends-gallery-track swiper-slide
-) {
+),
+.trends-page .price-card {
   background: var(--glass-surface);
   -webkit-backdrop-filter: var(--glass-filter);
   backdrop-filter: var(--glass-filter);
