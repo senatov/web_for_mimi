@@ -24,6 +24,33 @@
         </a>
     </ng-template>
 
+    <ng-template #textTip let-title="title" let-text="text">
+        <button #tipButton type="button" class="page-tip-trigger" aria-haspopup="dialog"
+                [attr.aria-label]="'Tip: ' + title"
+                [attr.aria-expanded]="pageTip.overlayVisible() && tipTrigger === tipButton"
+                (click)="showPageTip(pageTip, $event, {title, text})">
+            <span class="material-icons-outlined" aria-hidden="true">lightbulb</span> Tip
+        </button>
+    </ng-template>
+
+    <p-popover #pageTip appendTo="body" styleClass="highlight-bubble navigator-page-tip" [ariaLabel]="activeTip?.title">
+        @if (activeTip; as tip) {
+            <div class="hero-highlight-story navigator-tip-content" (keydown.escape)="closePageTip(pageTip)">
+                <span class="hero-highlight-story-mascot material-icons-outlined" aria-hidden="true">lightbulb</span>
+                <div class="hero-highlight-story-copy">
+                    <div class="hero-highlight-story-heading">
+                        <strong>{{ tip.title }}</strong>
+                        <button type="button" autofocus aria-label="Close tip" (click)="closePageTip(pageTip)">×</button>
+                    </div>
+                    @if (tip.text) { <p>{{ tip.text }}</p> }
+                    @if (tip.image; as image) {
+                        <img class="navigator-tip-image" [src]="image.src" [alt]="image.alt" decoding="async">
+                    }
+                </div>
+            </div>
+        }
+    </p-popover>
+
     <main id="top">
         <section class="hero">
             <div class="hero-copy">
@@ -95,14 +122,15 @@
                         <swiper-container #gallery init="false" class="trends-gallery-track" aria-label="Screenshots">
                             @for (img of heroGalleryImages; track img.itemImageSrc; let index = $index) {
                                 <swiper-slide [style.--native-width.px]="img.width / displayPixelRatio">
-                                    <a class="trends-gallery-image" [href]="img.itemImageSrc"
-                                       [attr.aria-label]="'Open ' + img.title + ' full size'"
-                                       (click)="openHeroGalleryAt(index, $event)">
+                                    <button #slideTip type="button" class="trends-gallery-image screenshot-tip-trigger"
+                                            aria-haspopup="dialog" [attr.aria-label]="'Preview ' + img.title"
+                                            [attr.aria-expanded]="pageTip.overlayVisible() && tipTrigger === slideTip"
+                                            (click)="showPageTip(pageTip, $event, {title: img.title, image: {src: img.itemImageSrc, alt: img.alt}})">
                                         <img [src]="img.itemImageSrc" [alt]="img.alt" [attr.width]="img.width"
                                              [attr.height]="img.height" [attr.loading]="index === 0 ? 'eager' : 'lazy'"
                                              [attr.fetchpriority]="index === 0 ? 'high' : 'auto'" decoding="async">
-                                        <span class="trends-gallery-zoom">View full size</span>
-                                    </a>
+                                        <span class="trends-gallery-zoom">Preview screenshot</span>
+                                    </button>
                                     <div class="trends-gallery-caption">
                                         <h3>{{ img.title }}</h3>
                                         <p>{{ img.width }} × {{ img.height }} px</p>
@@ -345,18 +373,22 @@
                 <p-card header="Find" subheader="Names, metadata and document content">
                     <p>Search ordinary files, PDF and Microsoft Office content, archives, large forgotten items, empty folders, and application leftovers.</p>
                     <p-tag value="Actionable results" severity="success"></p-tag>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Find', text: 'Switch from name matching to content search when you know a phrase from a document.'}" />
                 </p-card>
                 <p-card header="Act" subheader="Two panels keep context visible">
                     <p>Preview, copy, move, batch rename, and manage archives. Hand comparisons to your preferred external tool.</p>
                     <p-tag value="Keyboard + mouse" severity="secondary"></p-tag>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Act', text: 'Use the other panel for the destination and check both paths before copying or moving.'}" />
                 </p-card>
                 <p-card header="Connect" subheader="Local, remote and network locations">
                     <p>Browse SFTP and FTP servers, discover SMB and AFP shares, use mounted cloud drives, and treat archives like folders.</p>
                     <p-tag value="Reusable profiles" severity="warn"></p-tag>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Connect', text: 'Save a server connection when you return to the same SFTP or FTP location regularly.'}" />
                 </p-card>
                 <p-card header="Share" subheader="Links without leaving the panels">
                     <p>Create Google Drive or Dropbox view links, or upload media to your own public Cloudflare R2 bucket for a direct link.</p>
                     <p-tag value="Choose each provider" severity="info"></p-tag>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Share', text: 'Choose a cloud provider for a shared file link, or your configured R2 bucket for direct media links.'}" />
                 </p-card>
             </div>
         </section>
@@ -367,9 +399,24 @@
                 <p>In v0.9.2.5, you can restore dates from EXIF and convert a group of photos directly from the file panel.</p>
             </div>
             <div class="improvement-grid">
-                <article><span class="material-icons-outlined" aria-hidden="true">event</span><h3>Restore the date taken</h3><p>In the thumbnail grid, choose Apply Photo Metadata to set the Mac file creation date from EXIF, even for photos without GPS.</p></article>
-                <article><span class="material-icons-outlined" aria-hidden="true">public</span><h3>Read photo locations</h3><p>Open the thumbnail globe in your preferred map. When a photo has GPS and a capture date, Apply Photo Metadata can also add an English place name and date to Finder Comments.</p></article>
-                <article><span class="material-icons-outlined" aria-hidden="true">perm_media</span><h3>Convert photos in batches</h3><p>Select files with the same extension to convert formats such as HEIC to JPEG. Results stay beside the originals and can inherit both file timestamps from EXIF.</p></article>
+                <article>
+                    <span class="material-icons-outlined" aria-hidden="true">event</span>
+                    <h3>Restore the date taken</h3>
+                    <p>In the thumbnail grid, choose Apply Photo Metadata to set the Mac file creation date from EXIF, even for photos without GPS.</p>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Restore the date taken', text: 'If a photo lacks a capture date in EXIF, check its existing file dates before making batch changes.'}" />
+                </article>
+                <article>
+                    <span class="material-icons-outlined" aria-hidden="true">public</span>
+                    <h3>Read photo locations</h3>
+                    <p>Open the thumbnail globe in your preferred map. When a photo has GPS and a capture date, Apply Photo Metadata can also add an English place name and date to Finder Comments.</p>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Read photo locations', text: 'The globe is available for photos with GPS coordinates. Choose your map provider in settings.'}" />
+                </article>
+                <article>
+                    <span class="material-icons-outlined" aria-hidden="true">perm_media</span>
+                    <h3>Convert photos in batches</h3>
+                    <p>Select files with the same extension to convert formats such as HEIC to JPEG. Results stay beside the originals and can inherit both file timestamps from EXIF.</p>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Convert photos in batches', text: 'Select a group with the same extension, then choose the target format before starting conversion.'}" />
+                </article>
             </div>
             <div class="development-update" aria-label="Feature guides">
                 <div>
@@ -410,12 +457,15 @@
             <div class="command-center-grid">
                 <p-card header="Two persistent panels">
                     <p>Source and destination remain on screen together, with independent tabs, sorting, paths, selection, and List, Preview, or Tree views.</p>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Two persistent panels', text: 'Keep different views open side by side, such as a file list in one panel and previews in the other.'}" />
                 </p-card>
                 <p-card header="Numbered operation history">
                     <p>Recent animated notices retain timestamps and available From/To paths, use your configured colors, and survive restart.</p>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Numbered operation history', text: 'Open the history control to check the time and the available source and destination of a recent operation.'}" />
                 </p-card>
                 <p-card header="Clear deletion behavior">
                     <p>Local items use recoverable macOS recycling where supported. Protocol-based remote deletion may be permanent; review the destination before confirming.</p>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Clear deletion behavior', text: 'Read the destination and deletion behavior in the confirmation, especially on remote servers.'}" />
                 </p-card>
             </div>
         </section>
@@ -435,24 +485,28 @@
 
                     <h3>Dual-panel workflow</h3>
                     <p>Work with two locations side by side, keep tabs and views between sessions, mirror the active workspace into the opposite panel, and drop files onto the fixed Parent row without juggling Finder windows.</p>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Dual-panel workflow', text: 'Keep a destination tab open on one side while looking through source folders on the other.'}" />
                 </article>
 
                 <article class="feature-cluster">
 
                     <h3>Find and clean</h3>
                     <p>Search names and text inside ordinary, PDF, and Microsoft Office files. The Cleanup tab suggests eligible local duplicates and stale items for review; it never deletes them automatically.</p>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Find and clean', text: 'Use Find Files for specific names or document text. Open Cleanup when you want to review disk space candidates.'}" />
                 </article>
 
                 <article class="feature-cluster">
 
                     <h3>Rename and archives</h3>
                     <p>Rename whole batches with a clear preview, and work with more than 50 archive formats as naturally as you work with ordinary folders.</p>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Rename and archives', text: 'Check the names in Multi-Rename’s preview before applying a batch operation.'}" />
                 </article>
 
                 <article class="feature-cluster">
 
                     <h3>Remote, cloud, and media</h3>
                     <p>Use remote servers, network shares, mounted cloud storage, sharing links, previews, metadata, and media conversion without leaving the familiar two-panel workspace.</p>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Remote, cloud, and media', text: 'Use Connections to open a saved server, and Share+Link when you need a provider link to send.'}" />
                 </article>
             </div>
         </section>
@@ -462,61 +516,69 @@
                 <div class="section-kicker">Screenshots</div>
                 <h2 class="section-heading-title">Explore the workspace in detail</h2>
                 <p class="hero-text">
-                    The page uses real MiMiNavigator screenshots. Click any image to zoom in and inspect the panels,
+                    The page uses real MiMiNavigator screenshots. Click a screenshot for a quick preview of the panels,
                     toolbar, metadata views, and transfer workflows.
                 </p>
             </div>
 
             <div class="preview-grid preview-grid-large">
                 <article class="preview-card">
-                    <a href="/images/navigator/gallery/001.png" (click)="openPreview('navigator/gallery/001.png', 'Dual-panel workspace'); $event.preventDefault()"
-                       aria-label="Open dual-panel workspace screenshot in dialog">
+                    <button #screenshot1 type="button" class="screenshot-tip-trigger" aria-haspopup="dialog"
+                            aria-label="Preview Dual-panel workspace screenshot"
+                            [attr.aria-expanded]="pageTip.overlayVisible() && tipTrigger === screenshot1"
+                            (click)="showPageTip(pageTip, $event, {title: 'Dual-panel workspace', image: {src: '/images/navigator/gallery/001.png', alt: 'MiMiNavigator file manager macOS - dual-panel workspace for file browsing'}})">
                         <img class="preview-image" loading="lazy" decoding="async" src="/images/navigator/gallery/001.png"
                              width="1353"
                              height="1258"
                              [style.max-width.px]="1353 / displayPixelRatio"
                              alt="MiMiNavigator file manager macOS - dual-panel workspace for file browsing">
-                    </a>
+                    </button>
                     <h3>Dual-panel workspace</h3>
                     <p>Keep source and destination visible while browsing, searching, copying, and moving files.</p>
                 </article>
 
                 <article class="preview-card">
-                    <a href="/images/navigator/gallery/002.png" (click)="openPreview('navigator/gallery/002.png', 'Advanced file search'); $event.preventDefault()"
-                       aria-label="Open Find Files screenshot in dialog">
+                    <button #screenshot2 type="button" class="screenshot-tip-trigger" aria-haspopup="dialog"
+                            aria-label="Preview Advanced file search screenshot"
+                            [attr.aria-expanded]="pageTip.overlayVisible() && tipTrigger === screenshot2"
+                            (click)="showPageTip(pageTip, $event, {title: 'Advanced file search', image: {src: '/images/navigator/gallery/002.png', alt: 'MiMiNavigator advanced Find Files interface showing filtered image results'}})">
                         <img class="preview-image" loading="lazy" decoding="async" src="/images/navigator/gallery/002.png"
                              width="967"
                              height="900"
                              [style.max-width.px]="967 / displayPixelRatio"
                              alt="MiMiNavigator advanced Find Files interface showing filtered image results">
-                    </a>
+                    </button>
                     <h3>Find Files with advanced filters</h3>
                     <p>Search nested folders, review matching files, and refine the results before taking action.</p>
                 </article>
 
                 <article class="preview-card">
-                    <a href="/images/navigator/gallery/003.png" (click)="openPreview('navigator/gallery/003.png', 'Media details and conversion'); $event.preventDefault()"
-                       aria-label="Open media conversion screenshot in dialog">
+                    <button #screenshot3 type="button" class="screenshot-tip-trigger" aria-haspopup="dialog"
+                            aria-label="Preview Media details and conversion screenshot"
+                            [attr.aria-expanded]="pageTip.overlayVisible() && tipTrigger === screenshot3"
+                            (click)="showPageTip(pageTip, $event, {title: 'Media details and conversion', image: {src: '/images/navigator/gallery/003.png', alt: 'MiMiNavigator media details, preview, and conversion presets'}})">
                         <img class="preview-image" loading="lazy" decoding="async" src="/images/navigator/gallery/003.png"
                              width="1528"
                              height="1394"
                              [style.max-width.px]="1528 / displayPixelRatio"
                              alt="MiMiNavigator media details, preview, and conversion presets">
-                    </a>
+                    </button>
                     <h3>Media details and conversion</h3>
                     <p>Inspect metadata, preview the selected file, and convert video, audio, images, or GIFs inside the same workflow.</p>
                     <a href="/media-converter">Learn about the Mac media converter ↗</a>
                 </article>
 
                 <article class="preview-card">
-                    <a href="/images/navigator/gallery/004.png" (click)="openPreview('navigator/gallery/004.png', 'Favorites'); $event.preventDefault()"
-                       aria-label="Open Favorites screenshot in dialog">
+                    <button #screenshot4 type="button" class="screenshot-tip-trigger" aria-haspopup="dialog"
+                            aria-label="Preview Favorites screenshot"
+                            [attr.aria-expanded]="pageTip.overlayVisible() && tipTrigger === screenshot4"
+                            (click)="showPageTip(pageTip, $event, {title: 'Favorites', image: {src: '/images/navigator/gallery/004.png', alt: 'MiMiNavigator Favorites window over a dual-panel file manager'}})">
                         <img class="preview-image" loading="lazy" decoding="async" src="/images/navigator/gallery/004.png"
                              width="1870"
                              height="1418"
                              [style.max-width.px]="1870 / displayPixelRatio"
                              alt="MiMiNavigator Favorites window over a dual-panel file manager">
-                    </a>
+                    </button>
                     <h3>Favorites</h3>
                     <p>Keep frequently used locations ready to open in either file panel.</p>
                 </article>
@@ -534,57 +596,70 @@
                 <article class="faq-item">
                     <h3>Why build another file manager for macOS?</h3>
                     <p>MiMiNavigator offers an alternative workflow for people who prefer two panels, visible paths, keyboard shortcuts, and batch operations.</p>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Why build another file manager for macOS?', text: 'Open the source folder in one panel and the destination in the other before starting a copy or move.'}" />
                 </article>
 
                 <article class="faq-item">
                     <h3>Can it replace Finder on a supported Mac?</h3>
                     <p>Yes for file-manager work: persistent dual panels and tabs, List/Preview/Tree views, inline rename, Find Files, SFTP/FTP, SMB/AFP network discovery, mounted cloud storage, Archive VFS, and media conversion are all in one app.</p>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Can it replace Finder on a supported Mac?', text: 'Use List for detailed columns, Preview for file contents, and Tree for browsing nested folders.'}" />
                 </article>
 
                 <article class="faq-item">
                     <h3>What about file and directory comparison or synchronization?</h3>
                     <p>Comparison and synchronization are large, specialized tasks in their own right. MiMiNavigator deliberately hands selected files or directories to established applications that do this work well. Connect your preferred tools in Settings and keep using the workflow you already trust.</p>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'What about file and directory comparison or synchronization?', text: 'Set your comparison tool in Settings, then select the files or folders you want to pass to it.'}" />
                 </article>
 
                 <article class="faq-item">
                     <h3>Can I make the opposite panel match my current workspace?</h3>
                     <p>Yes. Mirror the active path, view mode, thumbnail size, filter, selection, and exact column order, visibility, and widths while leaving the opposite panel's other tabs and history intact.</p>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Can I make the opposite panel match my current workspace?', text: 'Use panel mirroring when you need the same view in both panels while keeping the other panel’s existing tabs.'}" />
                 </article>
 
                 <article class="faq-item">
                     <h3>Is file removal safe?</h3>
                     <p>Local files and supported cloud-provider items use recoverable macOS recycling. SFTP/FTP and other protocol-based servers may not provide a Trash, so remote deletion can be permanent. Review confirmations and keep backups of important data.</p>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Is file removal safe?', text: 'Check whether the path shown in the confirmation is local or remote before you confirm removal.'}" />
                 </article>
 
                 <article class="faq-item">
                     <h3>Does Cleanup delete files automatically?</h3>
                     <p>No. The automatic scan gradually adds suggestions from eligible local locations to the Cleanup tab. You select what to remove; duplicate groups retain at least one copy, and the app checks candidates again before moving them to Trash. Apple's on-device model can review possible app leftovers when available. <a href="/cleanup">See how Cleanup works</a>.</p>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Does Cleanup delete files automatically?', text: 'Review duplicates as a group and choose which copy to keep before confirming.'}" />
                 </article>
 
                 <article class="faq-item">
                     <h3>Which remote and cloud connections are supported?</h3>
                     <p>SFTP and FTP servers open inside the panels with saved connections. The network neighborhood discovers and mounts SMB and AFP shares. Mounted cloud storage works as part of the file workflow. Share+Link supports Google Drive, Dropbox, and optional Cloudflare R2 media uploads. <a href="/share-link">See how Share+Link works</a>.</p>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Which remote and cloud connections are supported?', text: 'Use saved connections for repeat SFTP or FTP sessions, and Network Neighborhood to look for SMB or AFP shares.'}" />
                 </article>
 
                 <article class="faq-item faq-item-installation">
                     <h3>How do I install it?</h3>
                     <p>Download the signed DMG, open it, drag MiMiNavigator to Applications, and launch it. No App Store and no extra installer.</p>
-                    <button type="button"
+                    <button #installTip type="button"
                             class="installation-preview-button"
-                            aria-label="Enlarge the MiMiNavigator installation screenshot"
-                            (click)="openPreview('navigator/Installation.png', 'Installing MiMiNavigator')">
+                            aria-label="Preview the MiMiNavigator installation screenshot"
+                            aria-haspopup="dialog" [attr.aria-expanded]="pageTip.overlayVisible() && tipTrigger === installTip"
+                            (click)="showPageTip(pageTip, $event, {
+                                title: 'Installing MiMiNavigator',
+                                text: 'Drag the app icon onto Applications, then launch it from that folder.',
+                                image: {src: '/images/navigator/Installation.png', alt: 'DMG window with the MiMiNavigator icon and Applications folder'}
+                            })">
                         <img src="/images/navigator/Installation.png"
                              width="841"
                              height="635"
                              loading="lazy"
                              alt="Drag MiMiNavigator to the Applications folder to install it">
-                        <span class="installation-preview-zoom" aria-hidden="true">↗</span>
+                        <span class="installation-preview-zoom material-icons-outlined" aria-hidden="true">lightbulb</span>
                     </button>
                 </article>
 
                 <article class="faq-item">
                     <h3>Is it really free?</h3>
                     <p>Yes. No trial, subscription, or hidden fee. The source is available under AGPL-3.0.</p>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Is it really free?', text: 'Download the signed DMG from the Release Centre or consult the developer guide to build from source.'}" />
                 </article>
             </div>
 
@@ -622,48 +697,6 @@
             </a>
         </section>
     </main>
-
-    <!--suppress HtmlUnknownTag -->
-    <p-galleria
-            [visible]="heroGalleryVisible"
-            (visibleChange)="onHeroGalleryVisibleChange($event)"
-            [value]="heroGalleryImages"
-            [(activeIndex)]="heroGalleryActiveIndex"
-            (activeIndexChange)="onHeroGalleryActiveIndexChange($event)"
-            [fullScreen]="true"
-            [showItemNavigators]="true"
-            [showItemNavigatorsOnHover]="false"
-            [showThumbnailNavigators]="true"
-            [showThumbnails]="true"
-            [showIndicators]="false"
-            [circular]="true"
-            [numVisible]="5"
-            [responsiveOptions]="galleryResponsiveOptions"
-            [containerStyle]="{ 'max-width': '100vw' }">
-        <ng-template #itempreviousicon><span aria-hidden="true">‹</span><span class="gallery-control-label">Previous screenshot</span></ng-template>
-        <ng-template #itemnexticon><span aria-hidden="true">›</span><span class="gallery-control-label">Next screenshot</span></ng-template>
-        <ng-template #item let-item>
-            <div class="gallery-popup-frame">
-                <img [src]="item.itemImageSrc"
-                     [alt]="item.alt"
-                     [attr.width]="item.width"
-                     [attr.height]="item.height"
-                     class="gallery-popup-image"
-                     [style.max-width]="'min(94vw, ' + (item.width / displayPixelRatio) + 'px)'">
-                <div class="gallery-popup-meta">
-                    <span class="gallery-popup-counter">{{ heroGalleryDialogProgressLabel }}</span>
-                    <span class="gallery-popup-title">{{ item.title }}</span>
-                    <span class="gallery-popup-dimensions">{{ item.width }} × {{ item.height }} px</span>
-                    <button type="button" class="button button-secondary" (click)="openGalleryDetail()">Zoom &amp; inspect</button>
-                </div>
-            </div>
-        </ng-template>
-        <ng-template #thumbnail let-item>
-            <img [src]="item.thumbnailImageSrc"
-                 alt="" [attr.width]="item.width" [attr.height]="item.height" loading="lazy"
-                 class="gallery-popup-thumbnail">
-        </ng-template>
-    </p-galleria>
 
     <footer class="footer">
         <a class="brand footer-brand brand-logo-link" [routerLink]="['/']" fragment="top" aria-label="MiMiNavigator home">

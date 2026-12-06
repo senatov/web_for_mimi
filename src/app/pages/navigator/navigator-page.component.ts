@@ -11,12 +11,9 @@
 
 import {AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, inject, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {CommonModule} from '@angular/common';
-import {MatDialog, MatDialogModule} from '@angular/material/dialog';
-import {PreviewDialogComponent, PreviewDialogData} from '../../preview-dialog.component';
 import {GitHubReleaseAsset} from '../../github.models';
 import {GitHubService, RecentCommitViewModel} from '../../github.service';
-import {GalleriaModule} from 'primeng/galleria';
-import {PopoverModule} from 'primeng/popover';
+import {Popover, PopoverModule} from 'primeng/popover';
 import {CardModule} from 'primeng/card';
 import {DividerModule} from 'primeng/divider';
 import {TagModule} from 'primeng/tag';
@@ -25,7 +22,7 @@ import {ProjectSwitcherComponent} from '../../project-switcher.component';
 import {PageMetadataService} from '../../page-metadata.service';
 import {navigatorMinimumMacOS} from '../../navigator-platform';
 import {coreToolCards, productDetailCards} from './navigator-feature-cards';
-import {GalleryImageItem, navigatorGalleryImages, navigatorImageBasePath} from './navigator-gallery';
+import {GalleryImageItem, navigatorGalleryImages} from './navigator-gallery';
 import {createReleaseHeadline, extractReleaseNoteSections, extractReleaseSummary, ReleaseNoteSection} from './navigator-release-notes';
 import {register, SwiperContainer} from 'swiper/element/bundle';
 
@@ -39,17 +36,22 @@ type AnalyticsEventName =
     | 'releases_click'
     | 'screenshot_open';
 
+interface PageTip {
+        title: string;
+        text?: string;
+        image?: {src: string; alt: string};
+}
+
 @Component({
         selector: 'app-navigator-page',
         standalone: true,
-        imports: [CommonModule, MatDialogModule, GalleriaModule, PopoverModule, CardModule, DividerModule, TagModule, RouterLink, ProjectSwitcherComponent],
+        imports: [CommonModule, PopoverModule, CardModule, DividerModule, TagModule, RouterLink, ProjectSwitcherComponent],
         schemas: [CUSTOM_ELEMENTS_SCHEMA],
         templateUrl: './navigator-page.component.html',
         styleUrls: ['../../styles/app.css', '../../styles/trends/page.css', '../../styles/navigator/prime.css', '../../styles/navigator/gallery.css', '../../styles/portal.css'],
         changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class NavigatorPageComponent implements OnInit, AfterViewInit, OnDestroy {
-        private readonly dialog = inject(MatDialog);
         private readonly cdr = inject(ChangeDetectorRef);
         private readonly gitHubService = inject(GitHubService);
         private readonly pageMetadata = inject(PageMetadataService);
@@ -68,7 +70,6 @@ export class NavigatorPageComponent implements OnInit, AfterViewInit, OnDestroy 
         protected latestReleaseUrl = this.releasesPageUrl;
         protected minimumMacOSVersion = 'macOS 27';
         protected readonly linkedInProfileUrl = 'https://www.linkedin.com/in/iakov-senatov-07060765/';
-        private readonly previewDialogHint = 'Press Esc or click outside to close';
         private homebrewCopyTimerId: number | null = null;
         private latestReleaseIsoDate: string | null = null;
         private latestDmgIsoDate: string | null = null;
@@ -81,15 +82,11 @@ export class NavigatorPageComponent implements OnInit, AfterViewInit, OnDestroy 
         ];
         protected releaseNotesLoading = true;
         protected releaseNoteSections: ReleaseNoteSection[] = [];
-        protected heroGalleryVisible = false;
-        protected heroGalleryActiveIndex = 0;
         protected heroCarouselIndex = 0;
+        protected activeTip?: PageTip;
+        protected tipTrigger?: HTMLButtonElement;
         protected homebrewCopied = false;
         protected homebrewCopyStatus = '';
-        protected readonly galleryResponsiveOptions = [
-                {breakpoint: '900px', numVisible: 4},
-                {breakpoint: '600px', numVisible: 2}
-        ];
         protected readonly heroGalleryImages: GalleryImageItem[] = navigatorGalleryImages;
         protected readonly displayPixelRatio = Math.max(1, window.devicePixelRatio || 1);
         protected readonly isMobileDevice = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
@@ -121,7 +118,6 @@ export class NavigatorPageComponent implements OnInit, AfterViewInit, OnDestroy 
         private readonly onSlideChange = () => {
                 const index = this.gallery?.nativeElement.swiper?.activeIndex ?? 0;
                 this.heroCarouselIndex = index;
-                this.heroGalleryActiveIndex = index;
                 this.cdr.markForCheck();
         };
 
@@ -181,28 +177,9 @@ export class NavigatorPageComponent implements OnInit, AfterViewInit, OnDestroy 
                 }, 2_400);
         }
 
-        protected openHeroGallery(event?: Event): void {
-                event?.preventDefault();
-                event?.stopPropagation();
-                this.heroGalleryActiveIndex = this.heroCarouselIndex;
-                this.heroGalleryVisible = true;
-
-                this.trackEvent('screenshot_open', {
-                        image: this.heroGalleryCurrentItem.itemImageSrc,
-                        gallerySize: this.heroGalleryImages.length
-                });
-
-                this.cdr.markForCheck();
-        }
-
-        protected onHeroGalleryActiveIndexChange(index: number): void {
-                this.selectHeroGalleryImage(index);
-        }
-
         protected selectHeroGalleryImage(index: number): void {
                 if (index < 0 || index >= this.heroGalleryImages.length) return;
                 this.heroCarouselIndex = index;
-                this.heroGalleryActiveIndex = index;
                 this.gallery?.nativeElement.swiper?.slideTo(index);
                 this.cdr.markForCheck();
         }
@@ -223,31 +200,6 @@ export class NavigatorPageComponent implements OnInit, AfterViewInit, OnDestroy 
                 this.selectHeroGalleryImage(nextIndex);
         }
 
-        protected onHeroGalleryKeydown(event: KeyboardEvent): void {
-                if (event.key === 'ArrowLeft') {
-                        this.showPreviousHeroGalleryImage(event);
-                        return;
-                }
-
-                if (event.key === 'ArrowRight') {
-                        this.showNextHeroGalleryImage(event);
-                        return;
-                }
-
-                if (event.key === 'Enter' || event.key === ' ') {
-                        event.preventDefault();
-                        this.openHeroGallery();
-                }
-        }
-
-        protected openHeroGalleryAt(index: number, event?: Event): void {
-                event?.preventDefault();
-                event?.stopPropagation();
-
-                this.selectHeroGalleryImage(index);
-                this.openHeroGallery();
-        }
-
         protected trackRecentCommit(_: number, commit: RecentCommitViewModel): string {
                 return commit.hash;
         }
@@ -260,59 +212,28 @@ export class NavigatorPageComponent implements OnInit, AfterViewInit, OnDestroy 
                 return item;
         }
 
-        protected get heroGalleryCurrentItem(): GalleryImageItem {
-                return this.heroGalleryImages[this.heroCarouselIndex];
-        }
-
-        protected get heroGalleryDialogItem(): GalleryImageItem {
-                return this.heroGalleryImages[this.heroGalleryActiveIndex];
-        }
-
         protected get heroGalleryProgressLabel(): string {
                 return `${this.heroCarouselIndex + 1} / ${this.heroGalleryImages.length}`;
         }
 
-        protected get heroGalleryDialogProgressLabel(): string {
-                return `${this.heroGalleryActiveIndex + 1} / ${this.heroGalleryImages.length}`;
+        protected showPageTip(popover: Popover, event: MouseEvent, tip: PageTip): void {
+                const trigger = event.currentTarget as HTMLButtonElement;
+                if (popover.overlayVisible() && this.tipTrigger === trigger) {
+                        this.closePageTip(popover);
+                        return;
+                }
+
+                this.activeTip = tip;
+                this.tipTrigger = trigger;
+                if (tip.image) {
+                        this.trackEvent('screenshot_open', {image: tip.image.src});
+                }
+                popover.toggle(event, trigger);
         }
 
-        protected onHeroGalleryVisibleChange(visible: boolean): void {
-                this.heroGalleryVisible = visible;
-
-                if (!visible) this.selectHeroGalleryImage(this.heroGalleryActiveIndex);
-
-                this.cdr.markForCheck();
-        }
-
-        protected openPreview(imageName: string, windowName: string): void {
-                this.trackEvent('screenshot_open', {
-                        image: imageName
-                });
-
-                const dialogData: PreviewDialogData = {
-                        imageUrl: `${navigatorImageBasePath}/${imageName}`,
-                        altText: `Preview for ${windowName}`,
-                        title: windowName,
-                        hint: this.previewDialogHint
-                };
-
-                this.dialog.open(PreviewDialogComponent, {
-                        data: dialogData,
-                        width: '96vw',
-                        height: '94dvh',
-                        maxWidth: '1600px',
-                        maxHeight: '94dvh',
-                        panelClass: 'preview-dialog-panel',
-                        backdropClass: 'preview-dialog-backdrop',
-                        autoFocus: 'first-tabbable',
-                        restoreFocus: true,
-                });
-        }
-
-        protected openGalleryDetail(): void {
-                const item = this.heroGalleryDialogItem;
-                this.onHeroGalleryVisibleChange(false);
-                this.openPreview(item.itemImageSrc.replace('/images/', ''), item.title);
+        protected closePageTip(popover: Popover): void {
+                popover.hide();
+                this.tipTrigger?.focus();
         }
 
         private stopHomebrewCopyTimer(): void {
