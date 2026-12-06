@@ -14,10 +14,14 @@ import {CommonModule} from '@angular/common';
 import {GitHubReleaseAsset} from '../../github.models';
 import {GitHubService, RecentCommitViewModel} from '../../github.service';
 import {Popover, PopoverModule} from 'primeng/popover';
+import {CardModule} from 'primeng/card';
+import {DividerModule} from 'primeng/divider';
+import {TagModule} from 'primeng/tag';
 import {RouterLink} from '@angular/router';
 import {ProjectSwitcherComponent} from '../../project-switcher.component';
 import {PageMetadataService} from '../../page-metadata.service';
 import {navigatorMinimumMacOS} from '../../navigator-platform';
+import {coreToolCards, productDetailCards} from './navigator-feature-cards';
 import {GalleryImageItem, navigatorGalleryImages} from './navigator-gallery';
 import {extractReleaseNoteSections, extractReleaseSummary, ReleaseNoteSection} from './navigator-release-notes';
 import {register, SwiperContainer} from 'swiper/element/bundle';
@@ -39,7 +43,7 @@ interface PageTip {
 @Component({
         selector: 'app-navigator-page',
         standalone: true,
-        imports: [CommonModule, PopoverModule, RouterLink, ProjectSwitcherComponent],
+        imports: [CommonModule, PopoverModule, CardModule, DividerModule, TagModule, RouterLink, ProjectSwitcherComponent],
         schemas: [CUSTOM_ELEMENTS_SCHEMA],
         templateUrl: './navigator-page.component.html',
         styleUrls: ['../../styles/app.css', '../../styles/trends/page.css', '../../styles/navigator/prime.css', '../../styles/navigator/gallery.css', '../../styles/portal.css'],
@@ -69,6 +73,10 @@ export class NavigatorPageComponent implements OnInit, OnDestroy {
         private releaseAgeTimerId: number | null = null;
 
         protected recentCommits: RecentCommitViewModel[] = [];
+        protected readonly highlightGroups = [
+                {id: 'hero-product-details-title', title: 'Product details', cards: productDetailCards, proof: true},
+                {id: 'hero-core-tools-title', title: 'Core tools', cards: coreToolCards, proof: false}
+        ];
         protected releaseNotesLoading = true;
         protected releaseNoteSections: ReleaseNoteSection[] = [];
         protected heroCarouselIndex = 0;
@@ -79,6 +87,8 @@ export class NavigatorPageComponent implements OnInit, OnDestroy {
         protected readonly heroGalleryImages: GalleryImageItem[] = navigatorGalleryImages;
         protected displayPixelRatio = 1;
         protected readonly homebrewInstallCommand = 'brew tap senatov/tap >/dev/null && "$(brew --repo senatov/tap)/scripts/install-miminavigator"';
+
+        protected readonly downloadPitchText = 'Work in two persistent panels with exact active-panel mirroring, TC-style hotkeys, document content search, read-only Git status, List, Preview, and Tree views, remote servers, archive folders, media conversion, and cloud sharing. The native SwiftUI + AppKit app is free, open source, and distributed as a signed, notarized DMG.';
 
         constructor() {
                 afterNextRender(() => {

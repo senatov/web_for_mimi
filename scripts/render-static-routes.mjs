@@ -183,6 +183,14 @@ if ($home('app-root[ng-server-context="ssg"] main').length !== 1
     throw new Error('Expected the prerendered Navigator page and its guide links in the homepage HTML.');
 }
 
+const homepageSectionLinks = $home('header nav.topnav a').toArray()
+    .map(element => $home(element).attr('href'));
+for (const section of ['features', 'preview', 'faq', 'download']) {
+    if (!homepageSectionLinks.includes(`/#${section}`) || $home(`main section#${section} h2`).length === 0) {
+        throw new Error(`Expected homepage navigation and readable content for #${section} in the prerendered HTML.`);
+    }
+}
+
 const homeStructuredData = $home('script[type="application/ld+json"]').toArray()
     .map(element => JSON.parse($home(element).text()));
 if (!homeStructuredData.some(data => [data['@type']].flat().includes('SoftwareApplication')

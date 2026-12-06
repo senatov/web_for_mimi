@@ -23,6 +23,15 @@
         </div>
     </ng-template>
 
+    <ng-template #textTip let-title="title" let-text="text">
+        <button #tipButton type="button" class="page-tip-trigger" aria-haspopup="dialog"
+                [attr.aria-label]="'Tip: ' + title"
+                [attr.aria-expanded]="pageTip.overlayVisible() && tipTrigger === tipButton"
+                (click)="showPageTip(pageTip, $event, {title, text})">
+            <span class="material-icons-outlined" aria-hidden="true">lightbulb</span> Tip
+        </button>
+    </ng-template>
+
     <p-popover #pageTip appendTo="body" styleClass="highlight-bubble navigator-page-tip" [ariaLabel]="activeTip?.title">
         @if (activeTip; as tip) {
             <div class="hero-highlight-story navigator-tip-content" (keydown.escape)="closePageTip(pageTip)">
@@ -45,9 +54,9 @@
         <section class="hero">
             <div class="hero-copy">
                 <div class="hero-summary">
+                    <p class="product-platform">Native file manager · macOS</p>
                     <h1>MiMiNavigator</h1>
-                    <p class="hero-lede">A free dual-pane file manager for Mac.</p>
-                    <p class="hero-note">Open two folders side by side and copy or move files between them. Tabs and views are saved between sessions.</p>
+                    <p class="hero-lede">A dual-pane Finder alternative for Mac.</p>
 
                     <div class="hero-actions">
                         <ng-container *ngTemplateOutlet="macDownload; context: {$implicit: 'hero'}" />
@@ -84,18 +93,22 @@
                             }
 
                             <div class="release-popover-actions">
-                                <a [href]="latestReleaseUrl" target="_blank" rel="noopener noreferrer">Full notes on GitHub</a>
+                                <a [routerLink]="['/']" fragment="download" (click)="releasePopover.hide()">Full release notes</a>
                             </div>
                         </div>
                     </p-popover>
                 </div>
 
+                <p class="hero-note">
+                    Browse two folders side by side, find and rename files, open archives, and work with remote servers
+                    in one Commander-style workspace.
+                </p>
             </div>
 
             <div class="hero-visual" aria-label="MiMiNavigator screenshot gallery">
                 <section class="trends-hero-gallery" id="preview" aria-label="MiMiNavigator screenshots">
                     <div class="trends-gallery-intro">
-                        <h2>Screenshots</h2>
+                        <h2>A look inside MiMiNavigator</h2>
                     </div>
                     <div class="trends-gallery navigator-gallery" aria-label="MiMiNavigator screenshot gallery">
                         <swiper-container #gallery init="false" class="trends-gallery-track" aria-label="Screenshots">
@@ -111,7 +124,8 @@
                                         <span class="trends-gallery-zoom">Preview screenshot</span>
                                     </button>
                                     <div class="trends-gallery-caption">
-                                        <strong>{{ img.title }}</strong>
+                                        <h3>{{ img.title }}</h3>
+                                        <p>{{ img.width }} × {{ img.height }} px</p>
                                     </div>
                                 </swiper-slide>
                             }
@@ -136,38 +150,65 @@
             </div>
         </section>
 
-        <section class="feature-overview" id="features" aria-labelledby="features-title">
-            <h2 id="features-title">File management features</h2>
-            <div class="feature-clusters">
-                <article class="feature-cluster">
-                    <h3>Search and rename</h3>
-                    <p>Search by name or by text inside PDFs and Office documents. Preview batch renames before applying them.</p>
-                </article>
-                <article class="feature-cluster">
-                    <h3>Archives and servers</h3>
-                    <p>Browse ZIP, RAR, 7z and other archives like folders. Save SFTP and FTP connections or discover SMB and AFP shares.</p>
-                </article>
-                <article class="feature-cluster">
-                    <h3>Photos and media</h3>
-                    <p>Restore photo dates from EXIF or convert a batch of images. The app also converts video and audio.</p>
-                    <p><a href="/photo-metadata">Photo metadata guide</a> · <a href="/media-converter">Media converter guide</a></p>
-                </article>
-                <article class="feature-cluster">
-                    <h3>Cleanup and sharing</h3>
-                    <p>Review local duplicates before moving them to Trash. Create share links for files in Google Drive or Dropbox.</p>
-                    <p><a href="/cleanup">Cleanup guide</a> · <a href="/share-link">Share+Link guide</a></p>
-                </article>
-            </div>
-        </section>
-
         <section class="pricing" id="download" aria-labelledby="navigator-release-section-title">
             <div class="release-section-header">
-                <h2 id="navigator-release-section-title">Download and install</h2>
+                <div class="section-kicker">Release Centre</div>
+                <h2 id="navigator-release-section-title">Download, install, and inspect the latest build</h2>
             </div>
+            <div class="release-panel">
+                <section class="commit-feed" aria-label="Latest commits and release changes">
+                    <div class="commit-feed-scroller" aria-label="Recent MiMiNavigator commits and latest release changes">
+                        <h3 class="release-feed-title">Development activity</h3>
+                        <p class="release-feed-note">Recent commits may include changes not yet included in the downloadable release.</p>
+                        <div class="commit-list" role="list" aria-label="Recent MiMiNavigator commits">
+                            @if (recentCommits.length > 0) {
+                                <a *ngFor="let commit of recentCommits; trackBy: trackRecentCommit"
+                                   class="commit-item"
+                                   [href]="commit.url"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   [attr.aria-label]="'Open commit ' + commit.shortHash + ' on GitHub'"
+                                   [attr.title]="commit.message">
+                                    <span class="commit-time">{{ commit.time }}</span>
+                                    <span class="commit-message">{{ commit.message }}</span>
+                                </a>
+                            } @else {
+                                <div class="commit-feed-empty">
+                                    Unable to load recent commits.
+                                </div>
+                            }
+                        </div>
+                        @if (releaseNoteSections.length > 0) {
+                            <div class="release-notes-inline" aria-label="Latest release changes">
+                                <h3 class="release-feed-title">Release notes · {{ latestVersion }}</h3>
+                                <section *ngFor="let section of releaseNoteSections; trackBy: trackReleaseNoteSection"
+                                         class="release-note-section">
+                                    <h4>{{ section.title }}</h4>
+                                    <ul>
+                                        <li *ngFor="let item of section.items; trackBy: trackReleaseNoteItem">{{ item }}</li>
+                                    </ul>
+                                </section>
+                            </div>
+                        } @else {
+                            <div class="commit-feed-empty">
+                                @if (releaseNotesLoading) {
+                                    Release changes are loading.
+                                } @else {
+                                    Release notes are unavailable here.
+                                    <a [href]="latestReleaseUrl" target="_blank" rel="noopener noreferrer">See releases on GitHub</a>.
+                                }
+                            </div>
+                        }
+                    </div>
+                </section>
+            </div>
+
             <div class="pricing-card-column">
                 <div class="price-card">
-                    <h3>Disk image (DMG)</h3>
-                    <p>Open the disk image, then drag MiMiNavigator into Applications.</p>
+                    <div class="download-release-heading">
+                        <h3>Disk image (DMG)</h3>
+                        <p>Open the disk image, then drag MiMiNavigator into Applications.</p>
+                    </div>
                     @if (!releaseNotesLoading) {
                         <div class="price-meta">
                             <p class="price-copy"><span class="price-label">Version</span> <strong>{{ latestVersion }}</strong></p>
@@ -178,6 +219,10 @@
                         </div>
                     }
                     <ng-container *ngTemplateOutlet="macDownload; context: {$implicit: 'pricing'}" />
+                    <div class="download-pitch">
+                        <h2>Free, open-source, native macOS software</h2>
+                        <p>{{ downloadPitchText }}</p>
+                    </div>
                     <p class="price-copy release-card-link">
                         <a [href]="latestReleaseUrl" target="_blank" rel="noopener noreferrer">Open this release on GitHub</a>
                     </p>
@@ -187,14 +232,46 @@
                     </p>
                 </div>
 
+                <aside class="known-issues-card" aria-labelledby="known-issues-title">
+                    <div class="known-issues-copy">
+                        <span class="known-issues-kicker">Before you install</span>
+                        <h2 id="known-issues-title">Known issues and fixes</h2>
+                        <p>Review reported limitations, resolved problems, and the improvements already applied.</p>
+                    </div>
+                    <a class="button known-issues-button"
+                       href="https://miminavi.blogspot.com/2026/05/blog-post.html"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Read about known MiMiNavigator issues and fixes">
+                        <span class="material-icons-outlined" aria-hidden="true">fact_check</span>
+                        <span>Known Issues &amp; Fixes</span>
+                        <span class="material-icons-outlined known-issues-arrow" aria-hidden="true">open_in_new</span>
+                    </a>
+                </aside>
+
+                <aside class="feedback-card" aria-labelledby="feedback-title">
+                    <div>
+                        <span class="feedback-kicker">Help improve MiMiNavigator</span>
+                        <h2 id="feedback-title">Found a bug or have a suggestion?</h2>
+                        <p>Please share it in the comments or send me an email. I read every report and idea with care, and appreciate your help.</p>
+                    </div>
+                    <div class="feedback-links">
+                        <a href="https://miminavi.blogspot.com/2026/05/blog-post.html#comments"
+                           target="_blank" rel="noopener noreferrer">Leave a comment</a>
+                        <a href="mailto:javaentwickler@gmail.com">javaentwickler@gmail.com</a>
+                    </div>
+                </aside>
+
                 <section class="homebrew-card" aria-labelledby="homebrew-title">
                     <div class="homebrew-card-heading">
-                        <h3 id="homebrew-title">Homebrew</h3>
+                        <span class="homebrew-kicker">Command line</span>
+                        <h2 id="homebrew-title">Install MiMiNavigator with Homebrew</h2>
+                        <p>One command installs the current Homebrew release on your Mac.</p>
                     </div>
                     <div class="homebrew-step">
                         <span class="homebrew-step-number" aria-hidden="true">1</span>
                         <div class="homebrew-step-content">
-                            <p>Run this command in Terminal.</p>
+                            <h3>Copy and run the installer</h3>
                             <div class="homebrew-command">
                                 <div class="homebrew-terminal-bar" aria-hidden="true">
                                     <span class="homebrew-terminal-dots"><i></i><i></i><i></i></span>
@@ -218,82 +295,395 @@
                     <div class="homebrew-step">
                         <span class="homebrew-step-number" aria-hidden="true">2</span>
                         <div class="homebrew-step-content">
-                            <p>Open MiMiNavigator from Applications. If it is already installed, the command updates it when a newer release is available.</p>
+                            <h3>Open MiMiNavigator</h3>
+                            <p>Launch it from Applications. The installer updates the app only when the Homebrew release is newer than the installed copy.</p>
                         </div>
                     </div>
                     <p class="homebrew-requirement">Requires <a href="https://brew.sh/" target="_blank" rel="noopener noreferrer">Homebrew</a> and an Apple silicon Mac running {{ minimumMacOSVersion }} or newer for the current Homebrew release.</p>
                 </section>
             </div>
-            <details id="release-notes">
-                <summary>Release notes and recent commits</summary>
-                <div class="release-panel">
-                    <section class="commit-feed" aria-label="Latest commits and release changes">
-                        <div class="commit-feed-scroller" aria-label="Recent MiMiNavigator commits and latest release changes">
-                            <h3 class="release-feed-title">Development activity</h3>
-                            <p class="release-feed-note">Recent commits may include changes not yet included in the downloadable release.</p>
-                            <div class="commit-list" aria-label="Recent MiMiNavigator commits">
-                                @if (recentCommits.length > 0) {
-                                    <a *ngFor="let commit of recentCommits; trackBy: trackRecentCommit"
-                                       class="commit-item"
-                                       [href]="commit.url"
-                                       target="_blank"
-                                       rel="noopener noreferrer"
-                                       [attr.aria-label]="'Open commit ' + commit.shortHash + ' on GitHub'"
-                                       [attr.title]="commit.message">
-                                        <span class="commit-time">{{ commit.time }}</span>
-                                        <span class="commit-message">{{ commit.message }}</span>
-                                    </a>
-                                } @else {
-                                    <div class="commit-feed-empty">
-                                        No recent commits to show.
-                                    </div>
-                                }
-                            </div>
-                            @if (releaseNoteSections.length > 0) {
-                                <div class="release-notes-inline" aria-label="Latest release changes">
-                                    <h3 class="release-feed-title">Release notes · {{ latestVersion }}</h3>
-                                    <section *ngFor="let section of releaseNoteSections; trackBy: trackReleaseNoteSection"
-                                             class="release-note-section">
-                                        <h4>{{ section.title }}</h4>
-                                        <ul>
-                                            <li *ngFor="let item of section.items; trackBy: trackReleaseNoteItem">{{ item }}</li>
-                                        </ul>
-                                    </section>
-                                </div>
-                            } @else {
-                                <div class="commit-feed-empty">
-                                    @if (releaseNotesLoading) {
-                                        Release changes are loading.
-                                    } @else {
-                                        Release notes are unavailable here.
-                                        <a [href]="latestReleaseUrl" target="_blank" rel="noopener noreferrer">See releases on GitHub</a>.
-                                    }
-                                </div>
-                            }
-                        </div>
-                    </section>
-                </div>
-            </details>
         </section>
 
-        <section class="roadmap-section" id="faq" aria-labelledby="faq-title">
-            <h2 id="faq-title">Frequently asked questions</h2>
-            <div class="faq-grid">
-                <article class="faq-item">
-                    <h3>Which versions of macOS are supported?</h3>
-                    <p>The current release requires Apple silicon and macOS 27 or later. For macOS 26, download
-                        <a href="https://github.com/senatov/MiMiNavigator/releases/tag/v0.9.1.2">version 0.9.1.2</a>.</p>
+        <aside class="support-transition" aria-label="macOS compatibility update">
+            <strong>macOS 26 support ends with v0.9.1.2.</strong>
+            <span>This is the last compatible release for macOS 26. v0.9.1.3 and newer require macOS 27 or newer.</span>
+            <a href="https://github.com/senatov/MiMiNavigator/releases/tag/v0.9.1.2" target="_blank" rel="noopener noreferrer">Get the macOS 26 release</a>
+        </aside>
+
+        <div class="hero-highlights" aria-label="MiMiNavigator at a glance">
+            @for (group of highlightGroups; track group.id) {
+                <section class="hero-highlight-group" [attr.aria-labelledby]="group.id">
+                    <div class="hero-highlight-heading">
+                        <h2 [id]="group.id">{{ group.title }}</h2>
+                    </div>
+                    <ul class="hero-highlight-grid">
+                        @for (item of group.cards; track item.title) {
+                            <li>
+                                <button #trigger type="button" class="hero-highlight"
+                                        [class.hero-highlight-proof]="group.proof"
+                                        [class.hero-highlight-selected]="bubble.overlayVisible()"
+                                        [attr.aria-expanded]="bubble.overlayVisible()"
+                                        aria-haspopup="dialog" (click)="bubble.toggle($event)">
+                                    <span class="material-icons-outlined" aria-hidden="true">{{ item.icon }}</span>
+                                    <span>{{ item.title }}</span>
+                                </button>
+
+                                <p-popover #bubble appendTo="body" styleClass="highlight-bubble" [ariaLabel]="item.title">
+                                    <div class="hero-highlight-story" (keydown.escape)="bubble.hide(); trigger.focus()">
+                                        <span class="hero-highlight-story-mascot" aria-hidden="true">{{ item.emoji }}</span>
+                                        <div class="hero-highlight-story-copy">
+                                            <div class="hero-highlight-story-heading">
+                                                <strong>{{ item.title }}</strong>
+                                                <button type="button" autofocus aria-label="Close explanation"
+                                                        (click)="bubble.hide(); trigger.focus()">×</button>
+                                            </div>
+                                            <p>{{ item.description }}</p>
+                                            <a [href]="item.commitUrl" target="_blank" rel="noopener noreferrer">Why it works this way</a>
+                                        </div>
+                                    </div>
+                                </p-popover>
+                            </li>
+                        }
+                    </ul>
+                </section>
+            }
+        </div>
+
+        <section class="prime-workflow" aria-labelledby="navigator-workflow-title">
+            <div class="prime-section-heading">
+                <div>
+                    <div class="section-kicker">One workspace, complete flow</div>
+                    <h2 id="navigator-workflow-title">From finding a file to delivering it</h2>
+                </div>
+                <p-tag value="Commander workflow" severity="info" [rounded]="true"></p-tag>
+            </div>
+            <p-divider></p-divider>
+            <div class="prime-workflow-grid">
+                <p-card header="Find" subheader="Names, metadata and document content">
+                    <p>Search ordinary files, PDF and Microsoft Office content, archives, large forgotten items, empty folders, and application leftovers.</p>
+                    <p-tag value="Actionable results" severity="success"></p-tag>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Find', text: 'Switch from name matching to content search when you know a phrase from a document.'}" />
+                </p-card>
+                <p-card header="Act" subheader="Two panels keep context visible">
+                    <p>Preview, copy, move, batch rename, and manage archives. Hand comparisons to your preferred external tool.</p>
+                    <p-tag value="Keyboard + mouse" severity="secondary"></p-tag>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Act', text: 'Use the other panel for the destination and check both paths before copying or moving.'}" />
+                </p-card>
+                <p-card header="Connect" subheader="Local, remote and network locations">
+                    <p>Browse SFTP and FTP servers, discover SMB and AFP shares, use mounted cloud drives, and treat archives like folders.</p>
+                    <p-tag value="Reusable profiles" severity="warn"></p-tag>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Connect', text: 'Save a server connection when you return to the same SFTP or FTP location regularly.'}" />
+                </p-card>
+                <p-card header="Share" subheader="Links without leaving the panels">
+                    <p>Create Google Drive or Dropbox view links, or upload media to your own public Cloudflare R2 bucket for a direct link.</p>
+                    <p-tag value="Choose each provider" severity="info"></p-tag>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Share', text: 'Choose a cloud provider for a shared file link, or your configured R2 bucket for direct media links.'}" />
+                </p-card>
+            </div>
+        </section>
+
+        <section class="latest-improvements" aria-labelledby="navigator-latest-title">
+            <div class="section-heading-block">
+                <h2 id="navigator-latest-title">Photo dates, Finder Comments, and batch conversion</h2>
+                <p>In v0.9.2.5, you can restore dates from EXIF and convert a group of photos directly from the file panel.</p>
+            </div>
+            <div class="improvement-grid">
+                <article>
+                    <span class="material-icons-outlined" aria-hidden="true">event</span>
+                    <h3>Restore the date taken</h3>
+                    <p>In the thumbnail grid, choose Apply Photo Metadata to set the Mac file creation date from EXIF, even for photos without GPS.</p>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Restore the date taken', text: 'If a photo lacks a capture date in EXIF, check its existing file dates before making batch changes.'}" />
                 </article>
-                <article class="faq-item">
-                    <h3>Where can I get the source code?</h3>
-                    <p>MiMiNavigator is free under the AGPL-3.0. See the <a href="/developers">developer guide</a> for build instructions.</p>
+                <article>
+                    <span class="material-icons-outlined" aria-hidden="true">public</span>
+                    <h3>Read photo locations</h3>
+                    <p>Open the thumbnail globe in your preferred map. When a photo has GPS and a capture date, Apply Photo Metadata can also add an English place name and date to Finder Comments.</p>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Read photo locations', text: 'The globe is available for photos with GPS coordinates. Choose your map provider in settings.'}" />
                 </article>
-                <article class="faq-item">
-                    <h3>Where can I report a problem?</h3>
-                    <p>Check the <a href="https://miminavi.blogspot.com/2026/05/blog-post.html">known issues</a>
-                        or <a href="mailto:javaentwickler@gmail.com">send a report by email</a>.</p>
+                <article>
+                    <span class="material-icons-outlined" aria-hidden="true">perm_media</span>
+                    <h3>Convert photos in batches</h3>
+                    <p>Select files with the same extension to convert formats such as HEIC to JPEG. Results stay beside the originals and can inherit both file timestamps from EXIF.</p>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Convert photos in batches', text: 'Select a group with the same extension, then choose the target format before starting conversion.'}" />
                 </article>
             </div>
+            <div class="development-update" aria-label="Feature guides">
+                <div>
+                    <span class="development-update-kicker">Feature guides</span>
+                    <h3>Photo metadata, media conversion, Cleanup, and cloud sharing</h3>
+                    <p>Restore photo creation dates from EXIF, add GPS locations to Finder Comments, and batch convert HEIC images with metadata.</p>
+                </div>
+                <nav aria-label="MiMiNavigator feature guides">
+                    <a href="/photo-metadata">Photo EXIF dates, GPS and batch HEIC conversion ↗</a>
+                    <a href="/cleanup">Mac Cleanup and Apple Intelligence ↗</a>
+                    <a href="/media-converter">Media converter for macOS ↗</a>
+                    <a href="/share-link">Google Drive and Dropbox share links ↗</a>
+                </nav>
+            </div>
+            <div class="development-update" aria-label="Developer documentation">
+                <div>
+                    <h3>Build and contribute</h3>
+                    <p>Build from the public checkout, see how MiMiKits binaries are distributed, and find third-party notices and reporting channels.</p>
+                </div>
+                <a href="/developers">Developer guide <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
+
+        <section class="navigator-command-center" aria-labelledby="command-center-title">
+            <div class="prime-section-heading command-center-heading">
+                <div>
+                    <div class="section-kicker">Operation feedback</div>
+                    <h2 id="command-center-title">Keep track of file operations</h2>
+                    <p>Compact notices summarize completed actions. Open the history control to review the latest 32 operations across sessions.</p>
+                </div>
+                <div class="command-center-tags" aria-label="Current release capabilities">
+                    <p-tag value="Persistent notice history" severity="success"></p-tag>
+                    <p-tag value="Source → destination paths" severity="info"></p-tag>
+                    <p-tag value="Theme-aware" severity="secondary"></p-tag>
+                </div>
+            </div>
+            <p-divider align="left"><span class="divider-caption">WHAT STAYS VISIBLE</span></p-divider>
+            <div class="command-center-grid">
+                <p-card header="Two persistent panels">
+                    <p>Source and destination remain on screen together, with independent tabs, sorting, paths, selection, and List, Preview, or Tree views.</p>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Two persistent panels', text: 'Keep different views open side by side, such as a file list in one panel and previews in the other.'}" />
+                </p-card>
+                <p-card header="Numbered operation history">
+                    <p>Recent animated notices retain timestamps and available From/To paths, use your configured colors, and survive restart.</p>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Numbered operation history', text: 'Open the history control to check the time and the available source and destination of a recent operation.'}" />
+                </p-card>
+                <p-card header="Clear deletion behavior">
+                    <p>Local items use recoverable macOS recycling where supported. Protocol-based remote deletion may be permanent; review the destination before confirming.</p>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Clear deletion behavior', text: 'Read the destination and deletion behavior in the confirmation, especially on remote servers.'}" />
+                </p-card>
+            </div>
+        </section>
+
+        <section class="feature-overview" id="features">
+            <div class="section-kicker">Features</div>
+            <div class="section-heading-block">
+                <h2>Tools for everyday file management</h2>
+                <p>
+                    MiMiNavigator combines TC-style menus and hotkeys with persistent tabs and views,
+                    Find Files, Multi-Rename, remote access, Archive VFS, media conversion, and cloud sharing.
+                </p>
+            </div>
+
+            <div class="feature-clusters">
+                <article class="feature-cluster">
+
+                    <h3>Dual-panel workflow</h3>
+                    <p>Work with two locations side by side, keep tabs and views between sessions, mirror the active workspace into the opposite panel, and drop files onto the fixed Parent row without juggling Finder windows.</p>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Dual-panel workflow', text: 'Keep a destination tab open on one side while looking through source folders on the other.'}" />
+                </article>
+
+                <article class="feature-cluster">
+
+                    <h3>Find and clean</h3>
+                    <p>Search names and text inside ordinary, PDF, and Microsoft Office files. The Cleanup tab suggests eligible local duplicates and stale items for review; it never deletes them automatically.</p>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Find and clean', text: 'Use Find Files for specific names or document text. Open Cleanup when you want to review disk space candidates.'}" />
+                </article>
+
+                <article class="feature-cluster">
+
+                    <h3>Rename and archives</h3>
+                    <p>Rename whole batches with a clear preview, and work with more than 50 archive formats as naturally as you work with ordinary folders.</p>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Rename and archives', text: 'Check the names in Multi-Rename’s preview before applying a batch operation.'}" />
+                </article>
+
+                <article class="feature-cluster">
+
+                    <h3>Remote, cloud, and media</h3>
+                    <p>Use remote servers, network shares, mounted cloud storage, sharing links, previews, metadata, and media conversion without leaving the familiar two-panel workspace.</p>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Remote, cloud, and media', text: 'Use Connections to open a saved server, and Share+Link when you need a provider link to send.'}" />
+                </article>
+            </div>
+        </section>
+
+        <section class="details" id="gallery-details">
+            <div class="details-copy">
+                <div class="section-kicker">Screenshots</div>
+                <h2 class="section-heading-title">Explore the workspace in detail</h2>
+                <p class="hero-text">
+                    The page uses real MiMiNavigator screenshots. Click a screenshot for a quick preview of the panels,
+                    toolbar, metadata views, and transfer workflows.
+                </p>
+            </div>
+
+            <div class="preview-grid preview-grid-large">
+                <article class="preview-card">
+                    <button #screenshot1 type="button" class="screenshot-tip-trigger" aria-haspopup="dialog"
+                            aria-label="Preview Dual-panel workspace screenshot"
+                            [attr.aria-expanded]="pageTip.overlayVisible() && tipTrigger === screenshot1"
+                            (click)="showPageTip(pageTip, $event, {title: 'Dual-panel workspace', image: {src: '/images/navigator/gallery/001.png', alt: 'MiMiNavigator file manager macOS - dual-panel workspace for file browsing'}})">
+                        <img class="preview-image" loading="lazy" decoding="async" src="/images/navigator/gallery/001.png"
+                             width="1353"
+                             height="1258"
+                             [style.max-width.px]="1353 / displayPixelRatio"
+                             alt="MiMiNavigator file manager macOS - dual-panel workspace for file browsing">
+                    </button>
+                    <h3>Dual-panel workspace</h3>
+                    <p>Keep source and destination visible while browsing, searching, copying, and moving files.</p>
+                </article>
+
+                <article class="preview-card">
+                    <button #screenshot2 type="button" class="screenshot-tip-trigger" aria-haspopup="dialog"
+                            aria-label="Preview Advanced file search screenshot"
+                            [attr.aria-expanded]="pageTip.overlayVisible() && tipTrigger === screenshot2"
+                            (click)="showPageTip(pageTip, $event, {title: 'Advanced file search', image: {src: '/images/navigator/gallery/002.png', alt: 'MiMiNavigator advanced Find Files interface showing filtered image results'}})">
+                        <img class="preview-image" loading="lazy" decoding="async" src="/images/navigator/gallery/002.png"
+                             width="967"
+                             height="900"
+                             [style.max-width.px]="967 / displayPixelRatio"
+                             alt="MiMiNavigator advanced Find Files interface showing filtered image results">
+                    </button>
+                    <h3>Find Files with advanced filters</h3>
+                    <p>Search nested folders, review matching files, and refine the results before taking action.</p>
+                </article>
+
+                <article class="preview-card">
+                    <button #screenshot3 type="button" class="screenshot-tip-trigger" aria-haspopup="dialog"
+                            aria-label="Preview Media details and conversion screenshot"
+                            [attr.aria-expanded]="pageTip.overlayVisible() && tipTrigger === screenshot3"
+                            (click)="showPageTip(pageTip, $event, {title: 'Media details and conversion', image: {src: '/images/navigator/gallery/003.png', alt: 'MiMiNavigator media details, preview, and conversion presets'}})">
+                        <img class="preview-image" loading="lazy" decoding="async" src="/images/navigator/gallery/003.png"
+                             width="1528"
+                             height="1394"
+                             [style.max-width.px]="1528 / displayPixelRatio"
+                             alt="MiMiNavigator media details, preview, and conversion presets">
+                    </button>
+                    <h3>Media details and conversion</h3>
+                    <p>Inspect metadata, preview the selected file, and convert video, audio, images, or GIFs inside the same workflow.</p>
+                    <a href="/media-converter">Learn about the Mac media converter ↗</a>
+                </article>
+
+                <article class="preview-card">
+                    <button #screenshot4 type="button" class="screenshot-tip-trigger" aria-haspopup="dialog"
+                            aria-label="Preview Favorites screenshot"
+                            [attr.aria-expanded]="pageTip.overlayVisible() && tipTrigger === screenshot4"
+                            (click)="showPageTip(pageTip, $event, {title: 'Favorites', image: {src: '/images/navigator/gallery/004.png', alt: 'MiMiNavigator Favorites window over a dual-panel file manager'}})">
+                        <img class="preview-image" loading="lazy" decoding="async" src="/images/navigator/gallery/004.png"
+                             width="1870"
+                             height="1418"
+                             [style.max-width.px]="1870 / displayPixelRatio"
+                             alt="MiMiNavigator Favorites window over a dual-panel file manager">
+                    </button>
+                    <h3>Favorites</h3>
+                    <p>Keep frequently used locations ready to open in either file panel.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="roadmap-section" id="faq">
+            <div class="section-kicker">FAQ and roadmap</div>
+            <div class="section-heading-block">
+                <h2>Requirements, installation, and file handling</h2>
+                <p>Essential information before you install or start working with files.</p>
+            </div>
+
+            <div class="faq-grid">
+                <article class="faq-item">
+                    <h3>Why build another file manager for macOS?</h3>
+                    <p>MiMiNavigator offers an alternative workflow for people who prefer two panels, visible paths, keyboard shortcuts, and batch operations.</p>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Why build another file manager for macOS?', text: 'Open the source folder in one panel and the destination in the other before starting a copy or move.'}" />
+                </article>
+
+                <article class="faq-item">
+                    <h3>Can it replace Finder on a supported Mac?</h3>
+                    <p>Yes for file-manager work: persistent dual panels and tabs, List/Preview/Tree views, inline rename, Find Files, SFTP/FTP, SMB/AFP network discovery, mounted cloud storage, Archive VFS, and media conversion are all in one app.</p>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Can it replace Finder on a supported Mac?', text: 'Use List for detailed columns, Preview for file contents, and Tree for browsing nested folders.'}" />
+                </article>
+
+                <article class="faq-item">
+                    <h3>What about file and directory comparison or synchronization?</h3>
+                    <p>Comparison and synchronization are large, specialized tasks in their own right. MiMiNavigator deliberately hands selected files or directories to established applications that do this work well. Connect your preferred tools in Settings and keep using the workflow you already trust.</p>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'What about file and directory comparison or synchronization?', text: 'Set your comparison tool in Settings, then select the files or folders you want to pass to it.'}" />
+                </article>
+
+                <article class="faq-item">
+                    <h3>Can I make the opposite panel match my current workspace?</h3>
+                    <p>Yes. Mirror the active path, view mode, thumbnail size, filter, selection, and exact column order, visibility, and widths while leaving the opposite panel's other tabs and history intact.</p>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Can I make the opposite panel match my current workspace?', text: 'Use panel mirroring when you need the same view in both panels while keeping the other panel’s existing tabs.'}" />
+                </article>
+
+                <article class="faq-item">
+                    <h3>Is file removal safe?</h3>
+                    <p>Local files and supported cloud-provider items use recoverable macOS recycling. SFTP/FTP and other protocol-based servers may not provide a Trash, so remote deletion can be permanent. Review confirmations and keep backups of important data.</p>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Is file removal safe?', text: 'Check whether the path shown in the confirmation is local or remote before you confirm removal.'}" />
+                </article>
+
+                <article class="faq-item">
+                    <h3>Does Cleanup delete files automatically?</h3>
+                    <p>No. The automatic scan gradually adds suggestions from eligible local locations to the Cleanup tab. You select what to remove; duplicate groups retain at least one copy, and the app checks candidates again before moving them to Trash. Apple's on-device model can review possible app leftovers when available. <a href="/cleanup">See how Cleanup works</a>.</p>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Does Cleanup delete files automatically?', text: 'Review duplicates as a group and choose which copy to keep before confirming.'}" />
+                </article>
+
+                <article class="faq-item">
+                    <h3>Which remote and cloud connections are supported?</h3>
+                    <p>SFTP and FTP servers open inside the panels with saved connections. The network neighborhood discovers and mounts SMB and AFP shares. Mounted cloud storage works as part of the file workflow. Share+Link supports Google Drive, Dropbox, and optional Cloudflare R2 media uploads. <a href="/share-link">See how Share+Link works</a>.</p>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Which remote and cloud connections are supported?', text: 'Use saved connections for repeat SFTP or FTP sessions, and Network Neighborhood to look for SMB or AFP shares.'}" />
+                </article>
+
+                <article class="faq-item faq-item-installation">
+                    <h3>How do I install it?</h3>
+                    <p>Download the signed DMG, open it, drag MiMiNavigator to Applications, and launch it. No App Store and no extra installer.</p>
+                    <button #installTip type="button"
+                            class="installation-preview-button"
+                            aria-label="Preview the MiMiNavigator installation screenshot"
+                            aria-haspopup="dialog" [attr.aria-expanded]="pageTip.overlayVisible() && tipTrigger === installTip"
+                            (click)="showPageTip(pageTip, $event, {
+                                title: 'Installing MiMiNavigator',
+                                text: 'Drag the app icon onto Applications, then launch it from that folder.',
+                                image: {src: '/images/navigator/Installation.png', alt: 'DMG window with the MiMiNavigator icon and Applications folder'}
+                            })">
+                        <img src="/images/navigator/Installation.png"
+                             width="841"
+                             height="635"
+                             loading="lazy"
+                             alt="Drag MiMiNavigator to the Applications folder to install it">
+                        <span class="installation-preview-zoom material-icons-outlined" aria-hidden="true">lightbulb</span>
+                    </button>
+                </article>
+
+                <article class="faq-item">
+                    <h3>Is it really free?</h3>
+                    <p>Yes. No trial, subscription, or hidden fee. The source is available under AGPL-3.0.</p>
+                    <ng-container *ngTemplateOutlet="textTip; context: {title: 'Is it really free?', text: 'Download the signed DMG from the Release Centre or consult the developer guide to build from source.'}" />
+                </article>
+            </div>
+
+            <article class="roadmap-card">
+                <div>
+                    <h3>Roadmap</h3>
+                    <p>
+                        Areas under consideration include saved workspaces, direct WebDAV/S3/B2 access,
+                        CloudKit settings sync, and deeper Finder integration. Duplicate review, Persistent Preview,
+                        the Commander action bar, and read-only Git status are already available today.
+                    </p>
+                </div>
+                <a class="button button-secondary" [routerLink]="['/']" fragment="download">Get the current build</a>
+            </article>
+
+            <a class="linkedin-card" [href]="linkedInProfileUrl" target="_blank" rel="noopener noreferrer"
+               aria-label="Open Iakov Senatov LinkedIn profile" (click)="trackLinkedInClick('footer')">
+                <span class="linkedin-card-cover" aria-hidden="true"></span>
+
+                <span class="linkedin-card-body">
+                    <span class="linkedin-card-avatar" aria-hidden="true">IS</span>
+                    <span class="linkedin-card-main">
+                        <span class="linkedin-card-name-row">
+                            <span class="linkedin-card-title">Iakov Senatov</span>
+                            <span class="linkedin-card-pronouns">He/Him</span>
+                        </span>
+                        <span class="linkedin-card-role">
+                            IT-Freelance &middot; Senior Java / Integration Consultant &middot; Legacy Modernization &middot; Banking &amp; Public Sector &middot; Spring, REST, SOAP
+                        </span>
+                        <span class="linkedin-card-meta">
+                            Heusenstamm, Hesse, Germany &middot; <span class="linkedin-card-link">Contact info</span>
+                        </span>
+                    </span>
+                </span>
+            </a>
         </section>
     </main>
 
