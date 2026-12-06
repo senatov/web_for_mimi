@@ -116,6 +116,77 @@
   background: #193d61;
 }
 
+.page-shell .navigator-download-button {
+  box-sizing: border-box;
+  width: min(100%, 248px);
+  min-height: 46px;
+  padding: 5px 12px;
+  gap: 10px;
+  border-color: #1b3857;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #3e668c 0%, #2b5279 45%, #203e60 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 27%),
+    inset 0 -1px 0 rgb(0 0 0 / 24%),
+    0 3px 7px rgb(23 47 73 / 23%);
+  text-shadow: 0 1px 1px rgb(0 0 0 / 30%);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.page-shell .navigator-download-button:hover {
+  background: linear-gradient(180deg, #497298 0%, #315c84 45%, #25476b 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 31%),
+    inset 0 -1px 0 rgb(0 0 0 / 24%),
+    0 4px 9px rgb(23 47 73 / 28%);
+}
+
+.page-shell .navigator-download-button:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 24%), 0 1px 3px rgb(23 47 73 / 22%);
+}
+
+.price-card .navigator-download-button {
+  align-self: center;
+}
+
+.download-platform-badge {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 2px 8px;
+  border: 1px solid #e6d5aa;
+  border-radius: 6px;
+  background: linear-gradient(175deg, #fffdf6 0%, #eee8d8 44%, #cec2a6 54%, #e8dfcb 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 82%), 0 1px 3px rgb(0 0 0 / 24%);
+  color: #342d22;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 50%);
+  font-size: .6875rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.download-platform-icon {
+  color: #5b4422;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 17px;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-shell .navigator-download-button {
+    transition: none;
+  }
+
+  .page-shell .navigator-download-button:active {
+    transform: none;
+  }
+}
+
 .hero-actions .button-secondary {
   padding-inline: 8px;
   border-color: transparent;
@@ -248,7 +319,7 @@
     align-items: center;
   }
 
-  .hero-actions .button {
+  .hero-actions .button:not(.navigator-download-button) {
     width: auto;
   }
 

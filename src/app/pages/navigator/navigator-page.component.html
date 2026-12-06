@@ -12,6 +12,18 @@
         </div>
     </header>
 
+    <ng-template #macDownload let-source>
+        <a class="button button-primary navigator-download-button" [href]="latestDmgUrl" target="_blank" rel="noopener noreferrer"
+           [attr.aria-label]="'Download for Mac — MiMiNavigator DMG for ' + minimumMacOSVersion + ' or newer'"
+           (click)="trackDownloadClick(source)">
+            <span class="download-platform-badge" aria-hidden="true">
+                <span class="download-platform-icon">&#63743;</span>
+                <span>{{ minimumMacOSVersion }}</span>
+            </span>
+            <span>Download for Mac</span>
+        </a>
+    </ng-template>
+
     <main id="top">
         <section class="hero">
             <div class="hero-copy">
@@ -22,8 +34,7 @@
 
                     <div class="hero-actions">
                         @if (!isMobileDevice) {
-                            <a class="button button-primary" [href]="latestDmgUrl" target="_blank" rel="noopener noreferrer"
-                               (click)="trackDownloadClick('hero')">Download for Mac</a>
+                            <ng-container *ngTemplateOutlet="macDownload; context: {$implicit: 'hero'}" />
                             <button type="button"
                                     class="button button-secondary"
                                     aria-label="Show what changed in the latest release"
@@ -187,15 +198,7 @@
                     </div>
                     <div class="download-direct-label">Download directly</div>
                     @if (!isMobileDevice) {
-                        <a class="button button-primary button-block dmg-download-button" [href]="latestDmgUrl" target="_blank" rel="noopener noreferrer"
-                           [attr.aria-label]="'Download MiMiNavigator DMG for ' + minimumMacOSVersion + ' or newer'"
-                           (click)="trackDownloadClick('pricing')">
-                            <span class="download-platform-badge" aria-hidden="true">
-                                <span class="download-platform-icon">&#63743;</span>
-                                <span class="download-platform-os">{{ minimumMacOSVersion }}</span>
-                            </span>
-                            <span>Download DMG</span>
-                        </a>
+                        <ng-container *ngTemplateOutlet="macDownload; context: {$implicit: 'pricing'}" />
                     } @else {
                         <p class="mobile-download-hint">Open this page on a Mac to download.</p>
                     }
