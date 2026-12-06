@@ -176,6 +176,17 @@ for (const location of $sitemap('url > loc').toArray()) {
 const $home = load(navigatorHtml);
 if ($home('app-root[ng-server-context="ssg"] main').length !== 1
     || $home('.seo-static-fallback').length
-    || !$home('main a[href="/photo-metadata"]').length) {
+    || $home('link[rel="canonical"]').attr('href') !== 'https://miminavi.tech/'
+    || $home('main a.navigator-download-button[href^="https://github.com/"]').length !== 2
+    || ['/photo-metadata', '/media-converter', '/cleanup', '/share-link', '/developers']
+        .some(path => !$home(`main a[href="${path}"]`).length)) {
     throw new Error('Expected the prerendered Navigator page and its guide links in the homepage HTML.');
+}
+
+const homeStructuredData = $home('script[type="application/ld+json"]').toArray()
+    .map(element => JSON.parse($home(element).text()));
+if (!homeStructuredData.some(data => [data['@type']].flat().includes('SoftwareApplication')
+    && data.name === 'MiMiNavigator' && data.softwareVersion === navigatorRelease.version
+    && data.description === $home('meta[name="description"]').attr('content'))) {
+    throw new Error('Expected current MiMiNavigator structured data matching the homepage description.');
 }

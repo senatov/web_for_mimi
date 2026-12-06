@@ -13,15 +13,14 @@
     </header>
 
     <ng-template #macDownload let-source>
-        <a class="button button-primary navigator-download-button" [href]="latestDmgUrl" target="_blank" rel="noopener noreferrer"
-           [attr.aria-label]="'Download for Mac — MiMiNavigator DMG for ' + minimumMacOSVersion + ' or newer'"
-           (click)="trackDownloadClick(source)">
-            <span class="download-platform-badge" aria-hidden="true">
-                <span class="download-platform-icon">&#63743;</span>
-                <span>{{ minimumMacOSVersion }}</span>
-            </span>
-            <span>Download for Mac</span>
-        </a>
+        <div class="navigator-download-panel">
+            <a class="button button-primary navigator-download-button" [href]="latestDmgUrl" target="_blank" rel="noopener noreferrer"
+               [attr.aria-label]="'Download MiMiNavigator for ' + minimumMacOSVersion + ' or newer'"
+               (click)="trackDownloadClick(source)">
+                <span>Download for Mac</span>
+                <span class="download-platform-badge">{{ minimumMacOSVersion }}+</span>
+            </a>
+        </div>
     </ng-template>
 
     <p-popover #pageTip appendTo="body" styleClass="highlight-bubble navigator-page-tip" [ariaLabel]="activeTip?.title">
@@ -48,6 +47,7 @@
                 <div class="hero-summary">
                     <h1>MiMiNavigator</h1>
                     <p class="hero-lede">A free dual-pane file manager for Mac.</p>
+                    <p class="hero-note">Open two folders side by side and copy or move files between them. Tabs and views are saved between sessions.</p>
 
                     <div class="hero-actions">
                         <ng-container *ngTemplateOutlet="macDownload; context: {$implicit: 'hero'}" />
@@ -90,7 +90,6 @@
                     </p-popover>
                 </div>
 
-                <p class="hero-note">Open two folders side by side and copy or move files between them. Tabs and views are saved between sessions.</p>
             </div>
 
             <div class="hero-visual" aria-label="MiMiNavigator screenshot gallery">

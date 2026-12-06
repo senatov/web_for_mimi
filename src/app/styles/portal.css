@@ -116,65 +116,61 @@
   background: #193d61;
 }
 
+.navigator-download-panel {
+  box-sizing: border-box;
+  width: min(100%, 268px);
+  padding: 8px;
+  border: 1px solid #969da3;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #f8f9fa, #d6dade 64%, #aeb5bc);
+  box-shadow: inset 1px 1px 1px #fff, inset -1px -1px 1px #929aa2,
+    0 3px 8px rgb(34 42 50 / 18%);
+}
+
 .page-shell .navigator-download-button {
   box-sizing: border-box;
-  width: min(100%, 248px);
+  width: 100%;
   min-height: 46px;
-  padding: 5px 12px;
-  gap: 10px;
-  border-color: #1b3857;
-  border-radius: 10px;
-  background: linear-gradient(180deg, #3e668c 0%, #2b5279 45%, #203e60 100%);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 27%),
-    inset 0 -1px 0 rgb(0 0 0 / 24%),
-    0 3px 7px rgb(23 47 73 / 23%);
-  text-shadow: 0 1px 1px rgb(0 0 0 / 30%);
+  padding: 6px 12px;
+  gap: 8px;
+  border-color: #858e97;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fff 0%, #edf0f2 45%, #cbd1d7 55%, #e0e4e7 100%);
+  box-shadow: inset 0 1px 1px #fff, inset 0 -1px 1px #a1aab2,
+    0 2px 4px rgb(34 42 50 / 24%);
+  color: #242d35;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 75%);
   font-weight: 650;
-  white-space: nowrap;
 }
 
 .page-shell .navigator-download-button:hover {
-  background: linear-gradient(180deg, #497298 0%, #315c84 45%, #25476b 100%);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 31%),
-    inset 0 -1px 0 rgb(0 0 0 / 24%),
-    0 4px 9px rgb(23 47 73 / 28%);
+  background: linear-gradient(180deg, #fff, #f4f6f7 45%, #d6dce1 55%, #edf0f2);
 }
 
 .page-shell .navigator-download-button:active {
   transform: translateY(1px);
-  box-shadow: inset 0 2px 4px rgb(0 0 0 / 24%), 0 1px 3px rgb(23 47 73 / 22%);
+  box-shadow: inset 0 2px 4px rgb(34 42 50 / 22%);
 }
 
-.price-card .navigator-download-button {
+.page-shell .navigator-download-button:focus-visible {
+  outline: 2px solid var(--gd-blue);
+  outline-offset: 3px;
+}
+
+.price-card .navigator-download-panel {
   align-self: center;
 }
 
 .download-platform-badge {
-  display: inline-flex;
   flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  min-height: 28px;
-  padding: 2px 8px;
-  border: 1px solid #e6d5aa;
-  border-radius: 6px;
-  background: linear-gradient(175deg, #fffdf6 0%, #eee8d8 44%, #cec2a6 54%, #e8dfcb 100%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 82%), 0 1px 3px rgb(0 0 0 / 24%);
-  color: #342d22;
-  text-shadow: 0 1px 0 rgb(255 255 255 / 50%);
+  padding: 3px 7px;
+  border: 1px solid #9fa8b0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #e8ebee, #c2c9cf);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 75%);
+  color: #27313a;
   font-size: .6875rem;
   font-weight: 750;
-  white-space: nowrap;
-}
-
-.download-platform-icon {
-  color: #5b4422;
-  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 17px;
-  line-height: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -249,12 +245,11 @@
 
 .page-shell :is(
   .site-header, .hero-visual, .hero-summary, .hero-note, .hero-highlight,
-  .development-update, .navigator-command-center, .known-issues-card,
+  .development-update, .navigator-command-center, .price-card, .known-issues-card,
   .feedback-card, .homebrew-card, .commit-feed, .preview-card, .feature-cluster,
   .faq-item, .roadmap-card, .improvement-grid article,
   .trends-reference-card, .linkedin-card, .trends-gallery-track swiper-slide
-),
-.trends-page .price-card {
+) {
   background: var(--glass-surface);
   -webkit-backdrop-filter: var(--glass-filter);
   backdrop-filter: var(--glass-filter);
