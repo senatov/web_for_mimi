@@ -9,24 +9,18 @@
 //  Route component for the MiMiNavigator landing page.
 //
 
-import {AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, inject, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {afterNextRender, ChangeDetectionStrategy, ChangeDetectorRef, Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, inject, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {GitHubReleaseAsset} from '../../github.models';
 import {GitHubService, RecentCommitViewModel} from '../../github.service';
 import {Popover, PopoverModule} from 'primeng/popover';
-import {CardModule} from 'primeng/card';
-import {DividerModule} from 'primeng/divider';
-import {TagModule} from 'primeng/tag';
 import {RouterLink} from '@angular/router';
 import {ProjectSwitcherComponent} from '../../project-switcher.component';
 import {PageMetadataService} from '../../page-metadata.service';
 import {navigatorMinimumMacOS} from '../../navigator-platform';
-import {coreToolCards, productDetailCards} from './navigator-feature-cards';
 import {GalleryImageItem, navigatorGalleryImages} from './navigator-gallery';
-import {createReleaseHeadline, extractReleaseNoteSections, extractReleaseSummary, ReleaseNoteSection} from './navigator-release-notes';
+import {extractReleaseNoteSections, extractReleaseSummary, ReleaseNoteSection} from './navigator-release-notes';
 import {register, SwiperContainer} from 'swiper/element/bundle';
-
-register();
 
 type AnalyticsEventName =
     | 'download_click'
@@ -45,13 +39,13 @@ interface PageTip {
 @Component({
         selector: 'app-navigator-page',
         standalone: true,
-        imports: [CommonModule, PopoverModule, CardModule, DividerModule, TagModule, RouterLink, ProjectSwitcherComponent],
+        imports: [CommonModule, PopoverModule, RouterLink, ProjectSwitcherComponent],
         schemas: [CUSTOM_ELEMENTS_SCHEMA],
         templateUrl: './navigator-page.component.html',
         styleUrls: ['../../styles/app.css', '../../styles/trends/page.css', '../../styles/navigator/prime.css', '../../styles/navigator/gallery.css', '../../styles/portal.css'],
         changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class NavigatorPageComponent implements OnInit, AfterViewInit, OnDestroy {
+export class NavigatorPageComponent implements OnInit, OnDestroy {
         private readonly cdr = inject(ChangeDetectorRef);
         private readonly gitHubService = inject(GitHubService);
         private readonly pageMetadata = inject(PageMetadataService);
@@ -60,7 +54,6 @@ export class NavigatorPageComponent implements OnInit, AfterViewInit, OnDestroy 
         protected latestVersion = 'Loading...';
         protected latestReleaseDate = 'Loading...';
         protected latestReleaseAge = 'Checking release age...';
-        protected latestReleaseHeadline = 'Latest release is loading...';
         protected latestReleaseSummary = 'Release details are loading from GitHub.';
         protected latestDmgReleaseNote = '';
         protected latestDmgFileDate = 'Checking DMG file date...';
@@ -76,10 +69,6 @@ export class NavigatorPageComponent implements OnInit, AfterViewInit, OnDestroy 
         private releaseAgeTimerId: number | null = null;
 
         protected recentCommits: RecentCommitViewModel[] = [];
-        protected readonly highlightGroups = [
-                {id: 'hero-product-details-title', title: 'Product details', cards: productDetailCards, proof: true},
-                {id: 'hero-core-tools-title', title: 'Core tools', cards: coreToolCards, proof: false}
-        ];
         protected releaseNotesLoading = true;
         protected releaseNoteSections: ReleaseNoteSection[] = [];
         protected heroCarouselIndex = 0;
@@ -88,22 +77,27 @@ export class NavigatorPageComponent implements OnInit, AfterViewInit, OnDestroy 
         protected homebrewCopied = false;
         protected homebrewCopyStatus = '';
         protected readonly heroGalleryImages: GalleryImageItem[] = navigatorGalleryImages;
-        protected readonly displayPixelRatio = Math.max(1, window.devicePixelRatio || 1);
-        protected readonly isMobileDevice = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        protected displayPixelRatio = 1;
         protected readonly homebrewInstallCommand = 'brew tap senatov/tap >/dev/null && "$(brew --repo senatov/tap)/scripts/install-miminavigator"';
-        protected readonly downloadPitchText = 'Work in two persistent panels with exact active-panel mirroring, TC-style hotkeys, document content search, read-only Git status, List, Preview, and Tree views, remote servers, archive folders, media conversion, and cloud sharing. The native SwiftUI + AppKit app is free, open source, and distributed as a signed, notarized DMG.';
+
+        constructor() {
+                afterNextRender(() => {
+                        this.displayPixelRatio = Math.max(1, window.devicePixelRatio || 1);
+                        this.initializeGallery();
+                        void this.loadLatestRelease();
+                        void this.loadRecentCommits();
+                        this.cdr.markForCheck();
+                });
+        }
 
         ngOnInit(): void {
                 this.pageMetadata.restoreNavigator();
-                void Promise.all([
-                        this.loadLatestRelease(),
-                        this.loadRecentCommits()
-                ]);
         }
 
-        ngAfterViewInit(): void {
+        private initializeGallery(): void {
                 const gallery = this.gallery?.nativeElement;
                 if (!gallery) return;
+                register();
                 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                 Object.assign(gallery, {
                         slidesPerView: 'auto', centeredSlides: true, spaceBetween: 20,
@@ -260,7 +254,6 @@ export class NavigatorPageComponent implements OnInit, AfterViewInit, OnDestroy 
 
                 this.latestVersion = release.tag_name || 'Latest release';
                 this.minimumMacOSVersion = `macOS ${navigatorMinimumMacOS(this.latestVersion)}`;
-                this.latestReleaseHeadline = createReleaseHeadline(this.latestVersion);
                 this.latestReleaseSummary = extractReleaseSummary(release.body);
                 this.latestDmgUrl = dmgAsset?.browser_download_url || release.html_url || this.releasesPageUrl;
                 this.latestReleaseUrl = release.html_url || this.releasesPageUrl;
@@ -367,7 +360,6 @@ export class NavigatorPageComponent implements OnInit, AfterViewInit, OnDestroy 
                 this.latestReleaseUrl = this.releasesPageUrl;
                 this.latestReleaseDate = 'Unknown release date';
                 this.latestReleaseAge = 'Age unavailable';
-                this.latestReleaseHeadline = 'Latest release';
                 this.latestReleaseSummary = 'Release details are temporarily unavailable. Use the releases page for the current build.';
                 this.latestDmgFileDate = 'Unknown DMG file date';
                 this.latestDmgReleaseNote = '';

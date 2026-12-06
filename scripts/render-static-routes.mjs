@@ -1,4 +1,4 @@
-import {mkdir, readFile, writeFile} from 'node:fs/promises';
+import {mkdir, readFile, unlink, writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {load} from 'cheerio';
 import trendsScreenshots from '../src/app/pages/trends/trends-screenshots.json' with {type: 'json'};
@@ -84,7 +84,8 @@ sitemap = updateSitemapDate(sitemap, 'https://miminavi.tech/', navigatorRelease.
 sitemap = updateSitemapDate(sitemap, 'https://miminavi.tech/mimitrendsios', trendsRelease.datePublished);
 await writeFile(sitemapPath, sitemap);
 
-let trendsHtml = navigatorHtml;
+const browserShellPath = join(outputDirectory, 'index.csr.html');
+let trendsHtml = await readFile(browserShellPath, 'utf8');
 // A direct visit to this static route must still restore Navigator metadata
 // when the visitor switches projects without a full page reload.
 const $navigator = load(navigatorHtml);
@@ -144,7 +145,7 @@ const structuredData = {
 };
 trendsHtml = trendsHtml.replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
 const structuredDataTag = `<script type="application/ld+json">${JSON.stringify(structuredData)}</script>`;
-trendsHtml = replaceOnce(trendsHtml, /(<script src="\/analytics\.js" defer><\/script>)/, `${navigatorSnapshotTag}${structuredDataTag}$1`, 'analytics script insertion point');
+trendsHtml = replaceOnce(trendsHtml, /(<script src="\/analytics\.js" defer(?:="")?><\/script>)/, `${navigatorSnapshotTag}${structuredDataTag}$1`, 'analytics script insertion point');
 const staticFallback = `<main class="seo-static-fallback">
     <h1>mimiTrendsIOS — Stock Market Radar for iPad and Mac</h1>
     <p>${description}</p>
@@ -153,9 +154,10 @@ const staticFallback = `<main class="seo-static-fallback">
     <p><a href="${trendsRelease.downloadUrl}">Download the Mac release</a> · <a href="https://github.com/senatov/mimiTrendsIOS">View the source code</a></p>
     <nav aria-label="Product pages"><a href="/">MiMiNavigator dual-pane file manager for Mac</a></nav>
 </main>`;
-trendsHtml = replaceOnce(trendsHtml, /<main class="seo-static-fallback">[\s\S]*?<\/main>/, staticFallback, 'static product content');
+trendsHtml = replaceOnce(trendsHtml, /<app-root><\/app-root>/, `<app-root>${staticFallback}</app-root>`, 'static product content');
 await mkdir(trendsDirectory, {recursive: true});
 await writeFile(trendsPath, trendsHtml);
+await unlink(browserShellPath);
 console.log(`Rendered current release metadata: ${sourcePath}`);
 console.log(`Rendered current release metadata: ${trendsPath}`);
 console.log(`Updated release dates: ${sitemapPath}`);
@@ -169,4 +171,11 @@ for (const location of $sitemap('url > loc').toArray()) {
     if (headings.length !== 1 || !headings.text().trim()) {
         throw new Error(`Expected one non-empty <h1> in the HTML body for ${url.href}; found ${headings.length}.`);
     }
+}
+
+const $home = load(navigatorHtml);
+if ($home('app-root[ng-server-context="ssg"] main').length !== 1
+    || $home('.seo-static-fallback').length
+    || !$home('main a[href="/photo-metadata"]').length) {
+    throw new Error('Expected the prerendered Navigator page and its guide links in the homepage HTML.');
 }

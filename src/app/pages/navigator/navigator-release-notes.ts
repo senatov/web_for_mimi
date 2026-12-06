@@ -50,12 +50,6 @@ export function extractReleaseNoteSections(body?: string): ReleaseNoteSection[] 
     return sections.filter(section => section.items.length > 0);
 }
 
-export function createReleaseHeadline(version: string): string {
-    return version === 'Latest release'
-        ? 'Latest release'
-        : `Latest release: ${version}`;
-}
-
 export function extractReleaseSummary(body?: string): string {
     const summaryLines: string[] = [];
 

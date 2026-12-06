@@ -16,3 +16,17 @@
   width: 8px;
   height: 8px;
 }
+
+:host .navigator-gallery swiper-container:not(:defined) > swiper-slide {
+  display: none;
+}
+
+:host .navigator-gallery swiper-container:not(:defined) > swiper-slide:first-child {
+  display: block;
+  margin-inline: auto;
+  opacity: 1;
+}
+
+:host .navigator-gallery .trends-gallery-caption {
+  min-height: auto;
+}
