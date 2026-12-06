@@ -11,7 +11,6 @@ export function applyTrendsMetadata(document: Document, latestVersion: string, l
     const metas: Array<['name' | 'property', string, string]> = [
         ['name', 'description', description],
         ['name', 'application-name', 'mimiTrendsIOS'],
-        ['name', 'keywords', 'mimiTrendsIOS, SwiftUI, iPad market radar, macOS market radar, stock charts'],
         ['name', 'apple-mobile-web-app-title', 'mimiTrendsIOS'],
         ['property', 'og:site_name', 'mimiTrendsIOS'],
         ['property', 'og:title', title],

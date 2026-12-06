@@ -102,14 +102,12 @@ const navigatorSnapshot = {
 const navigatorSnapshotTag = `<script id="navigator-metadata" type="application/json">${JSON.stringify(navigatorSnapshot).replace(/</g, '\\u003c')}</script>`;
 const title = 'mimiTrendsIOS — Stock Market Radar for iPad and Mac';
 const description = 'Track recent stock price moves, inspect price charts, and keep a local watchlist on iPad and Mac. A notarized download is available for macOS 27 or newer.';
-const keywords = 'mimiTrendsIOS, SwiftUI, iPad market radar, macOS market radar, stock charts';
 const imageUrl = 'https://miminavi.tech/images/trends/AppIcon-1024.png';
 const pageUrl = 'https://miminavi.tech/mimitrendsios';
 const metadata = [
     [/<title>[^<]*<\/title>/, `<title>${title}</title>`, 'title'],
     [/<meta name="description" content="[^"]*">/, `<meta name="description" content="${description}">`, 'description'],
     [/<meta name="application-name" content="[^"]*">/, '<meta name="application-name" content="mimiTrendsIOS">', 'application name'],
-    [/<meta name="keywords" content="[^"]*">/, `<meta name="keywords" content="${keywords}">`, 'keywords'],
     [/<meta name="apple-mobile-web-app-title" content="[^"]*">/, '<meta name="apple-mobile-web-app-title" content="mimiTrendsIOS">', 'mobile application title'],
     [/<meta property="og:site_name" content="[^"]*">/, '<meta property="og:site_name" content="mimiTrendsIOS">', 'Open Graph site name'],
     [/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${title}">`, 'Open Graph title'],

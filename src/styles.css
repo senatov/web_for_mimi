@@ -74,20 +74,6 @@ select {
     background: rgba(26, 115, 232, 0.16);
 }
 
-.seo-keyword-highlight {
-    color: var(--gd-blue-dark);
-    font-family: var(--gd-font-display), sans-serif;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-}
-
-h1 .seo-keyword-highlight,
-h2 .seo-keyword-highlight,
-h3 .seo-keyword-highlight {
-    font-weight: inherit;
-    letter-spacing: inherit;
-}
-
 .p-popover:is(.release-popover-panel, .highlight-bubble) {
     --bubble-rim: #b9ccdd;
     --bubble-tip: #f5faff;

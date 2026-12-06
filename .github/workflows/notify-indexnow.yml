@@ -2,6 +2,7 @@ name: Notify search engines after production deployment
 
 on:
   deployment_status:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -9,15 +10,16 @@ permissions:
 jobs:
   notify-indexnow:
     if: >-
-      github.event.deployment_status.state == 'success' &&
-      (github.event.deployment.environment == 'Production' ||
-       github.event.deployment.environment == 'production')
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       (github.event.deployment.environment == 'Production' ||
+        github.event.deployment.environment == 'production'))
     runs-on: ubuntu-latest
     steps:
       - name: Check out deployed revision
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.deployment.sha }}
+          ref: ${{ github.event.deployment.sha || github.sha }}
 
       - name: Notify IndexNow
         run: npm run notify:indexnow

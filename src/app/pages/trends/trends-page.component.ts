@@ -18,7 +18,6 @@ import PhotoSwipeLightbox from 'photoswipe/lightbox';
 import {register, SwiperContainer} from 'swiper/element/bundle';
 import {GitHubService, RecentCommitViewModel} from '../../github.service';
 import {GitHubLatestRelease} from '../../github.models';
-import {SeoKeywordHighlightDirective} from '../../seo-keyword-highlight.directive';
 import {applyTrendsMetadata, trendsRepositoryUrl} from './trends-metadata';
 import {parseReleaseCommits, ReleaseCommit} from './trends-release-commits';
 import screenshots from './trends-screenshots.json';
@@ -28,7 +27,7 @@ register();
 @Component({
         selector: 'app-trends-page',
         standalone: true,
-        imports: [CommonModule, RouterLink, SeoKeywordHighlightDirective, ProjectSwitcherComponent],
+        imports: [CommonModule, RouterLink, ProjectSwitcherComponent],
         schemas: [CUSTOM_ELEMENTS_SCHEMA],
         templateUrl: './trends-page.component.html',
         styleUrls: ['../../styles/app.css', '../../styles/trends/page.css', '../../styles/portal.css'],
