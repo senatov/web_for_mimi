@@ -1,10 +1,8 @@
-:host {
+.page-shell {
   --gd-max-width: 1240px;
   --gd-gutter: clamp(16px, 4vw, 48px);
-}
-
-.page-shell {
   --section-scroll-offset: 0px;
+  --content-width: calc(min(100%, var(--gd-max-width)) - 2 * var(--gd-gutter));
   --glass-tint: rgba(233, 242, 252, .45);
   --glass-surface: linear-gradient(155deg, rgba(255, 255, 255, .86) 0%, rgba(255, 255, 255, .56) 55%, var(--glass-tint) 100%);
   --glass-filter: blur(18px) saturate(155%);
@@ -219,8 +217,8 @@
 
 .support-transition,
 .hero-highlights {
-  width: min(calc(100% - 2 * var(--gd-gutter)), 1144px);
-  margin: 0 auto;
+  width: var(--content-width);
+  margin-inline: auto;
 }
 
 .support-transition {

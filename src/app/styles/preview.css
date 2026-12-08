@@ -1,5 +1,5 @@
 .details {
-  max-width: min(1320px, 100%);
+  max-width: var(--gd-max-width);
   margin: 0 auto;
   padding: 58px var(--gd-gutter) 68px;
   display: flex;

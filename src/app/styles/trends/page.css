@@ -75,8 +75,7 @@
 .trends-reference-card a { color: var(--gd-blue-dark); font-size: 13px; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
 .trends-prototype-notice {
-  max-width: calc(var(--gd-max-width) - var(--gd-gutter) - var(--gd-gutter));
-  width: calc(100% - var(--gd-gutter) - var(--gd-gutter));
+  width: var(--content-width);
   margin: 10px auto 28px;
 }
 

@@ -16,10 +16,6 @@
 }
 
 @media (max-width: 1100px) {
-  :host {
-    --gd-gutter: 32px;
-  }
-
   .hero {
     grid-template-columns: 1fr;
     padding-top: 44px;
@@ -46,7 +42,7 @@
   }
 
   .pricing {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .release-section-header {
@@ -75,10 +71,6 @@
 }
 
 @media (max-width: 760px) {
-  :host {
-    --gd-gutter: 16px;
-  }
-
   .page-shell {
     --section-scroll-offset: 164px;
   }
@@ -127,7 +119,7 @@
   }
 
   .pricing {
-    padding: 48px var(--gd-gutter);
+    padding-block: 48px;
     gap: 20px;
   }
 

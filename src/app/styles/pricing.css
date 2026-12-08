@@ -30,6 +30,13 @@
 .development-update h3 { margin: 5px 0; color: var(--gd-ink); font-size: 17px; }
 .development-update p { max-width: 720px; margin: 0; color: var(--gd-ink-soft); font-size: 13px; line-height: 1.55; }
 .development-update a { flex: none; color: var(--gd-blue-dark); font-size: 13px; font-weight: 700; }
+.development-update nav {
+  display: grid;
+  flex: 0 1 50%;
+  gap: 6px;
+  min-width: 0;
+}
+
 @media (max-width: 700px) { .development-update { align-items: flex-start; flex-direction: column; } }
 
 .feature-overview {
@@ -154,7 +161,8 @@
 .pricing {
   max-width: none;
   margin: 0;
-  padding: 38px max(var(--gd-gutter), calc((100vw - var(--gd-max-width)) / 2 + var(--gd-gutter))) 46px;
+  padding-block: 38px 46px;
+  padding-inline: calc((100% - var(--content-width)) / 2);
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(440px, 0.9fr);
   align-items: stretch;
