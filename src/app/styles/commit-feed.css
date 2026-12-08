@@ -91,6 +91,20 @@
   white-space: nowrap;
 }
 
+@media (prefers-color-scheme: light) {
+  .commit-time {
+    color: #825000;
+  }
+
+  .commit-sha {
+    color: #0969da;
+  }
+
+  .commit-message {
+    color: #116329;
+  }
+}
+
 .commit-feed-empty {
   color: var(--gd-grey-500);
   font-size: 13px;
