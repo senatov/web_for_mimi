@@ -235,16 +235,12 @@
   margin-top: 30px;
 }
 
-.hero-highlight {
-  font-size: .875rem;
-}
-
 .page-shell .pricing {
   background: rgba(255, 255, 255, .27);
 }
 
 .page-shell :is(
-  .site-header, .hero-visual, .hero-summary, .hero-note, .hero-highlight,
+  .site-header, .hero-visual, .hero-summary, .hero-note,
   .development-update, .navigator-command-center, .price-card, .known-issues-card,
   .feedback-card, .homebrew-card, .commit-feed, .preview-card, .feature-cluster,
   .faq-item, .roadmap-card, .improvement-grid article,
@@ -267,10 +263,6 @@
 
 .page-shell .site-header {
   box-shadow: 0 8px 26px rgba(13, 31, 74, .11), inset 0 1px 0 #fff;
-}
-
-.page-shell .hero-highlight-selected {
-  background: var(--gd-blue-soft);
 }
 
 .page-shell .section-kicker {

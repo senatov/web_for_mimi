@@ -313,9 +313,7 @@
         <div class="hero-highlights" aria-label="MiMiNavigator at a glance">
             @for (group of highlightGroups; track group.id) {
                 <section class="hero-highlight-group" [attr.aria-labelledby]="group.id">
-                    <div class="hero-highlight-heading">
-                        <h2 [id]="group.id">{{ group.title }}</h2>
-                    </div>
+                    <h2 [id]="group.id">{{ group.title }}</h2>
                     <ul class="hero-highlight-grid">
                         @for (item of group.cards; track item.title) {
                             <li>
@@ -326,6 +324,7 @@
                                         aria-haspopup="dialog" (click)="bubble.toggle($event)">
                                     <span class="material-icons-outlined" aria-hidden="true">{{ item.icon }}</span>
                                     <span>{{ item.title }}</span>
+                                    <span class="material-icons-outlined hero-highlight-chevron" aria-hidden="true">chevron_right</span>
                                 </button>
 
                                 <p-popover #bubble appendTo="body" styleClass="highlight-bubble" [ariaLabel]="item.title">

@@ -109,18 +109,6 @@
     flex-direction: column;
   }
 
-  .hero-highlight-heading {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .hero-highlight {
-    min-height: 40px;
-    padding-inline: 9px;
-    white-space: normal;
-  }
-
   .feature-overview,
   .roadmap-section,
   .latest-improvements {
