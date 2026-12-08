@@ -89,6 +89,7 @@
                                     <a class="commit-item" [href]="commit.url" target="_blank" rel="noopener noreferrer"
                                        [attr.title]="commit.message">
                                         <span class="commit-time">{{ commit.time }}</span>
+                                        <code class="commit-sha">{{ commit.shortHash }}</code>
                                         <span class="commit-message">{{ commit.message }}</span>
                                     </a>
                                 }

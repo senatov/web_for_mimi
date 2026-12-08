@@ -167,9 +167,9 @@
                                    [href]="commit.url"
                                    target="_blank"
                                    rel="noopener noreferrer"
-                                   [attr.aria-label]="'Open commit ' + commit.shortHash + ' on GitHub'"
                                    [attr.title]="commit.message">
                                     <span class="commit-time">{{ commit.time }}</span>
+                                    <code class="commit-sha">{{ commit.shortHash }}</code>
                                     <span class="commit-message">{{ commit.message }}</span>
                                 </a>
                             } @else {

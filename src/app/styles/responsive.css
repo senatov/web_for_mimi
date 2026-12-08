@@ -184,7 +184,6 @@
   }
 
   .commit-item {
-    grid-template-columns: max-content minmax(0, 1fr);
     gap: 8px;
     padding: 8px;
   }
