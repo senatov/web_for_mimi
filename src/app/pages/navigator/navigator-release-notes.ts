@@ -25,7 +25,7 @@ export function extractReleaseNoteSections(body?: string): ReleaseNoteSection[] 
         if (headingMatch) {
             sawSectionHeading = true;
             const title = headingMatch[1].trim();
-            const isChangeSection = /^(highlights|added|changed|fixed|improvements(?: since .+)?)$/i.test(title);
+            const isChangeSection = /^(highlights|added|changed|fixed|improvements(?: since .+)?|(?:new|also included) since .+)$/i.test(title);
             currentSection = isChangeSection ? {title, items: []} : null;
 
             if (currentSection) {
