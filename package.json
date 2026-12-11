@@ -33,7 +33,11 @@
     "@angular/build": "^22.2.7",
     "@angular/cli": "^22.2.7",
     "@angular/compiler-cli": "^22.2.6",
-    "typescript": "^6.0.3",
-    "vercel": "^65.16.0"
+    "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "cheerio": {
+      "encoding-sniffer": "1.0.2"
+    }
   }
 }
