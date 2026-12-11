@@ -32,8 +32,7 @@
 .roadmap-card {
   min-width: 0;
   border: 1px solid rgba(24, 63, 111, 0.2);
-  border-radius: 16px 10px 16px 10px;
-  corner-shape: scoop;
+  border-radius: 12px;
   background: linear-gradient(165deg, #ffffff 0%, #f8fafc 55%, #edf1f6 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
@@ -42,13 +41,50 @@
     0 6px 14px rgba(13, 31, 74, 0.05);
 }
 
-.price-card,
-.known-issues-card,
-.feedback-card,
-.homebrew-card,
-.development-update,
-.trends-reference-card {
-  corner-shape: scoop;
+/* Cut through the glass at opposite corners and redraw the exposed rim. */
+:is(
+  .improvement-grid article, .feature-cluster, .preview-card, .faq-item,
+  .roadmap-card, .price-card, .known-issues-card, .feedback-card,
+  .homebrew-card, .development-update, .trends-reference-card
+) {
+  --card-cutout: 18px;
+  --card-mask-bleed: 32px;
+  --card-cutout-mask: transparent calc(var(--card-cutout) - 0.5px), #000 calc(var(--card-cutout) + 0.5px);
+  position: relative;
+  border-top-left-radius: 0;
+  border-bottom-right-radius: 0;
+  mask-image:
+    radial-gradient(circle at var(--card-mask-bleed) var(--card-mask-bleed), var(--card-cutout-mask)),
+    radial-gradient(circle at right var(--card-mask-bleed) bottom var(--card-mask-bleed), var(--card-cutout-mask));
+  mask-size: calc(100% + 2 * var(--card-mask-bleed)) calc(100% + 2 * var(--card-mask-bleed));
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-clip: no-clip;
+  mask-composite: intersect;
+}
+
+:is(
+  .improvement-grid article, .feature-cluster, .preview-card, .faq-item,
+  .roadmap-card, .price-card, .known-issues-card, .feedback-card,
+  .homebrew-card, .development-update, .trends-reference-card
+)::after {
+  --card-corner-ink: rgba(36, 76, 125, 0.58);
+  --card-corner-rings:
+    var(--card-corner-ink) 18px,
+    rgba(36, 76, 125, 0.48) 19.5px,
+    transparent 20.5px 23px,
+    rgba(36, 76, 125, 0.32) 24px,
+    transparent 25px;
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20px 20px, var(--card-corner-ink) 1px, transparent 2px) top left / 28px 28px,
+    radial-gradient(circle at right 20px bottom 20px, var(--card-corner-ink) 1px, transparent 2px) bottom right / 28px 28px,
+    radial-gradient(circle at top left, var(--card-corner-rings)) top left / 26px 26px,
+    radial-gradient(circle at bottom right, var(--card-corner-rings)) bottom right / 26px 26px;
+  background-repeat: no-repeat;
 }
 
 /* Keep Angular deep selectors separate: Trends uses no encapsulation. */
