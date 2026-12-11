@@ -1,7 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "npm run build:production",
+  "installCommand": "env -u npm_config_cache_dir -u NPM_CONFIG_CACHE_DIR npm ci --ignore-scripts",
+  "buildCommand": "env -u npm_config_cache_dir -u NPM_CONFIG_CACHE_DIR npm run build:production",
   "outputDirectory": "dist/web-for-mimi",
+  "functions": {
+    "api/**/*.js": {
+      "installCommand": "env -u npm_config_cache_dir -u NPM_CONFIG_CACHE_DIR npm ci --ignore-scripts"
+    }
+  },
   "redirects": [
     {
       "source": "/",
