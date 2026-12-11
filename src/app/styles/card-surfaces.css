@@ -32,8 +32,8 @@
 .roadmap-card {
   min-width: 0;
   border: 1px solid rgba(24, 63, 111, 0.2);
-  border-radius: 30px 12px 30px 12px / 18px 12px 18px 12px;
-  corner-shape: squircle;
+  border-radius: 16px 10px 16px 10px;
+  corner-shape: scoop;
   background: linear-gradient(165deg, #ffffff 0%, #f8fafc 55%, #edf1f6 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
@@ -42,13 +42,22 @@
     0 6px 14px rgba(13, 31, 74, 0.05);
 }
 
+.price-card,
+.known-issues-card,
+.feedback-card,
+.homebrew-card,
+.development-update,
+.trends-reference-card {
+  corner-shape: scoop;
+}
+
 /* Keep Angular deep selectors separate: Trends uses no encapsulation. */
 :host ::ng-deep .prime-workflow .p-card,
 :host ::ng-deep .navigator-command-center .p-card {
   min-width: 0;
   border: 1px solid rgba(24, 63, 111, 0.2);
-  border-radius: 30px 12px 30px 12px / 18px 12px 18px 12px;
-  corner-shape: squircle;
+  border-radius: 16px 10px 16px 10px;
+  corner-shape: scoop;
   background: linear-gradient(165deg, #ffffff 0%, #f8fafc 55%, #edf1f6 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
