@@ -45,7 +45,7 @@
 :is(
   .improvement-grid article, .feature-cluster, .preview-card, .faq-item,
   .roadmap-card, .price-card, .known-issues-card, .feedback-card,
-  .homebrew-card, .development-update, .trends-reference-card
+  .homebrew-card, .development-update, .trends-reference-card, .hero-highlight-group
 ) {
   --card-cutout: 18px;
   --card-mask-bleed: 32px;
@@ -66,7 +66,7 @@
 :is(
   .improvement-grid article, .feature-cluster, .preview-card, .faq-item,
   .roadmap-card, .price-card, .known-issues-card, .feedback-card,
-  .homebrew-card, .development-update, .trends-reference-card
+  .homebrew-card, .development-update, .trends-reference-card, .hero-highlight-group
 )::after {
   --card-corner-ink: rgba(36, 76, 125, 0.58);
   --card-corner-rings:
