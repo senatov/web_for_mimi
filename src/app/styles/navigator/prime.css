@@ -56,7 +56,7 @@
 :host ::ng-deep .prime-workflow .p-card:hover,
 :host ::ng-deep .navigator-command-center .p-card:hover {
   border-color: rgba(26, 115, 232, 0.32);
-  box-shadow: 0 10px 28px rgba(13, 31, 74, 0.08);
+  box-shadow: inset 0 1px 0 #fff, 0 14px 36px rgba(13, 31, 74, 0.12);
 }
 
 :host ::ng-deep .prime-workflow .p-card-body,
