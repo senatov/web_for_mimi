@@ -30,7 +30,7 @@ register();
         imports: [CommonModule, RouterLink, ProjectSwitcherComponent],
         schemas: [CUSTOM_ELEMENTS_SCHEMA],
         templateUrl: './trends-page.component.html',
-        styleUrls: ['../../styles/app.css', '../../styles/trends/page.css', '../../styles/portal.css'],
+        styleUrls: ['../../styles/app.css', '../../styles/trends/page.css', '../../styles/portal.css', '../../styles/card-surfaces.css'],
         encapsulation: ViewEncapsulation.None,
         changeDetection: ChangeDetectionStrategy.OnPush
 })

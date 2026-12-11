@@ -1,28 +1,33 @@
-/* Shared cell treatment for both product pages, after responsive corner rules. */
+/* Shared product surfaces. Load last so component libraries use the same elevation.
+ * Layered shadows: https://www.joshwcomeau.com/css/designing-shadows/
+ * Keep the surface unmasked: a mask on the card also clips its outer shadow.
+ */
 .section-heading-block h2::after {
   content: "";
   display: block;
-  inline-size: min(100%, 8rem);
-  block-size: 8px;
-  margin-block-start: 10px;
-  background: linear-gradient(90deg, var(--gd-blue-dark), transparent);
-  clip-path: ellipse(50% 16% at 50% 50%);
-  clip-path: shape(
-    from 0% 85%,
-    curve to 62% 40% with 21% 0% / 39% 4%,
-    curve to 100% 20% with 77% 65% / 91% 61%,
-    curve to 62% 64% with 94% 83% / 81% 90%,
-    curve to 0% 85% with 39% 32% / 21% 37%,
-    close
-  );
+  inline-size: min(100%, 5rem);
+  block-size: 1px;
+  margin-block-start: 14px;
+  background: linear-gradient(90deg, rgb(36 72 106 / 40%), transparent);
 }
 
 .improvement-grid {
-  gap: 12px;
+  gap: 16px;
   overflow: visible;
   border: 0;
   border-radius: 0;
   background: transparent;
+}
+
+:is(
+  .improvement-grid article, .feature-cluster, .preview-card, .faq-item,
+  .roadmap-card, .price-card, .known-issues-card, .feedback-card,
+  .homebrew-card, .development-update, .trends-reference-card, .hero-highlight-group
+) {
+  min-width: 0;
+  border: 1px solid var(--gd-card-rim);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 90%), var(--gd-shadow-card);
 }
 
 .improvement-grid article,
@@ -30,74 +35,68 @@
 .preview-card,
 .faq-item,
 .roadmap-card {
-  min-width: 0;
-  border: 1px solid rgba(24, 63, 111, 0.2);
-  border-radius: 12px;
-  background: linear-gradient(165deg, #ffffff 0%, #f8fafc 55%, #edf1f6 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -1px 1px rgba(24, 63, 111, 0.06),
-    0 2px 3px rgba(13, 31, 74, 0.06),
-    0 6px 14px rgba(13, 31, 74, 0.05);
+  background: linear-gradient(155deg, #fff, #fafcfe);
 }
 
-/* Cut through the glass at opposite corners and redraw the exposed rim. */
-:is(
-  .improvement-grid article, .feature-cluster, .preview-card, .faq-item,
-  .roadmap-card, .price-card, .known-issues-card, .feedback-card,
-  .homebrew-card, .development-update, .trends-reference-card, .hero-highlight-group
-) {
-  --card-cutout: 18px;
-  --card-mask-bleed: 32px;
-  --card-cutout-mask: transparent calc(var(--card-cutout) - 0.5px), #000 calc(var(--card-cutout) + 0.5px);
-  position: relative;
-  border-top-left-radius: 0;
-  border-bottom-right-radius: 0;
-  mask-image:
-    radial-gradient(circle at var(--card-mask-bleed) var(--card-mask-bleed), var(--card-cutout-mask)),
-    radial-gradient(circle at right var(--card-mask-bleed) bottom var(--card-mask-bleed), var(--card-cutout-mask));
-  mask-size: calc(100% + 2 * var(--card-mask-bleed)) calc(100% + 2 * var(--card-mask-bleed));
-  mask-position: center;
-  mask-repeat: no-repeat;
-  mask-clip: no-clip;
-  mask-composite: intersect;
+/* A small, single-contour scoop replaces the concentric rings and corner dots.
+ * Native corners preserve borders and shadows. Older browsers retain round corners.
+ */
+@supports (corner-shape: scoop) {
+  :is(
+    .improvement-grid article, .feature-cluster, .preview-card, .faq-item,
+    .roadmap-card, .price-card, .known-issues-card, .feedback-card,
+    .homebrew-card, .development-update, .trends-reference-card, .hero-highlight-group
+  ) {
+    border-radius: 10px 14px;
+    corner-shape: scoop round;
+  }
 }
 
-:is(
-  .improvement-grid article, .feature-cluster, .preview-card, .faq-item,
-  .roadmap-card, .price-card, .known-issues-card, .feedback-card,
-  .homebrew-card, .development-update, .trends-reference-card, .hero-highlight-group
-)::after {
-  --card-corner-ink: rgba(36, 76, 125, 0.58);
-  --card-corner-rings:
-    var(--card-corner-ink) 18px,
-    rgba(36, 76, 125, 0.48) 19.5px,
-    transparent 20.5px 23px,
-    rgba(36, 76, 125, 0.32) 24px,
-    transparent 25px;
-  content: "";
-  position: absolute;
-  inset: -1px;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 20px 20px, var(--card-corner-ink) 1px, transparent 2px) top left / 28px 28px,
-    radial-gradient(circle at right 20px bottom 20px, var(--card-corner-ink) 1px, transparent 2px) bottom right / 28px 28px,
-    radial-gradient(circle at top left, var(--card-corner-rings)) top left / 26px 26px,
-    radial-gradient(circle at bottom right, var(--card-corner-rings)) bottom right / 26px 26px;
-  background-repeat: no-repeat;
+.preview-card:hover,
+.feature-cluster:hover {
+  box-shadow: inset 0 1px 0 #fff, var(--gd-shadow-card-hover);
 }
 
 /* Keep Angular deep selectors separate: Trends uses no encapsulation. */
 :host ::ng-deep .prime-workflow .p-card,
 :host ::ng-deep .navigator-command-center .p-card {
   min-width: 0;
-  border: 1px solid rgba(24, 63, 111, 0.2);
-  border-radius: 16px 10px 16px 10px;
-  corner-shape: scoop;
-  background: linear-gradient(165deg, #ffffff 0%, #f8fafc 55%, #edf1f6 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -1px 1px rgba(24, 63, 111, 0.06),
-    0 2px 3px rgba(13, 31, 74, 0.06),
-    0 6px 14px rgba(13, 31, 74, 0.05);
+  border: 1px solid var(--gd-card-rim);
+  border-radius: 14px;
+  background: linear-gradient(155deg, #fff, #fafcfe);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 90%), var(--gd-shadow-card);
+}
+
+@supports (corner-shape: scoop) {
+  :host ::ng-deep .prime-workflow .p-card,
+  :host ::ng-deep .navigator-command-center .p-card {
+    border-radius: 10px 14px;
+    corner-shape: scoop round;
+  }
+}
+
+:host ::ng-deep .prime-workflow .p-card:hover,
+:host ::ng-deep .navigator-command-center .p-card:hover {
+  box-shadow: inset 0 1px 0 #fff, var(--gd-shadow-card-hover);
+}
+
+/* Fade section rules into the page instead of drawing hard full-width borders. */
+.latest-improvements,
+.feature-overview,
+.roadmap-section,
+.trends-references,
+.release-notes-inline,
+.footer {
+  border-top: 0;
+  background-image: var(--gd-section-rule);
+  background-size: 100% 1px;
+  background-position: top;
+  background-repeat: no-repeat;
+}
+
+:host ::ng-deep .prime-workflow > .p-divider.p-divider-horizontal::before,
+:host ::ng-deep .navigator-command-center .p-divider.p-divider-horizontal::before {
+  height: 1px;
+  border: 0;
+  background: var(--gd-section-rule);
 }
