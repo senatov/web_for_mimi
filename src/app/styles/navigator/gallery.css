@@ -7,16 +7,6 @@
   background: #f5f7fa;
 }
 
-.navigator-gallery .trends-gallery-dots {
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.navigator-gallery .trends-gallery-dots button {
-  width: 8px;
-  height: 8px;
-}
-
 :host .navigator-gallery swiper-container:not(:defined) > swiper-slide {
   display: none;
 }
@@ -25,8 +15,4 @@
   display: block;
   margin-inline: auto;
   opacity: 1;
-}
-
-:host .navigator-gallery .trends-gallery-caption {
-  min-height: auto;
 }

@@ -1,6 +1,6 @@
 /* Shared product surfaces. Load last so component libraries use the same elevation.
  * Layered shadows: https://www.joshwcomeau.com/css/designing-shadows/
- * Keep the surface unmasked: a mask on the card also clips its outer shadow.
+ * Extend masks beyond the surface so the shared outer shadows remain visible.
  */
 .section-heading-block h2::after {
   content: "";
@@ -22,7 +22,8 @@
 :is(
   .improvement-grid article, .feature-cluster, .preview-card, .faq-item,
   .roadmap-card, .price-card, .known-issues-card, .feedback-card,
-  .homebrew-card, .development-update, .trends-reference-card, .hero-highlight-group
+  .homebrew-card, .development-update, .trends-reference-card, .hero-highlight-group,
+  .page-shell .hero-visual, .page-shell .trends-gallery-track swiper-slide
 ) {
   min-width: 0;
   border: 1px solid var(--gd-card-rim);
@@ -38,20 +39,6 @@
   background: linear-gradient(155deg, #fff, #fafcfe);
 }
 
-/* A small, single-contour scoop replaces the concentric rings and corner dots.
- * Native corners preserve borders and shadows. Older browsers retain round corners.
- */
-@supports (corner-shape: scoop) {
-  :is(
-    .improvement-grid article, .feature-cluster, .preview-card, .faq-item,
-    .roadmap-card, .price-card, .known-issues-card, .feedback-card,
-    .homebrew-card, .development-update, .trends-reference-card, .hero-highlight-group
-  ) {
-    border-radius: 10px 14px;
-    corner-shape: scoop round;
-  }
-}
-
 .preview-card:hover,
 .feature-cluster:hover {
   box-shadow: inset 0 1px 0 #fff, var(--gd-shadow-card-hover);
@@ -65,14 +52,6 @@
   border-radius: 14px;
   background: linear-gradient(155deg, #fff, #fafcfe);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 90%), var(--gd-shadow-card);
-}
-
-@supports (corner-shape: scoop) {
-  :host ::ng-deep .prime-workflow .p-card,
-  :host ::ng-deep .navigator-command-center .p-card {
-    border-radius: 10px 14px;
-    corner-shape: scoop round;
-  }
 }
 
 :host ::ng-deep .prime-workflow .p-card:hover,
@@ -99,4 +78,78 @@
   height: 1px;
   border: 0;
   background: var(--gd-section-rule);
+}
+
+/* Browser-independent recessed corners. The extra mask area preserves shadows;
+ * only two small circular corners are removed, with a subpixel antialiasing edge.
+ */
+:is(
+  .improvement-grid article, .feature-cluster, .preview-card, .faq-item,
+  .roadmap-card, .price-card, .known-issues-card, .feedback-card,
+  .homebrew-card, .development-update, .trends-reference-card, .hero-highlight-group,
+  .page-shell .hero-visual, .page-shell .trends-gallery-track swiper-slide
+) {
+  --card-cutout: 14px;
+  --card-mask-bleed: 64px;
+  --card-cutout-edge: transparent calc(var(--card-cutout) - 0.4px),
+    #000 calc(var(--card-cutout) + 0.4px);
+  position: relative;
+  border-top-left-radius: 0;
+  border-bottom-right-radius: 0;
+  mask-image:
+    radial-gradient(circle at var(--card-mask-bleed) var(--card-mask-bleed), var(--card-cutout-edge)),
+    radial-gradient(circle at right var(--card-mask-bleed) bottom var(--card-mask-bleed), var(--card-cutout-edge));
+  mask-size: calc(100% + 2 * var(--card-mask-bleed)) calc(100% + 2 * var(--card-mask-bleed));
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-clip: no-clip;
+  mask-composite: intersect;
+}
+
+:host ::ng-deep .prime-workflow .p-card,
+:host ::ng-deep .navigator-command-center .p-card {
+  --card-cutout: 14px;
+  --card-mask-bleed: 64px;
+  --card-cutout-edge: transparent calc(var(--card-cutout) - 0.4px),
+    #000 calc(var(--card-cutout) + 0.4px);
+  position: relative;
+  border-top-left-radius: 0;
+  border-bottom-right-radius: 0;
+  mask-image:
+    radial-gradient(circle at var(--card-mask-bleed) var(--card-mask-bleed), var(--card-cutout-edge)),
+    radial-gradient(circle at right var(--card-mask-bleed) bottom var(--card-mask-bleed), var(--card-cutout-edge));
+  mask-size: calc(100% + 2 * var(--card-mask-bleed)) calc(100% + 2 * var(--card-mask-bleed));
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-clip: no-clip;
+  mask-composite: intersect;
+}
+
+/* Fine vector flourishes follow the recess, then taper into a small pen curl.
+ * Decorative overlays never intercept links, buttons or tip targets.
+ */
+:is(
+  .improvement-grid article, .feature-cluster, .preview-card, .faq-item,
+  .roadmap-card, .price-card, .known-issues-card, .feedback-card,
+  .homebrew-card, .development-update, .trends-reference-card, .hero-highlight-group,
+  .page-shell .hero-visual, .page-shell .trends-gallery-track swiper-slide
+)::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  background:
+    url("/images/card-corner-flourish.svg") left top / 44px 44px no-repeat,
+    url("/images/card-corner-flourish-end.svg") right bottom / 44px 44px no-repeat;
+}
+
+:host ::ng-deep .prime-workflow .p-card::after,
+:host ::ng-deep .navigator-command-center .p-card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  background:
+    url("/images/card-corner-flourish.svg") left top / 44px 44px no-repeat,
+    url("/images/card-corner-flourish-end.svg") right bottom / 44px 44px no-repeat;
 }
