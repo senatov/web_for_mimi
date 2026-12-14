@@ -1,16 +1,5 @@
 <div class="page-shell navigator-page">
-    <header class="site-header">
-        <div class="topbar">
-            <a class="brand" [routerLink]="['/']">miminavi.tech</a>
-            <app-project-switcher />
-            <nav class="topnav" aria-label="On this page">
-                <a [routerLink]="['/']" fragment="features">Features</a>
-                <a [routerLink]="['/']" fragment="preview">Screenshots</a>
-                <a [routerLink]="['/']" fragment="faq">FAQ</a>
-                <a class="topnav-download" [routerLink]="['/']" fragment="download">Download</a>
-            </nav>
-        </div>
-    </header>
+    <header appSiteHeader></header>
 
     <ng-template #macDownload let-source>
         <div class="navigator-download-panel">

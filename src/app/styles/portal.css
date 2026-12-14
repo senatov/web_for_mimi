@@ -12,7 +12,6 @@
   --glass-tint: rgba(222, 241, 230, .45);
 }
 
-.topbar a:focus-visible,
 .hero-actions a:focus-visible {
   outline: 2px solid var(--gd-blue);
   outline-offset: 3px;
@@ -295,16 +294,6 @@
 }
 
 @media (max-width: 760px) {
-  .topbar {
-    flex-direction: row;
-    align-items: center;
-    padding: 4px var(--gd-gutter);
-  }
-
-  .topnav a {
-    padding-inline: 2px;
-  }
-
   .hero-actions {
     flex-direction: row;
     align-items: center;
@@ -316,15 +305,5 @@
 
   .trends-gallery-zoom {
     font-size: .75rem;
-  }
-}
-
-@media (max-width: 380px) {
-  .topbar {
-    justify-content: center;
-  }
-
-  .topbar .brand {
-    display: none;
   }
 }

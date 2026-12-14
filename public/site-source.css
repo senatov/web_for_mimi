@@ -1,0 +1,46 @@
+.site-header nav a.site-source {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 0 12px;
+    border: 1px solid #b7d6d5;
+    border-radius: 999px;
+    background: linear-gradient(120deg, #f3fbfa, #edf5fc);
+    color: #155e62;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.site-source::before {
+    content: "";
+    width: 18px;
+    height: 18px;
+    background: currentColor;
+    mask: url("./site-code.svg") center / contain no-repeat;
+}
+
+.site-header nav a.site-source:hover {
+    background: #155e62;
+    border-color: #155e62;
+    color: white;
+}
+
+.site-header nav a.site-source:focus-visible {
+    outline: 3px solid #247a87;
+    outline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+    .site-header .topnav a.site-source {
+        min-width: 36px;
+        padding: 0;
+    }
+
+    .topnav .site-source span {
+        display: none;
+    }
+}

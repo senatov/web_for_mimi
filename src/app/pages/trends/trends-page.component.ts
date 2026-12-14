@@ -13,7 +13,7 @@ import {
         ViewEncapsulation
 } from '@angular/core';
 import {RouterLink} from '@angular/router';
-import {ProjectSwitcherComponent} from '../../project-switcher.component';
+import {SiteHeaderComponent} from '../../site-header.component';
 import PhotoSwipeLightbox from 'photoswipe/lightbox';
 import {register, SwiperContainer} from 'swiper/element/bundle';
 import {GitHubService, RecentCommitViewModel} from '../../github.service';
@@ -27,7 +27,7 @@ register();
 @Component({
         selector: 'app-trends-page',
         standalone: true,
-        imports: [CommonModule, RouterLink, ProjectSwitcherComponent],
+        imports: [CommonModule, RouterLink, SiteHeaderComponent],
         schemas: [CUSTOM_ELEMENTS_SCHEMA],
         templateUrl: './trends-page.component.html',
         styleUrls: ['../../styles/app.css', '../../styles/trends/page.css', '../../styles/portal.css', '../../styles/card-surfaces.css'],

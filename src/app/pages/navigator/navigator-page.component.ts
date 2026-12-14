@@ -18,7 +18,7 @@ import {CardModule} from 'primeng/card';
 import {DividerModule} from 'primeng/divider';
 import {TagModule} from 'primeng/tag';
 import {RouterLink} from '@angular/router';
-import {ProjectSwitcherComponent} from '../../project-switcher.component';
+import {SiteHeaderComponent} from '../../site-header.component';
 import {PageMetadataService} from '../../page-metadata.service';
 import {navigatorMinimumMacOS} from '../../navigator-platform';
 import {coreToolCards, productDetailCards} from './navigator-feature-cards';
@@ -43,7 +43,7 @@ interface PageTip {
 @Component({
         selector: 'app-navigator-page',
         standalone: true,
-        imports: [CommonModule, PopoverModule, CardModule, DividerModule, TagModule, RouterLink, ProjectSwitcherComponent],
+        imports: [CommonModule, PopoverModule, CardModule, DividerModule, TagModule, RouterLink, SiteHeaderComponent],
         schemas: [CUSTOM_ELEMENTS_SCHEMA],
         templateUrl: './navigator-page.component.html',
         styleUrls: ['../../styles/app.css', '../../styles/trends/page.css', '../../styles/navigator/prime.css', '../../styles/navigator/gallery.css', '../../styles/portal.css', '../../styles/card-surfaces.css'],

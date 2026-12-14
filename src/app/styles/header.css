@@ -52,7 +52,7 @@
   font-weight: 600;
 }
 
-@media (max-width: 850px) {
+@media (max-width: 1040px) {
   .topbar {
     flex-wrap: wrap;
     justify-content: space-between;
@@ -67,4 +67,33 @@
     margin: 0;
     border-top: 1px solid var(--gd-line);
   }
+}
+
+.topbar a:focus-visible {
+    outline: 2px solid var(--gd-blue);
+    outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+    .topbar {
+        padding-block: 4px;
+    }
+}
+
+@media (max-width: 400px) {
+    .topbar {
+        justify-content: center;
+    }
+
+    .topbar .brand {
+        display: none;
+    }
+
+    .topnav {
+        gap: 4px;
+    }
+
+    .topnav a {
+        font-size: .8125rem;
+    }
 }

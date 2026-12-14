@@ -1,3 +1,5 @@
+@import './app/styles/header.css';
+@import '../public/site-source.css';
 @import 'photoswipe/style.css';
 
 :root {
@@ -53,7 +55,7 @@ html {
     scroll-padding-top: 76px;
 }
 
-@media (max-width: 850px) {
+@media (max-width: 1040px) {
     html { scroll-padding-top: 112px; }
 }
 
