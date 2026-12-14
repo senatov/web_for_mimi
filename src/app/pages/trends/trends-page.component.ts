@@ -1,3 +1,4 @@
+import {PopoverModule} from 'primeng/popover';
 import {CommonModule, DOCUMENT} from '@angular/common';
 import {
         AfterViewInit,
@@ -13,6 +14,7 @@ import {
         ViewEncapsulation
 } from '@angular/core';
 import {RouterLink} from '@angular/router';
+import {MacDownloadComponent} from '../../mac-download.component';
 import {SiteHeaderComponent} from '../../site-header.component';
 import PhotoSwipeLightbox from 'photoswipe/lightbox';
 import {register, SwiperContainer} from 'swiper/element/bundle';
@@ -31,7 +33,7 @@ register();
 @Component({
         selector: 'app-trends-page',
         standalone: true,
-        imports: [CommonModule, RouterLink, SiteHeaderComponent],
+        imports: [CommonModule, PopoverModule, RouterLink, SiteHeaderComponent, MacDownloadComponent],
         schemas: [CUSTOM_ELEMENTS_SCHEMA],
         templateUrl: './trends-page.component.html',
         styleUrls: ['../../styles/app.css', '../../styles/trends/page.css', '../../styles/portal.css', '../../styles/card-surfaces.css'],

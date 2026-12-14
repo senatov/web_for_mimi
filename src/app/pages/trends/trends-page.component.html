@@ -2,19 +2,51 @@
     <header appSiteHeader></header>
 
 
+    <ng-template #macDownload>
+        <div class="mac-download-panel">
+            <a appMacDownload product="mimiTrendsIOS" platform="macOS 27" [href]="latestDmgUrl"></a>
+        </div>
+    </ng-template>
+
     <main id="top">
-        <section class="hero trends-hero">
+        <section class="hero">
             <div class="hero-copy">
                 <div class="hero-summary">
                     <p class="product-platform">Market radar · Mac &amp; iPad</p>
                     <h1>mimiTrendsIOS</h1>
                     <p class="hero-lede">From a price move to its chart.</p>
                     <div class="hero-actions">
-                        <a [href]="latestDmgUrl" aria-label="Download mimiTrendsIOS DMG for macOS 27 or newer"
-                           class="button button-primary dmg-download-button hero-dmg-download-button"
-                           rel="noopener noreferrer" target="_blank">Download Mac DMG</a>
+                        <ng-container *ngTemplateOutlet="macDownload"/>
+                        <button (click)="releasePopover.toggle($event)" aria-label="Show what changed in the latest release"
+                                class="button button-secondary" type="button">What's new</button>
+                        <a [routerLink]="['/mimitrendsios']" class="button button-secondary" fragment="preview">View screenshots</a>
                     </div>
-                    <p class="hero-download-note">Notarized Mac release · iPad App Store release in preparation</p>
+                    <p class="hero-download-note">Signed and notarized Mac DMG</p>
+                    <p-popover #releasePopover aria-label="Latest release highlights" styleClass="release-popover-panel">
+                        <div class="release-popover-content">
+                            <div class="release-popover-header">
+                                <span>Latest release</span>
+                                <strong>{{ latestVersion }}</strong>
+                            </div>
+                            @if (releaseCommits.length) {
+                                <div class="release-popover-sections">
+                                    <section>
+                                        <h3>Changes</h3>
+                                        <ul>
+                                            @for (commit of releaseCommits | slice:0:4; track commit.hash) {
+                                                <li>{{ commit.subject }}</li>
+                                            }
+                                        </ul>
+                                    </section>
+                                </div>
+                            } @else {
+                                <p>See the latest release on GitHub for details.</p>
+                            }
+                            <div class="release-popover-actions">
+                                <a (click)="releasePopover.hide()" [routerLink]="['/mimitrendsios']" fragment="download">Full release notes</a>
+                            </div>
+                        </div>
+                    </p-popover>
                 </div>
 
                 <p class="hero-note">Spot rapid drops, reversals and sustained rises. Compare each move with the previous day,
@@ -154,24 +186,21 @@
             </div>
             <div class="pricing-card-column">
                 <article class="price-card">
-                    <div class="download-release-heading"><h2>mimiTrendsIOS {{ latestVersion }}</h2>
-                        <p>Current Mac release</p></div>
+                    <div class="download-release-heading"><h3>Disk image (DMG)</h3>
+                        <p>Open the disk image, then drag mimiTrends-iOS into Applications.</p></div>
                     <div class="price-meta">
                         <p class="price-copy"><span class="price-label">Version</span><strong>{{ latestVersion }}</strong></p>
                         <p class="price-copy"><span class="price-label">Released</span><span
                                 class="price-value">{{ latestReleaseDate }}</span></p>
-                        <p class="price-copy price-copy-platform">Signed and notarized DMG for macOS 27 or newer.</p>
+                        <p class="price-copy price-copy-platform">Signed and notarized DMG for <span>macOS 27</span> or newer.</p>
                     </div>
-                    <div class="download-direct-label">Download directly</div>
-                    <a [href]="latestDmgUrl" aria-label="Download mimiTrendsIOS DMG for macOS 27 or newer"
-                       class="button button-primary button-block dmg-download-button"
-                       rel="noopener noreferrer" target="_blank">Download Mac DMG</a>
+                    <ng-container *ngTemplateOutlet="macDownload"/>
                     <div class="download-pitch"><h2>SwiftUI for iPad and Mac</h2>
                         <p>The Mac DMG is available now. The iPad App Store release is in preparation; the source is available on
                             GitHub.</p></div>
-                    <p class="price-copy trends-release-link"><a [href]="latestReleaseUrl" rel="noopener noreferrer" target="_blank">Open
+                    <p class="price-copy release-card-link"><a [href]="latestReleaseUrl" rel="noopener noreferrer" target="_blank">Open
                         this release on GitHub</a></p>
-                    <p class="price-copy trends-release-link"><a [href]="releasesUrl" rel="noopener noreferrer" target="_blank">Browse
+                    <p class="price-copy release-card-link"><a [href]="releasesUrl" rel="noopener noreferrer" target="_blank">Browse
                         all releases</a></p>
                 </article>
                 <aside class="development-update trends-ipad-note">

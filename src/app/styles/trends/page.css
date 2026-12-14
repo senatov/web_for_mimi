@@ -1,7 +1,3 @@
-.trends-page .pricing {
-    background: linear-gradient(180deg, rgba(247, 244, 238, 0.48), rgba(240, 235, 226, 0.52));
-}
-
 .trends-logo-shell {
     border-radius: 12px;
     background: #15233f;
@@ -12,25 +8,6 @@
     height: 100%;
     border-radius: 10px;
     object-fit: cover;
-}
-
-.trends-hero {
-    grid-template-columns: minmax(330px, .7fr) minmax(0, 1.3fr);
-    align-items: center;
-    padding-top: 38px;
-    padding-bottom: 30px;
-}
-
-.trends-hero .hero-copy {
-    max-width: 520px;
-}
-
-.trends-hero .hero-lede {
-    max-width: 18ch;
-}
-
-.trends-hero .hero-visual {
-    display: block;
 }
 
 .trends-hero-gallery {
@@ -118,28 +95,6 @@
 .trends-prototype-notice {
     width: var(--content-width);
     margin: 10px auto 28px;
-}
-
-.trends-page .release-panel {
-    min-height: 0;
-}
-
-.trends-page .commit-feed {
-    margin-top: 0;
-}
-
-.trends-page .commit-feed-scroller {
-    flex: 0 0 auto;
-    height: min(68vh, 680px);
-    min-height: 430px;
-}
-
-.trends-page .price-card .download-pitch h2 {
-    font-size: 19px;
-}
-
-.trends-page .price-card .trends-release-link {
-    display: block;
 }
 
 .trends-ipad-note {
@@ -351,29 +306,12 @@
 }
 
 @media (max-width: 1100px) {
-    .trends-hero {
-        grid-template-columns: 1fr;
-    }
-
-    .trends-hero .hero-copy {
-        max-width: 760px;
-    }
-
     .trends-gallery-track swiper-slide {
         width: min(94%, var(--native-width));
     }
 }
 
 @media (max-width: 700px) {
-    .trends-hero {
-        padding-top: 26px;
-        gap: 24px;
-    }
-
-    .trends-hero .hero-note {
-        max-width: 42ch;
-    }
-
     .trends-reference-grid {
         grid-template-columns: 1fr;
     }
@@ -389,11 +327,6 @@
     .trends-gallery-zoom {
         right: 10px;
         bottom: 10px;
-    }
-
-    .trends-page .commit-feed-scroller {
-        height: 420px;
-        min-height: 0;
     }
 
     .trends-prototype-notice {

@@ -189,7 +189,7 @@ const $home = load(navigatorHtml);
 if ($home('app-root[ng-server-context="ssg"] main').length !== 1
     || $home('.seo-static-fallback').length
     || $home('link[rel="canonical"]').attr('href') !== 'https://miminavi.tech/'
-    || $home('main a.navigator-download-button[href^="https://github.com/"]').length !== 2
+    || $home('main a.mac-download-button[href^="https://github.com/"]').length !== 2
     || ['/photo-metadata', '/media-converter', '/cleanup', '/share-link', '/developers']
         .some(path => !$home(`main a[href="${path}"]`).length)) {
     throw new Error('Expected the prerendered Navigator page and its guide links in the homepage HTML.');

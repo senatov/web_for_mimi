@@ -2,13 +2,9 @@
     <header appSiteHeader></header>
 
     <ng-template #macDownload let-source>
-        <div class="navigator-download-panel">
-            <a (click)="trackDownloadClick(source)" [attr.aria-label]="'Download MiMiNavigator for ' + minimumMacOSVersion + ' or newer'" [href]="latestDmgUrl" class="button button-primary navigator-download-button"
-               rel="noopener noreferrer"
-               target="_blank">
-                <span>Download for Mac</span>
-                <span class="download-platform-badge">{{ minimumMacOSVersion }}+</span>
-            </a>
+        <div class="mac-download-panel">
+            <a appMacDownload product="MiMiNavigator" [platform]="minimumMacOSVersion"
+               (click)="trackDownloadClick(source)" [href]="latestDmgUrl"></a>
         </div>
     </ng-template>
 

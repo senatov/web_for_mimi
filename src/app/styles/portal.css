@@ -8,10 +8,6 @@
     --glass-filter: blur(18px) saturate(155%);
 }
 
-.trends-page {
-    --glass-tint: rgba(222, 241, 230, .45);
-}
-
 .hero-actions a:focus-visible {
     outline: 2px solid var(--gd-blue);
     outline-offset: 3px;
@@ -98,8 +94,7 @@
     transform: none;
 }
 
-.page-shell .button::after,
-.page-shell .dmg-download-button::before {
+.page-shell .button::after {
     display: none;
 }
 
@@ -113,7 +108,7 @@
     background: #193d61;
 }
 
-.navigator-download-panel {
+.mac-download-panel {
     box-sizing: border-box;
     width: min(100%, 268px);
     padding: 8px;
@@ -124,7 +119,7 @@
     0 3px 8px rgb(34 42 50 / 18%);
 }
 
-.page-shell .navigator-download-button {
+.page-shell .mac-download-button {
     box-sizing: border-box;
     width: 100%;
     min-height: 46px;
@@ -140,42 +135,30 @@
     font-weight: 650;
 }
 
-.page-shell .navigator-download-button:hover {
+.page-shell .mac-download-button:hover {
     background: linear-gradient(180deg, #fff, #f4f6f7 45%, #d6dce1 55%, #edf0f2);
 }
 
-.page-shell .navigator-download-button:active {
+.page-shell .mac-download-button:active {
     transform: translateY(1px);
     box-shadow: inset 0 2px 4px rgb(34 42 50 / 22%);
 }
 
-.page-shell .navigator-download-button:focus-visible {
+.page-shell .mac-download-button:focus-visible {
     outline: 2px solid var(--gd-blue);
     outline-offset: 3px;
 }
 
-.price-card .navigator-download-panel {
+.price-card .mac-download-panel {
     align-self: center;
 }
 
-.download-platform-badge {
-    flex: 0 0 auto;
-    padding: 3px 7px;
-    border: 1px solid #9fa8b0;
-    border-radius: 999px;
-    background: linear-gradient(180deg, #e8ebee, #c2c9cf);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 75%);
-    color: #27313a;
-    font-size: .6875rem;
-    font-weight: 750;
-}
-
 @media (prefers-reduced-motion: reduce) {
-    .page-shell .navigator-download-button {
+    .page-shell .mac-download-button {
         transition: none;
     }
 
-    .page-shell .navigator-download-button:active {
+    .page-shell .mac-download-button:active {
         transform: none;
     }
 }
@@ -183,11 +166,6 @@
 .hero-actions .button-secondary {
     padding-inline: 8px;
     border-color: transparent;
-}
-
-.hero-actions .dmg-download-button {
-    min-width: 0;
-    padding: 0 24px;
 }
 
 .page-shell .hero-visual {
@@ -299,7 +277,7 @@
         align-items: center;
     }
 
-    .hero-actions .button:not(.navigator-download-button) {
+    .hero-actions .button:not(.mac-download-button) {
         width: auto;
     }
 

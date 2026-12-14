@@ -50,6 +50,15 @@
         gap: 8px;
     }
 
+    .commit-feed-scroller {
+        height: auto;
+        max-height: 430px;
+    }
+
+    .commit-feed {
+        height: auto;
+    }
+
     .pricing-card-column {
         grid-column: 1;
     }
@@ -154,15 +163,6 @@
         display: none;
     }
 
-    .commit-feed-scroller {
-        height: auto;
-        max-height: 430px;
-    }
-
-    .commit-feed {
-        height: auto;
-    }
-
     .commit-item {
         gap: 8px;
         padding: 8px;
@@ -170,11 +170,6 @@
 
     .button {
         width: 100%;
-    }
-
-    .dmg-download-button,
-    .dmg-download-button.button-block {
-        width: min(100%, 290px);
     }
 
     .linkedin-card-body {
