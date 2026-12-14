@@ -61,6 +61,13 @@ export class TrendsPageComponent implements OnInit, AfterViewInit, OnDestroy {
 
 
         ngOnInit(): void {
+                const download = this.document.querySelector<HTMLMetaElement>('meta[name="trends-download"]')?.content;
+                const version = this.document.querySelector<HTMLMetaElement>('meta[name="trends-version"]')?.content;
+                if (download && version) {
+                        this.latestDmgUrl = download;
+                        this.latestVersion = version;
+                        this.latestReleaseUrl = `${this.releasesUrl}/tag/${version}`;
+                }
                 applyTrendsMetadata(this.document, this.latestVersion, this.latestDmgUrl);
                 void Promise.all([this.loadRelease(), this.loadCommits()]);
         }

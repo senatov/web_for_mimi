@@ -8,7 +8,7 @@
                 <div class="hero-summary">
                     <p class="product-platform">Market radar · Mac &amp; iPad</p>
                     <h1>mimiTrendsIOS</h1>
-                    <p class="hero-lede">Track recent moves at a glance.</p>
+                    <p class="hero-lede">From a price move to its chart.</p>
                     <div class="hero-actions">
                         <a [href]="latestDmgUrl" aria-label="Download mimiTrendsIOS DMG for macOS 27 or newer"
                            class="button button-primary dmg-download-button hero-dmg-download-button"
@@ -17,8 +17,8 @@
                     <p class="hero-download-note">Notarized Mac release · iPad App Store release in preparation</p>
                 </div>
 
-                <p class="hero-note">The development source follows recent moves in EIX-observed shares using completed Yahoo minute
-                    candles. Check source activity and inspect charts in one native SwiftUI workspace.</p>
+                <p class="hero-note">Spot rapid drops, reversals and sustained rises. Compare each move with the previous day,
+                    week and month, then inspect the minute candles behind it.</p>
             </div>
             <div class="hero-visual">
                 <section aria-labelledby="trends-preview-title" class="trends-hero-gallery" id="preview">
@@ -70,10 +70,33 @@
             </div>
         </section>
 
+        <section class="latest-improvements chart-guide" aria-labelledby="chart-guide-title" id="chart-links">
+            <div class="chart-intro">
+                <div class="section-kicker">Radar · Chart links</div>
+                <h2 id="chart-guide-title">Where should the chart open?</h2>
+                <p>Right-click a signal on Mac or touch and hold it on iPad. Choose <strong>Show in Radar Chart</strong>
+                    to inspect it alongside the list. On the selected signal, choose <strong>Refresh Radar Chart</strong>
+                    to request fresh data.</p>
+                <a href="https://github.com/senatov/mimiTrendsIOS/blob/main/Docs/ChartLinks.md"
+                   rel="noopener noreferrer" target="_blank">Read the chart guide <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="chart-sites">
+                <h3>Open in a browser</h3>
+                <p>Pick a default in <strong>Settings → Chart links</strong> or use <strong>Other Chart Sites</strong>
+                    just once in Radar or Candidates.</p>
+                <dl>
+                    <div><dt>Yahoo Finance</dt><dd>Ticker</dd></div>
+                    <div><dt>Lang &amp; Schwarz</dt><dd>ISIN</dd></div>
+                    <div><dt>Tradegate BSX</dt><dd>ISIN</dd></div>
+                </dl>
+                <p class="chart-caption">Prices can vary by venue. Your choice leaves Radar’s data sources unchanged.</p>
+            </div>
+        </section>
+
         <section aria-labelledby="trends-release-title" class="pricing trends-download" id="download">
             <div class="release-section-header">
                 <div class="section-kicker">Release Centre</div>
-                <h2 id="trends-release-title">Download the Mac build and inspect its changes</h2>
+                <h2 id="trends-release-title">Mac download and release notes</h2>
             </div>
             <div class="release-panel">
                 <section aria-label="Recent development and generated release notes" class="commit-feed">
@@ -170,32 +193,10 @@
             <a [href]="archiveUrl" rel="noopener noreferrer" target="_blank">View the Kotlin archive <span aria-hidden="true">↗</span></a>
         </aside>
 
-        <section aria-labelledby="trends-latest-title" class="latest-improvements">
-            <div class="section-kicker">The SwiftUI prototype</div>
-            <div class="section-heading-block"><h2 id="trends-latest-title">One workflow across iPad and Mac</h2>
-                <p>In the current development source, Radar scans up to 255 US and German shares while the app is active. TradingView
-                    supplies candidates; only those with ISINs observed in EIX pre-trade data enter the scan pool. Signals, source
-                    status, candidates, and the selected chart stay in one workspace.</p></div>
-            <div class="improvement-grid">
-                <article><span aria-hidden="true" class="material-icons-outlined">radar</span>
-                    <h3>Radar</h3>
-                    <p>Review recent and saved rapid drops, confirmed reversals, and sustained rises with measured move windows.</p>
-                </article>
-                <article><span aria-hidden="true" class="material-icons-outlined">monitor_heart</span>
-                    <h3>Source telemetry</h3>
-                    <p>Check source status, the EIX-filtered candidate pool, scan progress, and which Yahoo candles have usable volume
-                        data.</p></article>
-                <article><span aria-hidden="true" class="material-icons-outlined">show_chart</span>
-                    <h3>Charts and settings</h3>
-                    <p>Inspect candles, volume, and moving averages; adjust signal rules and the display currency.</p></article>
-            </div>
-        </section>
-
         <section aria-labelledby="trends-features-title" class="feature-overview" id="features">
             <div class="section-kicker">Features</div>
-            <div class="section-heading-block"><h2 id="trends-features-title">Explore the development source</h2>
-                <p>Native panels keep the market context readable. The iPad and Mac builds share the Radar workflow, with
-                    platform-sized controls and device-local settings.</p></div>
+            <div class="section-heading-block"><h2 id="trends-features-title">Reading a Radar signal</h2>
+                <p>Compare the size of a move with its duration. The 1D, 1W and 1M columns use closing prices from one, five and 21 trading sessions ago.</p></div>
             <div class="feature-clusters">
                 <article class="feature-cluster">
                     <h3>Signals in context</h3>
@@ -218,7 +219,7 @@
 
         <section aria-labelledby="trends-faq-title" class="trends-references" id="faq">
             <div class="section-kicker">Availability</div>
-            <div class="section-heading-block"><h2 id="trends-faq-title">Questions about the prototype</h2></div>
+            <div class="section-heading-block"><h2 id="trends-faq-title">Data sources and availability</h2></div>
             <div class="trends-reference-grid">
                 <article class="trends-reference-card"><span aria-hidden="true" class="material-icons-outlined">radar</span>
                     <div><h3>Do I need a provider API key?</h3>
@@ -230,7 +231,7 @@
                 </article>
                 <article class="trends-reference-card"><span aria-hidden="true" class="material-icons-outlined">account_balance</span>
                     <div><h3>Does an EIX candidate mean I can buy it through Scalable?</h3>
-                        <p>No. The current source matches TradingView candidates by ISIN against public EIX pre-trade observations
+                        <p>No. Radar matches TradingView candidates by ISIN against public EIX pre-trade observations
                             before filling up to 255 scan slots. Shares missing from that file are skipped and the next eligible
                             candidates take their places. Saved signals are shown only for currently verified candidates.</p>
                         <p>The <a href="https://european-investor-exchange.com/de/pretrade" rel="noopener noreferrer" target="_blank">public

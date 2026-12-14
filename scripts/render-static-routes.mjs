@@ -44,7 +44,9 @@ async function loadLatestRelease(repository) {
     return {
         version: release.tag_name.replace(/^v/, ''),
         datePublished: publishedAt.slice(0, 10),
-        downloadUrl: release.html_url || `https://github.com/${repository}/releases`
+        downloadUrl: (repository === repositories.trends
+            ? release.assets?.find(asset => asset.name.toLowerCase().endsWith('.dmg'))?.browser_download_url
+            : undefined) || release.html_url || `https://github.com/${repository}/releases`
     };
 }
 
@@ -102,7 +104,7 @@ const navigatorSnapshot = {
 };
 const navigatorSnapshotTag = `<script id="navigator-metadata" type="application/json">${JSON.stringify(navigatorSnapshot).replace(/</g, '\\u003c')}</script>`;
 const title = 'mimiTrendsIOS — Stock Market Radar for iPad and Mac';
-const description = 'Track recent stock price moves, inspect price charts, and keep a local watchlist on iPad and Mac. A notarized download is available for macOS 27 or newer.';
+const description = 'Compare stock moves across trading sessions and open charts in Radar, Yahoo Finance, Lang & Schwarz or Tradegate BSX. Download the notarized app for macOS 27+.';
 const imageUrl = 'https://miminavi.tech/images/trends/AppIcon-1024.png';
 const pageUrl = 'https://miminavi.tech/mimitrendsios';
 function requiredElement(selector) {
@@ -157,11 +159,14 @@ const staticFallback = `<main class="seo-static-fallback">
     <h1>mimiTrendsIOS — Stock Market Radar for iPad and Mac</h1>
     <p>${description}</p>
     <p>The radar checks TradingView candidates against EIX observations and completed Yahoo minute candles. Review recent price moves, inspect sources and charts, and save stocks to a local watchlist.</p>
+    <p>Choose Settings → Chart links to set the default site. <a href="https://github.com/senatov/mimiTrendsIOS/blob/main/Docs/ChartLinks.md">Read the chart guide</a>.</p>
     <p>The iPad App Store release is in preparation.</p>
     <p><a href="${trendsRelease.downloadUrl}">Download the Mac release</a> · <a href="https://github.com/senatov/mimiTrendsIOS">View the source code</a></p>
     <nav aria-label="Product pages"><a href="/">MiMiNavigator dual-pane file manager for Mac</a></nav>
 </main>`;
 requiredElement('app-root').html(staticFallback);
+$trends('<meta name="trends-download">').attr('content', trendsRelease.downloadUrl).appendTo('head');
+$trends('<meta name="trends-version">').attr('content', trendsRelease.version).appendTo('head');
 await mkdir(trendsDirectory, {recursive: true});
 await writeFile(trendsPath, $trends.html());
 await unlink(browserShellPath);
