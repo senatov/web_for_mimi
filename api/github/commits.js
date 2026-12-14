@@ -28,7 +28,17 @@ async function handler(req, res) {
         res.status(400).json({error: 'Unknown project'});
         return;
     }
-    const commitsUrl = `https://api.github.com/repos/${repository}/commits?per_page=18`;
+    const monthly = req.query.period === 'month' && project === 'navigator';
+    const page = Number(req.query.page || 1);
+    if (monthly && (!Number.isSafeInteger(page) || page < 1 || page > 100)) {
+        res.status(400).json({error: 'Invalid page'});
+        return;
+    }
+    const since = new Date();
+    since.setUTCHours(0, 0, 0, 0);
+    since.setUTCDate(since.getUTCDate() - 29);
+    const query = monthly ? `per_page=50&page=${page}&since=${since.toISOString()}` : 'per_page=18';
+    const commitsUrl = `https://api.github.com/repos/${repository}/commits?${query}`;
 
     const headers = {
         Accept: GITHUB_ACCEPT_HEADER,
@@ -45,7 +55,7 @@ async function handler(req, res) {
         });
 
         if (!response.ok) {
-            const fallbackCommits = await loadFallbackCommits(headers, repository);
+            const fallbackCommits = monthly ? [] : await loadFallbackCommits(headers, repository);
 
             if (fallbackCommits.length > 0) {
                 res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=600');
@@ -71,7 +81,7 @@ async function handler(req, res) {
         }
 
         res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=600');
-        res.status(200).json(mapCommits(payload));
+        res.status(200).json(mapCommits(payload, monthly));
     } catch (error) {
         const message = error instanceof Error ? error.message : 'Unknown server error';
         res.status(500).json({error: 'Unable to load commits', details: message});
@@ -136,15 +146,15 @@ function extractCompareApiUrl(body, repository) {
     return `https://api.github.com/repos/${repository}/compare/${match[1]}`;
 }
 
-function mapCommits(commits) {
+function mapCommits(commits, monthly = false) {
     return commits
         .filter(commit => Boolean(commit.sha && commit.html_url && commit.commit?.message))
         .map(commit => ({
             hash: commit.sha,
             shortHash: commit.sha.slice(0, 8),
             url: commit.html_url,
-            message: commit.commit.message.replace(/\s+/g, ' ').trim(),
-            time: commit.commit.author?.date || ''
+            message: (monthly ? commit.commit.message.split('\n')[0] : commit.commit.message).replace(/\s+/g, ' ').trim(),
+            time: (monthly ? commit.commit.committer?.date : commit.commit.author?.date) || ''
         }));
 }
 

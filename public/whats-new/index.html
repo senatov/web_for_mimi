@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>What’s new in MiMiNavigator · Last 30 days</title>
+    <meta name="description" content="See the last 30 days of MiMiNavigator development, illustrated feature highlights and links to the latest Mac release.">
+    <link rel="canonical" href="https://miminavi.tech/whats-new">
+    <link rel="icon" href="/images/navigator/appstore.png">
+    <link rel="stylesheet" href="/cleanup/guide.css">
+    <link rel="stylesheet" href="/guide-dialog.css">
+    <link rel="stylesheet" href="/whats-new/month.css">
+    <script defer src="/analytics.js" data-static-page></script>
+    <script defer src="/guide-dialog.js"></script>
+    <script defer src="/whats-new/month.js"></script>
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" href="/"><img alt="" height="42" src="/images/navigator/appstore.png" width="42"><strong>MiMiNavigator</strong></a>
+    <nav aria-label="Site navigation"><a href="/">Overview</a><a href="/whats-new" aria-current="page">What’s new</a><a href="/#download">Download</a></nav>
+</header>
+<main>
+    <div class="intro">
+        <p class="eyebrow">MiMiNavigator · Last 30 days</p>
+        <h1>What’s new</h1>
+        <p>Development updates may arrive before the downloadable build. Check the <a href="/#download">latest release notes</a> for what’s included.</p>
+    </div>
+    <section class="spotlight" data-day="2026-12-14">
+        <div>
+            <p class="eyebrow">14 Dec 2026 · Development preview</p>
+            <h2>Edit file attributes in one place</h2>
+            <p>Select one file or a group, right-click and choose <strong>File Operations → Attributes…</strong></p>
+            <p>Set creation, modification or last access time independently. Click <strong>Now</strong> beside any date, then <strong>Apply</strong>. Unchecked dates stay unchanged.</p>
+            <p>Review permissions, owner, group and flags. A dash means the selection has mixed values. Controls are disabled when any item lacks the required access or volume support.</p>
+            <p><strong>Unlock</strong> takes effect immediately. If administrator approval is needed, macOS asks for it before removing the lock.</p>
+        </div>
+        <figure>
+            <a href="/images/navigator/attributes.png" target="_blank" rel="noopener">
+                <img src="/images/navigator/attributes.png" alt="Attributes editor with three Now buttons, a permission grid and Hidden, No dump and Locked flags">
+            </a>
+            <figcaption>Dates, permissions and flags in the Mac editor. Open the image for a closer look.</figcaption>
+        </figure>
+    </section>
+    <div class="cards">
+        <article data-day="2026-12-13"><p class="eyebrow">13 Dec</p><h3>Cleaner file names</h3><p>Inline Rename and Multi-Rename clean up stray spaces around dots before checking for conflicts. Joined emoji stay intact.</p></article>
+        <article data-day="2026-12-12"><p class="eyebrow">12 Dec</p><h3>Stay in the right pane</h3><p>Opening an SFTP directory link keeps navigation in the pane where you selected it.</p></article>
+        <article data-day="2026-12-11"><p class="eyebrow">11 Dec</p><h3>Large folders and search</h3><p>Leaving a folder releases old rows. Returning to the app avoids redundant scans, and closing Find Files releases its search results.</p></article>
+        <article data-day="2026-12-09"><p class="eyebrow">9 Dec</p><h3>WebDAV transfers</h3><p>Browse a WebDAV server and transfer files between the server and your Mac.</p></article>
+        <article data-day="2026-12-07"><p class="eyebrow">7 Dec</p><h3>Restore photo dates</h3><p>Use the EXIF capture time for both file dates, review affected photos and undo changes. <a href="/photo-metadata">Photo guide</a></p></article>
+        <article data-day="2026-12-04"><p class="eyebrow">4 Dec</p><h3>Windows media conversion</h3><p>Convert WMA, WMV and ASF files from the context menu. <a href="/media-converter">Conversion guide</a></p></article>
+        <article data-day="2026-11-28"><p class="eyebrow">28 Nov</p><h3>Find Files</h3><p>Search respects the selected scope and updates rows and column widths as matches arrive.</p></article>
+        <article data-day="2026-11-26"><p class="eyebrow">26 Nov</p><h3>Media libraries</h3><p>Automatic cleanup skips the Music and Apple TV libraries. <a href="/cleanup">Cleanup guide</a></p></article>
+    </div>
+    <section>
+        <p class="eyebrow">Development log</p>
+        <h2>Changes by date</h2>
+        <div id="updates" aria-live="polite">Loading updates…</div>
+        <button id="more" hidden type="button">Show earlier changes</button>
+        <p><a href="https://github.com/senatov/MiMiNavigator/commits/">Full history on GitHub ↗</a></p>
+    </section>
+</main>
+<footer><span>MiMiNavigator</span><a href="/">Back to overview</a></footer>
+</body>
+</html>

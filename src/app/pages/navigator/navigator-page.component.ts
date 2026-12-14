@@ -35,7 +35,7 @@ import {PageMetadataService} from '../../page-metadata.service';
 import {navigatorMinimumMacOS} from '../../navigator-platform';
 import {coreToolCards, productDetailCards} from './navigator-feature-cards';
 import {GalleryImageItem, navigatorGalleryImages} from './navigator-gallery';
-import {extractReleaseNoteSections, extractReleaseSummary, ReleaseNoteSection} from './navigator-release-notes';
+import {extractReleaseNoteSections, ReleaseNoteSection} from './navigator-release-notes';
 import {register, SwiperContainer} from 'swiper/element/bundle';
 
 
@@ -71,7 +71,6 @@ export class NavigatorPageComponent implements OnInit, OnDestroy {
         protected latestVersion = 'Loading...';
         protected latestReleaseDate = 'Loading...';
         protected latestReleaseAge = 'Checking release age...';
-        protected latestReleaseSummary = 'Release details are loading from GitHub.';
         protected latestDmgReleaseNote = '';
         protected latestDmgFileDate = 'Checking DMG file date...';
         protected latestDmgFileAge = '';
@@ -322,7 +321,6 @@ export class NavigatorPageComponent implements OnInit, OnDestroy {
 
                 this.latestVersion = release.tag_name || 'Latest release';
                 this.minimumMacOSVersion = `macOS ${navigatorMinimumMacOS(this.latestVersion)}`;
-                this.latestReleaseSummary = extractReleaseSummary(release.body);
                 this.latestDmgUrl = dmgAsset?.browser_download_url || release.html_url || this.releasesPageUrl;
                 this.latestReleaseUrl = release.html_url || this.releasesPageUrl;
                 this.releaseNoteSections = extractReleaseNoteSections(release.body);
@@ -446,7 +444,6 @@ export class NavigatorPageComponent implements OnInit, OnDestroy {
                 this.latestReleaseUrl = this.releasesPageUrl;
                 this.latestReleaseDate = 'Unknown release date';
                 this.latestReleaseAge = 'Age unavailable';
-                this.latestReleaseSummary = 'Release details are temporarily unavailable. Use the releases page for the current build.';
                 this.latestDmgFileDate = 'Unknown DMG file date';
                 this.latestDmgReleaseNote = '';
                 this.latestDmgFileAge = '';

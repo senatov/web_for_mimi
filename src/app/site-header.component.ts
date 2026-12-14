@@ -1,4 +1,4 @@
-import {ChangeDetectionStrategy, Component} from '@angular/core';
+import {ChangeDetectionStrategy, Component, Input} from '@angular/core';
 import {RouterLink} from '@angular/router';
 import {ProjectSwitcherComponent} from './project-switcher.component';
 
@@ -11,6 +11,9 @@ import {ProjectSwitcherComponent} from './project-switcher.component';
             <a routerLink="/" class="brand">miminavi.tech</a>
             <app-project-switcher />
             <nav aria-label="On this page" class="topnav">
+                @if (navigator) {
+                    <a href="/whats-new" class="nav-news" aria-haspopup="dialog">What’s new</a>
+                }
                 <a routerLink="." fragment="features">Features</a>
                 <a routerLink="." fragment="preview">Screenshots</a>
                 <a routerLink="." fragment="faq">FAQ</a>
@@ -24,4 +27,6 @@ import {ProjectSwitcherComponent} from './project-switcher.component';
     `,
     changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class SiteHeaderComponent {}
+export class SiteHeaderComponent {
+    @Input() navigator = false;
+}

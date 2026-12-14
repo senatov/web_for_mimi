@@ -1,0 +1,58 @@
+html:has(.guide-dialog[open]) { overflow: hidden }
+.guide-dialog {
+    box-sizing: border-box;
+    width: min(1120px, 96vw);
+    height: 92dvh;
+    max-height: 96dvh;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #fff;
+    border-radius: 24px;
+    background: white;
+    box-shadow: 0 24px 80px #102e5059;
+}
+.guide-dialog[open] { display: flex; flex-direction: column }
+.guide-dialog::backdrop { background: #10284073; backdrop-filter: blur(7px) }
+.guide-dialog iframe { width: 100%; flex: 1; min-height: 0; border: 0 }
+.guide-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 16px;
+    font: 14px system-ui, sans-serif;
+    color: #24486a;
+    border-bottom: 1px solid #d6e2ef;
+}
+.guide-bar a { margin-left: auto; color: #116762 }
+.guide-bar button {
+    background: #edf3fa;
+    color: inherit;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    font: 25px/36px system-ui;
+    width: 36px;
+    padding: 0;
+}
+.embedded-guide :is(.site-header,footer) { display: none }
+.embedded-guide { overscroll-behavior: contain }
+
+.embedded-guide body {
+    background: linear-gradient(155deg, #fff, #f3f8fd 60%, #ecf4f6);
+    font-family: system-ui, "Helvetica Neue", sans-serif;
+    color: #172f49;
+}
+.embedded-guide :is(.intro, .cards article) {
+    padding: clamp(16px, 3vw, 32px);
+    border: 1px solid #b8ccdf;
+    border-radius: 22px;
+    background: linear-gradient(155deg, #fff, #f6faff);
+    box-shadow: inset 0 1px 0 white, 0 8px 24px #20416514;
+}
+.embedded-guide .intro { max-width: none; margin-bottom: 24px }
+.embedded-guide .intro > :last-child { margin-bottom: 0 }
+.embedded-guide h1 { font-weight: 450; font-size: clamp(32px, 5vw, 56px) }
+.embedded-guide main { overflow-wrap: anywhere }
+@media (max-width: 380px) {
+    .guide-bar { gap: 6px; padding: 8px; font-size: 12px }
+}

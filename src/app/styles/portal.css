@@ -285,3 +285,19 @@
         font-size: .75rem;
     }
 }
+
+.hero-actions .month-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 12px 17px;
+    border: 1px solid #ffffff99;
+    border-radius: 16px;
+    color: white;
+    background: linear-gradient(115deg, #5645ad, #215fa4 53%, #07736d);
+    box-shadow: inset 0 1px 0 #ffffff66, 0 5px 14px #30518a30;
+    text-decoration: none;
+    font-weight: 650;
+}
+.hero-actions .month-link:hover { filter: brightness(1.12) }
+.month-link .month-spark { color: #ffe294; font-size: 19px }

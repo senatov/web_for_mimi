@@ -1,5 +1,5 @@
 <div class="page-shell navigator-page">
-    <header appSiteHeader></header>
+    <header appSiteHeader [navigator]="true"></header>
 
     <ng-template #macDownload let-source>
         <div class="mac-download-panel">
@@ -47,43 +47,14 @@
 
                     <div class="hero-actions">
                         <ng-container *ngTemplateOutlet="macDownload; context: {$implicit: 'hero'}"/>
-                        <button (click)="releasePopover.toggle($event)" aria-label="Show what changed in the latest release"
-                                class="button button-secondary"
-                                type="button">
-                            What's new
-                        </button>
+                        <a href="/whats-new" class="button month-link" aria-haspopup="dialog">
+                            <span aria-hidden="true" class="month-spark">✦</span>
+                            What's new · 30 days
+                        </a>
                         <a [routerLink]="['/']" class="button button-secondary" fragment="preview">View screenshots</a>
                     </div>
                     <p class="hero-download-note">Signed DMG for Apple silicon</p>
 
-                    <!--suppress HtmlUnknownTag -->
-                    <p-popover #releasePopover aria-label="Latest release highlights" styleClass="release-popover-panel">
-                        <div class="release-popover-content">
-                            <div class="release-popover-header">
-                                <span>Latest release</span>
-                                <strong>{{ latestVersion }}</strong>
-                            </div>
-
-                            <p>{{ latestReleaseSummary }}</p>
-
-                            @if (releaseNoteSections.length > 0) {
-                                <div class="release-popover-sections">
-                                    <section *ngFor="let section of releaseNoteSections | slice:0:1; trackBy: trackReleaseNoteSection">
-                                        <h3>{{ section.title }}</h3>
-                                        <ul>
-                                            <li *ngFor="let item of section.items | slice:0:4; trackBy: trackReleaseNoteItem">{{ item }}</li>
-                                        </ul>
-                                    </section>
-                                </div>
-                            } @else {
-                                <div class="release-popover-loading">Release highlights are loading.</div>
-                            }
-
-                            <div class="release-popover-actions">
-                                <a (click)="releasePopover.hide()" [routerLink]="['/']" fragment="download">Full release notes</a>
-                            </div>
-                        </div>
-                    </p-popover>
                 </div>
 
                 <p class="hero-note">
@@ -147,7 +118,7 @@
             <div class="release-panel">
                 <section aria-label="Latest commits and release changes" class="commit-feed">
                     <div aria-label="Recent MiMiNavigator commits and latest release changes" class="commit-feed-scroller">
-                        <h3 class="release-feed-title">Development activity</h3>
+                        <h3 class="release-feed-title">Development activity · <a href="/whats-new">Last 30 days</a></h3>
                         <p class="release-feed-note">Recent commits may include changes not yet included in the downloadable
                             release.</p>
                         <div aria-label="Recent MiMiNavigator commits" class="commit-list" role="list">
@@ -762,6 +733,7 @@
         </a>
 
         <div class="footer-links">
+            <a href="/whats-new">What’s new</a>
             <a [routerLink]="['/']" fragment="features">Features</a>
             <a [routerLink]="['/']" fragment="preview">Screenshots</a>
             <a [routerLink]="['/']" fragment="download">Download</a>

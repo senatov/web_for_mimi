@@ -213,6 +213,14 @@
       "destination": "/mimitrendsios/index.html"
     },
     {
+      "source": "/whats-new",
+      "destination": "/whats-new/index.html"
+    },
+    {
+      "source": "/whats-new/",
+      "destination": "/whats-new/index.html"
+    },
+    {
       "source": "/cleanup",
       "destination": "/cleanup/index.html"
     },
