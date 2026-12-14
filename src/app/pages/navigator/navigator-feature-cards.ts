@@ -46,7 +46,7 @@ export const coreToolCards: HighlightCard[] = [
                 title: 'Dual panels',
                 icon: 'view_column',
                 emoji: '🧭',
-                description: 'Browse two locations side by side, each with its own tabs and view mode. Use Open in Other Panel to reveal a file in the opposite panel, or press F2 to rename it directly in the thumbnail grid.',
+                description: 'Keep two folders open side by side. Drag onto a highlighted folder, use Open in Other Panel to reveal a file, or press F2 to rename it in the thumbnail grid.',
                 commitUrl: navigatorCommit
         },
         {
@@ -67,14 +67,14 @@ export const coreToolCards: HighlightCard[] = [
                 title: 'Multi-Rename',
                 icon: 'drive_file_rename_outline',
                 emoji: '✏️',
-                description: 'Build structured filename changes for a group of files and inspect the proposed names before applying them.',
+                description: 'Preview masks, counters and replacements. Check for duplicate names after extra spaces around dots and invisible characters are removed.',
                 commitUrl: navigatorCommit
         },
         {
                 title: 'Remote servers',
                 icon: 'dns',
                 emoji: '🛰️',
-                description: 'Save FTP and SFTP connections and browse remote locations alongside local folders. Connection details can be revisited from the app.',
+                description: 'Browse SFTP, FTP, WebDAV and S3 alongside local folders. Check the last observation and saved connections in a network device profile.',
                 commitUrl: navigatorCommit
         },
         {

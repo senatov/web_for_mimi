@@ -44,7 +44,12 @@ zsh Scripts/build_debug.zsh</code></pre>
         <p>To run from Xcode, run <code>zsh Scripts/stamp_version.zsh</code>, open <code>MiMiNavigator.xcodeproj</code>, select the
             MiMiNavigator scheme, and press <kbd>⌘R</kbd>.</p>
         <p>Swift Package Manager resolves checksum-pinned MiMiKits XCFrameworks through the public wrappers. The public checkout
-            contains everything needed to resolve them.</p>
+            contains everything needed to resolve them. All eleven packages, including ScannerKit and FileModelKit, use
+            downloadable archives. The <a href="https://github.com/senatov/MiMiNavigator/releases/tag/kits-b5d8f8c4ef6b6b41">binary release for v0.9.2.9</a>
+            includes the build metadata and redistribution license.</p>
+        <p>To reproduce the release, check out <code>v0.9.2.9</code> before building. For drag-and-drop changes, run
+            <code>PanelDropTests</code> in Xcode. The tests render the destination row at 1× and 2× and check that adjacent
+            rows stay in place. Also try dragging between scrolled panels and cancelling with Esc.</p>
         <a href="https://github.com/senatov/MiMiNavigator/blob/master/GUI/Docs/Binary_Packages.md">Read the binary package distribution
             guide</a>
     </section>

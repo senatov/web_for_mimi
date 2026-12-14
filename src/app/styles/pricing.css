@@ -16,6 +16,25 @@
     margin-bottom: 24px;
 }
 
+.drop-target-example {
+    max-width: 804px;
+    margin: 0 auto 28px;
+    text-align: center;
+}
+
+.drop-target-example img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+.drop-target-example figcaption {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--gd-ink-soft);
+}
+
 .improvement-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

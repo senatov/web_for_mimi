@@ -67,3 +67,13 @@ test('mimiTrends gallery includes every numbered PNG in order and uses its actua
     assert.deepEqual(images.map(([file]) => file), galleryFiles.map(file => `trends/${file}`));
     assert.deepEqual(galleryFiles, galleryFiles.map((_, index) => `${String(index + 1).padStart(3, '0')}.png`));
 });
+
+test('drop target example links to the full SwiftUI rendering with the correct aspect ratio', () => {
+    const page = load(fs.readFileSync(path.join(root, 'src/app/pages/navigator/navigator-page.component.html'), 'utf8'));
+    const image = page('.drop-target-example img');
+    assert.equal(image.length, 1);
+    assert.ok(image.attr('alt')?.trim());
+    assert.equal(image.parent('a').attr('href'), image.attr('src'));
+    assert.deepEqual(pngSize(image.attr('src').slice('/images/'.length)),
+        [Number(image.attr('width')), Number(image.attr('height'))]);
+});
