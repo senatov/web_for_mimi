@@ -11,16 +11,8 @@
     background: linear-gradient(90deg, rgb(36 72 106 / 40%), transparent);
 }
 
-.improvement-grid {
-    gap: 16px;
-    overflow: visible;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-}
-
 :is(
-  .improvement-grid article, .feature-cluster, .preview-card, .faq-item,
+  .feature-cluster, .preview-card, .faq-item,
   .roadmap-card, .price-card, .known-issues-card, .feedback-card,
   .homebrew-card, .development-update, .trends-reference-card, .hero-highlight-group,
   .page-shell .hero-visual, .page-shell .trends-gallery-track swiper-slide
@@ -31,7 +23,6 @@
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 90%), var(--gd-shadow-card);
 }
 
-.improvement-grid article,
 .feature-cluster,
 .preview-card,
 .faq-item,
@@ -84,7 +75,7 @@
  * only two small circular corners are removed, with a subpixel antialiasing edge.
  */
 :is(
-  .improvement-grid article, .feature-cluster, .preview-card, .faq-item,
+  .feature-cluster, .preview-card, .faq-item,
   .roadmap-card, .price-card, .known-issues-card, .feedback-card,
   .homebrew-card, .development-update, .trends-reference-card, .hero-highlight-group,
   .page-shell .hero-visual, .page-shell .trends-gallery-track swiper-slide
@@ -127,7 +118,7 @@
  * Decorative overlays never intercept links, buttons or tip targets.
  */
 :is(
-  .improvement-grid article, .feature-cluster, .preview-card, .faq-item,
+  .feature-cluster, .preview-card, .faq-item,
   .roadmap-card, .price-card, .known-issues-card, .feedback-card,
   .homebrew-card, .development-update, .trends-reference-card, .hero-highlight-group,
   .page-shell .hero-visual, .page-shell .trends-gallery-track swiper-slide

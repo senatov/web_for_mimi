@@ -15,10 +15,9 @@
 .spotlight img { display: block; width: 100%; background: white; border-radius: 16px; box-shadow: 0 10px 24px #24486a22 }
 .spotlight figcaption { margin-top: 12px; color: var(--muted); font-size: 14px }
 .spotlight p:last-child { margin-bottom: 0 }
-#updates a { display: grid; grid-template-columns: 7em 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); text-decoration: none; overflow-wrap: anywhere }
-#updates a:hover { text-decoration: underline }
-#updates time { color: var(--muted) }
-#more { padding: 10px 16px; border: 1px solid var(--line); border-radius: 12px; background: white; color: var(--blue); cursor: pointer; font: inherit }
+.drop-preview:not([hidden]) { grid-template-columns: minmax(0, 1fr) }
+.drop-target-example { width: min(100%, 804px); justify-self: center; text-align: center }
+.drop-target-example img { height: auto; border-radius: 6px }
 @media (max-width: 820px) {
-    .spotlight:not([hidden]), #updates a { grid-template-columns: 1fr }
+    .spotlight:not([hidden]) { grid-template-columns: minmax(0, 1fr) }
 }

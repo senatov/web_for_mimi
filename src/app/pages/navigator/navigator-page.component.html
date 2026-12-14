@@ -365,45 +365,7 @@
             </div>
         </section>
 
-        <section aria-labelledby="navigator-latest-title" class="latest-improvements">
-            <div class="section-heading-block">
-                <h2 id="navigator-latest-title">See where your files will land</h2>
-                <p>Drag a file over a folder in List view. The folder name and icon grow while the other rows stay in place.
-                    Release to choose Copy or Move, or press Esc to cancel.</p>
-            </div>
-            <figure class="drop-target-example">
-                <a aria-label="View the highlighted folder at full size" href="/images/navigator/drop-target.png"
-                   rel="noopener" target="_blank">
-                    <img alt="Utilities is the highlighted drop destination between Applications and Users."
-                         height="137" loading="lazy" src="/images/navigator/drop-target.png" width="1608">
-                </a>
-                <figcaption>Only the folder under the pointer is highlighted, even when both panels show the same directory.</figcaption>
-            </figure>
-            <div class="improvement-grid">
-                <article>
-                    <span aria-hidden="true" class="material-icons-outlined">drive_file_move</span>
-                    <h3>Drop into the right folder</h3>
-                    <p>Scroll through a long list or switch panels during a drag. The outline follows the folder under the pointer.
-                        Drop on Parent to go up one level.</p>
-                    <ng-container
-                            *ngTemplateOutlet="textTip; context: {title: 'Drag and drop', text: 'Reduce Motion keeps the destination visible without animating it. A folder cannot be dropped into itself or a subfolder.'}"/>
-                </article>
-                <article>
-                    <span aria-hidden="true" class="material-icons-outlined">mouse</span>
-                    <h3>Right-click a marked group</h3>
-                    <p>Right-click inside the group to act on all marked files. Right-click an unmarked item to work on it alone. Colored icons distinguish the transfer directions.</p>
-                    <ng-container
-                            *ngTemplateOutlet="textTip; context: {title: 'Background menu', text: 'Right-click empty space to create a file or folder, or save text or an image from the clipboard.'}"/>
-                </article>
-                <article>
-                    <span aria-hidden="true" class="material-icons-outlined">drive_file_rename_outline</span>
-                    <h3>Catch duplicate names early</h3>
-                    <p>F2 and Multi-Rename remove stray spaces around dots before checking for conflicts. For example,
-                        <code>Report . pdf</code> becomes <code>Report.pdf</code>.</p>
-                    <ng-container
-                            *ngTemplateOutlet="textTip; context: {title: 'Filename cleanup', text: 'The preview preserves spaces inside names and joined emoji. Check the proposed names before applying a batch.'}"/>
-                </article>
-            </div>
+        <section aria-label="Guides and documentation" class="latest-improvements">
             <div aria-label="Feature guides" class="development-update">
                 <div>
                     <span class="development-update-kicker">Feature guides</span>

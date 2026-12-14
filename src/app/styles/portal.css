@@ -218,7 +218,7 @@
   .site-header, .hero-visual, .hero-summary, .hero-note,
   .development-update, .navigator-command-center, .price-card, .known-issues-card,
   .feedback-card, .homebrew-card, .commit-feed, .preview-card, .feature-cluster,
-  .faq-item, .roadmap-card, .improvement-grid article,
+  .faq-item, .roadmap-card,
   .trends-reference-card, .linkedin-card, .trends-gallery-track swiper-slide
 ) {
     background: var(--glass-surface);
@@ -236,7 +236,7 @@
 .page-shell :is(
   .hero-highlight-group, .commit-feed, .price-card, .known-issues-card,
   .feedback-card, .homebrew-card, .development-update, .trends-reference-card,
-  .preview-card, .feature-cluster, .faq-item, .roadmap-card, .improvement-grid article
+  .preview-card, .feature-cluster, .faq-item, .roadmap-card
 ) {
     box-shadow: inset 0 1px 0 #fff, var(--gd-shadow-card);
 }
@@ -286,18 +286,22 @@
     }
 }
 
-.hero-actions .month-link {
-    display: inline-flex;
-    align-items: center;
+.page-shell .month-link {
     gap: 7px;
-    padding: 12px 17px;
-    border: 1px solid #ffffff99;
-    border-radius: 16px;
-    color: white;
-    background: linear-gradient(115deg, #5645ad, #215fa4 53%, #07736d);
-    box-shadow: inset 0 1px 0 #ffffff66, 0 5px 14px #30518a30;
-    text-decoration: none;
-    font-weight: 650;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1px solid #919faa;
+    border-radius: 999px;
+    color: #293d50;
+    background: linear-gradient(#edf2f6, #d4dee7 52%, #e0e7ed);
+    box-shadow: inset 0 1px 1px #fff, 0 1px 3px #222a3226;
+    font-weight: 600;
 }
-.hero-actions .month-link:hover { filter: brightness(1.12) }
-.month-link .month-spark { color: #ffe294; font-size: 19px }
+
+.page-shell .month-link:hover,
+.page-shell .month-link:focus-visible {
+    background: linear-gradient(#dbe7f0, #bdcedd 52%, #cedce8);
+    border-color: #70869a;
+}
+
+.month-link .month-spark { color: #426383; font-size: 17px }
