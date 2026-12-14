@@ -1,49 +1,49 @@
 .footer {
-  max-width: var(--gd-max-width);
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 24px var(--gd-gutter);
-  border-top: 1px solid var(--gd-grey-300);
+    max-width: var(--gd-max-width);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px var(--gd-gutter);
+    border-top: 1px solid var(--gd-grey-300);
 }
 
 .footer-brand {
-  gap: 10px;
+    gap: 10px;
 }
 
 .brand-logo-shell-footer {
-  width: 48px;
-  height: 48px;
+    width: 48px;
+    height: 48px;
 }
 
 .brand-logo-shell-footer img {
-  width: 42px;
-  height: 42px;
+    width: 42px;
+    height: 42px;
 }
 
 .footer-links {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
 }
 
 .footer-links a {
-  color: var(--gd-grey-700);
-  font-size: 14px;
-  font-weight: 400;
-  text-decoration: none;
-  transition: color 0.15s ease;
+    color: var(--gd-grey-700);
+    font-size: 14px;
+    font-weight: 400;
+    text-decoration: none;
+    transition: color 0.15s ease;
 }
 
 .footer-links a:hover {
-  color: var(--gd-blue);
+    color: var(--gd-blue);
 }
 
 .footer-links a:focus-visible {
-  outline: 2px solid var(--gd-blue);
-  outline-offset: 3px;
-  border-radius: 4px;
+    outline: 2px solid var(--gd-blue);
+    outline-offset: 3px;
+    border-radius: 4px;
 }

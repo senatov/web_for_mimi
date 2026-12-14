@@ -22,7 +22,11 @@ import {applyTrendsMetadata, trendsRepositoryUrl} from './trends-metadata';
 import {parseReleaseCommits, ReleaseCommit} from './trends-release-commits';
 import screenshots from './trends-screenshots.json';
 
+
+
 register();
+
+
 
 @Component({
         selector: 'app-trends-page',
@@ -35,13 +39,7 @@ register();
         changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class TrendsPageComponent implements OnInit, AfterViewInit, OnDestroy {
-        private readonly gitHubService = inject(GitHubService);
-        private readonly cdr = inject(ChangeDetectorRef);
-        private readonly document = inject(DOCUMENT);
-        @ViewChild('gallery') private gallery?: ElementRef<SwiperContainer>;
-        private lightbox?: PhotoSwipeLightbox;
         protected readonly repositoryUrl = trendsRepositoryUrl;
-        protected readonly displayPixelRatio = Math.max(1, this.document.defaultView?.devicePixelRatio || 1);
         protected readonly releasesUrl = `${trendsRepositoryUrl}/releases`;
         protected readonly archiveUrl = 'https://github.com/senatov/mimiTrends';
         protected readonly linkedInUrl = 'https://www.linkedin.com/in/iakov-senatov-07060765/';
@@ -53,11 +51,21 @@ export class TrendsPageComponent implements OnInit, AfterViewInit, OnDestroy {
         protected latestReleaseUrl = this.releasesUrl;
         protected recentCommits: RecentCommitViewModel[] = [];
         protected releaseCommits: ReleaseCommit[] = [];
+        private readonly gitHubService = inject(GitHubService);
+        private readonly cdr = inject(ChangeDetectorRef);
+        private readonly document = inject(DOCUMENT);
+        protected readonly displayPixelRatio = Math.max(1, this.document.defaultView?.devicePixelRatio || 1);
+        @ViewChild('gallery') private gallery?: ElementRef<SwiperContainer>;
+        private lightbox?: PhotoSwipeLightbox;
+
+
 
         ngOnInit(): void {
                 applyTrendsMetadata(this.document, this.latestVersion, this.latestDmgUrl);
                 void Promise.all([this.loadRelease(), this.loadCommits()]);
         }
+
+
 
         ngAfterViewInit(): void {
                 const gallery = this.gallery?.nativeElement;
@@ -88,31 +96,45 @@ export class TrendsPageComponent implements OnInit, AfterViewInit, OnDestroy {
                 this.lightbox.init();
         }
 
+
+
         ngOnDestroy(): void {
                 this.gallery?.nativeElement.removeEventListener('swiperslidechange', this.onSlideChange);
                 this.lightbox?.destroy();
         }
 
+
+
         protected trackCommit(_: number, commit: RecentCommitViewModel): string {
                 return commit.hash;
         }
+
+
 
         protected showScreenshot(index: number): void {
                 this.gallery?.nativeElement.swiper.slideTo(index);
         }
 
+
+
         protected nextScreenshot(): void {
                 this.gallery?.nativeElement.swiper.slideNext();
         }
+
+
 
         protected previousScreenshot(): void {
                 this.gallery?.nativeElement.swiper.slidePrev();
         }
 
+
+
         private readonly onSlideChange = (event: Event): void => {
                 this.activeScreenshot = (event.target as SwiperContainer).swiper.activeIndex;
                 this.cdr.markForCheck();
         };
+
+
 
         private async loadRelease(): Promise<void> {
                 const release: GitHubLatestRelease | null = await this.gitHubService.loadLatestRelease('trendsios');
@@ -128,6 +150,8 @@ export class TrendsPageComponent implements OnInit, AfterViewInit, OnDestroy {
                 }
                 this.cdr.markForCheck();
         }
+
+
 
         private async loadCommits(): Promise<void> {
                 this.recentCommits = await this.gitHubService.loadRecentCommits('trendsios');

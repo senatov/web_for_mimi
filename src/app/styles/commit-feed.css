@@ -3,145 +3,156 @@
  */
 
 .commit-feed {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  width: 100%;
-  flex: 1 1 auto;
-  min-height: 0;
-  height: 100%;
-  margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    margin-top: 12px;
 }
 
-.release-feed-title { margin: 12px 10px 6px; color: var(--gd-ink); font-size: 16px; font-weight: 600; }
-.release-feed-note { margin: 0 10px 14px; color: var(--gd-grey-500); font-size: 13px; line-height: 1.5; }
+.release-feed-title {
+    margin: 12px 10px 6px;
+    color: var(--gd-ink);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.release-feed-note {
+    margin: 0 10px 14px;
+    color: var(--gd-grey-500);
+    font-size: 13px;
+    line-height: 1.5;
+}
 
 /* --- Scroller & items --- */
 
 .commit-feed-scroller {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  overflow-x: hidden;
-  height: 0;
-  max-height: none;
-  padding: 10px;
-  border: 1px solid var(--gd-line-strong);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.82);
-  box-shadow: 0 12px 34px rgba(13, 31, 74, 0.13);
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    height: 0;
+    max-height: none;
+    padding: 10px;
+    border: 1px solid var(--gd-line-strong);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow: 0 12px 34px rgba(13, 31, 74, 0.13);
 }
 
 .commit-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  margin: 0;
-  padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    padding: 0;
 }
 
 .commit-item {
-  display: grid;
-  grid-template-columns: max-content max-content minmax(0, 1fr);
-  gap: 12px;
-  align-items: baseline;
-  padding: 9px 10px;
-  border-bottom: 1px solid rgba(13, 31, 74, 0.18);
-  text-decoration: none;
-  color: inherit;
-  transition: background 0.12s ease;
+    display: grid;
+    grid-template-columns: max-content max-content minmax(0, 1fr);
+    gap: 12px;
+    align-items: baseline;
+    padding: 9px 10px;
+    border-bottom: 1px solid rgba(13, 31, 74, 0.18);
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.12s ease;
 }
 
 .commit-item:focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--gd-blue) 36%, transparent);
-  outline-offset: -3px;
+    outline: 3px solid color-mix(in srgb, var(--gd-blue) 36%, transparent);
+    outline-offset: -3px;
 }
 
 .commit-item:last-child {
-  border-bottom: none;
+    border-bottom: none;
 }
 
 .commit-item:hover {
-  background: rgba(26, 115, 232, 0.04);
+    background: rgba(26, 115, 232, 0.04);
 }
 
 .commit-time {
-  color: var(--gd-grey-500);
-  font-family: var(--gd-font-text), sans-serif;
-  font-size: 12px;
-  font-weight: 500;
-  white-space: nowrap;
+    color: var(--gd-grey-500);
+    font-family: var(--gd-font-text), sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
 }
 
 .commit-sha {
-  color: var(--gd-blue);
-  font-size: 12px;
-  text-decoration: underline;
+    color: var(--gd-blue);
+    font-size: 12px;
+    text-decoration: underline;
 }
 
 .commit-message {
-  color: var(--gd-ink);
-  font-family: var(--gd-font-text), sans-serif;
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 1.5;
-  letter-spacing: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+    color: var(--gd-ink);
+    font-family: var(--gd-font-text), sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 @media (prefers-color-scheme: light) {
-  .commit-time {
-    color: #825000;
-  }
+    .commit-time {
+        color: #825000;
+    }
 
-  .commit-sha {
-    color: #0969da;
-  }
+    .commit-sha {
+        color: #0969da;
+    }
 
-  .commit-message {
-    color: #116329;
-  }
+    .commit-message {
+        color: #116329;
+    }
 }
 
 .commit-feed-empty {
-  color: var(--gd-grey-500);
-  font-size: 13px;
-  padding: 16px;
-  text-align: center;
+    color: var(--gd-grey-500);
+    font-size: 13px;
+    padding: 16px;
+    text-align: center;
 }
 
 /* --- Release notes inline --- */
 
 .release-notes-inline {
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--gd-line-strong);
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--gd-line-strong);
 }
 
 .release-note-section {
-  margin-bottom: 12px;
+    margin-bottom: 12px;
 }
 
 .release-note-section h3 {
-  margin: 0 0 6px;
-  color: var(--gd-grey-900);
-  font-family: var(--gd-font-display), sans-serif;
-  font-size: 14px;
-  font-weight: 500;
+    margin: 0 0 6px;
+    color: var(--gd-grey-900);
+    font-family: var(--gd-font-display), sans-serif;
+    font-size: 14px;
+    font-weight: 500;
 }
 
 .release-note-section ul {
-  margin: 0;
-  padding: 0 0 0 18px;
-  list-style: disc;
+    margin: 0;
+    padding: 0 0 0 18px;
+    list-style: disc;
 }
 
 .release-note-section li {
-  color: var(--gd-ink-soft);
-  font-family: var(--gd-font-text), sans-serif;
-  font-size: 15px;
-  line-height: 1.55;
-  margin-bottom: 2px;
+    color: var(--gd-ink-soft);
+    font-family: var(--gd-font-text), sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    margin-bottom: 2px;
 }

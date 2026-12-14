@@ -3,20 +3,20 @@
  * Extend masks beyond the surface so the shared outer shadows remain visible.
  */
 .section-heading-block h2::after {
-  content: "";
-  display: block;
-  inline-size: min(100%, 5rem);
-  block-size: 1px;
-  margin-block-start: 14px;
-  background: linear-gradient(90deg, rgb(36 72 106 / 40%), transparent);
+    content: "";
+    display: block;
+    inline-size: min(100%, 5rem);
+    block-size: 1px;
+    margin-block-start: 14px;
+    background: linear-gradient(90deg, rgb(36 72 106 / 40%), transparent);
 }
 
 .improvement-grid {
-  gap: 16px;
-  overflow: visible;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
+    gap: 16px;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
 }
 
 :is(
@@ -25,10 +25,10 @@
   .homebrew-card, .development-update, .trends-reference-card, .hero-highlight-group,
   .page-shell .hero-visual, .page-shell .trends-gallery-track swiper-slide
 ) {
-  min-width: 0;
-  border: 1px solid var(--gd-card-rim);
-  border-radius: 14px;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 90%), var(--gd-shadow-card);
+    min-width: 0;
+    border: 1px solid var(--gd-card-rim);
+    border-radius: 14px;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 90%), var(--gd-shadow-card);
 }
 
 .improvement-grid article,
@@ -36,27 +36,27 @@
 .preview-card,
 .faq-item,
 .roadmap-card {
-  background: linear-gradient(155deg, #fff, #fafcfe);
+    background: linear-gradient(155deg, #fff, #fafcfe);
 }
 
 .preview-card:hover,
 .feature-cluster:hover {
-  box-shadow: inset 0 1px 0 #fff, var(--gd-shadow-card-hover);
+    box-shadow: inset 0 1px 0 #fff, var(--gd-shadow-card-hover);
 }
 
 /* Keep Angular deep selectors separate: Trends uses no encapsulation. */
 :host ::ng-deep .prime-workflow .p-card,
 :host ::ng-deep .navigator-command-center .p-card {
-  min-width: 0;
-  border: 1px solid var(--gd-card-rim);
-  border-radius: 14px;
-  background: linear-gradient(155deg, #fff, #fafcfe);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 90%), var(--gd-shadow-card);
+    min-width: 0;
+    border: 1px solid var(--gd-card-rim);
+    border-radius: 14px;
+    background: linear-gradient(155deg, #fff, #fafcfe);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 90%), var(--gd-shadow-card);
 }
 
 :host ::ng-deep .prime-workflow .p-card:hover,
 :host ::ng-deep .navigator-command-center .p-card:hover {
-  box-shadow: inset 0 1px 0 #fff, var(--gd-shadow-card-hover);
+    box-shadow: inset 0 1px 0 #fff, var(--gd-shadow-card-hover);
 }
 
 /* Fade section rules into the page instead of drawing hard full-width borders. */
@@ -66,18 +66,18 @@
 .trends-references,
 .release-notes-inline,
 .footer {
-  border-top: 0;
-  background-image: var(--gd-section-rule);
-  background-size: 100% 1px;
-  background-position: top;
-  background-repeat: no-repeat;
+    border-top: 0;
+    background-image: var(--gd-section-rule);
+    background-size: 100% 1px;
+    background-position: top;
+    background-repeat: no-repeat;
 }
 
 :host ::ng-deep .prime-workflow > .p-divider.p-divider-horizontal::before,
 :host ::ng-deep .navigator-command-center .p-divider.p-divider-horizontal::before {
-  height: 1px;
-  border: 0;
-  background: var(--gd-section-rule);
+    height: 1px;
+    border: 0;
+    background: var(--gd-section-rule);
 }
 
 /* Browser-independent recessed corners. The extra mask area preserves shadows;
@@ -89,40 +89,38 @@
   .homebrew-card, .development-update, .trends-reference-card, .hero-highlight-group,
   .page-shell .hero-visual, .page-shell .trends-gallery-track swiper-slide
 ) {
-  --card-cutout: 14px;
-  --card-mask-bleed: 64px;
-  --card-cutout-edge: transparent calc(var(--card-cutout) - 0.4px),
+    --card-cutout: 14px;
+    --card-mask-bleed: 64px;
+    --card-cutout-edge: transparent calc(var(--card-cutout) - 0.4px),
     #000 calc(var(--card-cutout) + 0.4px);
-  position: relative;
-  border-top-left-radius: 0;
-  border-bottom-right-radius: 0;
-  mask-image:
-    radial-gradient(circle at var(--card-mask-bleed) var(--card-mask-bleed), var(--card-cutout-edge)),
+    position: relative;
+    border-top-left-radius: 0;
+    border-bottom-right-radius: 0;
+    mask-image: radial-gradient(circle at var(--card-mask-bleed) var(--card-mask-bleed), var(--card-cutout-edge)),
     radial-gradient(circle at right var(--card-mask-bleed) bottom var(--card-mask-bleed), var(--card-cutout-edge));
-  mask-size: calc(100% + 2 * var(--card-mask-bleed)) calc(100% + 2 * var(--card-mask-bleed));
-  mask-position: center;
-  mask-repeat: no-repeat;
-  mask-clip: no-clip;
-  mask-composite: intersect;
+    mask-size: calc(100% + 2 * var(--card-mask-bleed)) calc(100% + 2 * var(--card-mask-bleed));
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-clip: no-clip;
+    mask-composite: intersect;
 }
 
 :host ::ng-deep .prime-workflow .p-card,
 :host ::ng-deep .navigator-command-center .p-card {
-  --card-cutout: 14px;
-  --card-mask-bleed: 64px;
-  --card-cutout-edge: transparent calc(var(--card-cutout) - 0.4px),
+    --card-cutout: 14px;
+    --card-mask-bleed: 64px;
+    --card-cutout-edge: transparent calc(var(--card-cutout) - 0.4px),
     #000 calc(var(--card-cutout) + 0.4px);
-  position: relative;
-  border-top-left-radius: 0;
-  border-bottom-right-radius: 0;
-  mask-image:
-    radial-gradient(circle at var(--card-mask-bleed) var(--card-mask-bleed), var(--card-cutout-edge)),
+    position: relative;
+    border-top-left-radius: 0;
+    border-bottom-right-radius: 0;
+    mask-image: radial-gradient(circle at var(--card-mask-bleed) var(--card-mask-bleed), var(--card-cutout-edge)),
     radial-gradient(circle at right var(--card-mask-bleed) bottom var(--card-mask-bleed), var(--card-cutout-edge));
-  mask-size: calc(100% + 2 * var(--card-mask-bleed)) calc(100% + 2 * var(--card-mask-bleed));
-  mask-position: center;
-  mask-repeat: no-repeat;
-  mask-clip: no-clip;
-  mask-composite: intersect;
+    mask-size: calc(100% + 2 * var(--card-mask-bleed)) calc(100% + 2 * var(--card-mask-bleed));
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-clip: no-clip;
+    mask-composite: intersect;
 }
 
 /* Fine vector flourishes follow the recess, then taper into a small pen curl.
@@ -134,22 +132,20 @@
   .homebrew-card, .development-update, .trends-reference-card, .hero-highlight-group,
   .page-shell .hero-visual, .page-shell .trends-gallery-track swiper-slide
 )::after {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  pointer-events: none;
-  background:
-    url("../../../public/images/card-corner-flourish.svg") left top / 44px 44px no-repeat,
+    content: "";
+    position: absolute;
+    inset: -1px;
+    pointer-events: none;
+    background: url("../../../public/images/card-corner-flourish.svg") left top / 44px 44px no-repeat,
     url("../../../public/images/card-corner-flourish-end.svg") right bottom / 44px 44px no-repeat;
 }
 
 :host ::ng-deep .prime-workflow .p-card::after,
 :host ::ng-deep .navigator-command-center .p-card::after {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  pointer-events: none;
-  background:
-    url("../../../public/images/card-corner-flourish.svg") left top / 44px 44px no-repeat,
+    content: "";
+    position: absolute;
+    inset: -1px;
+    pointer-events: none;
+    background: url("../../../public/images/card-corner-flourish.svg") left top / 44px 44px no-repeat,
     url("../../../public/images/card-corner-flourish-end.svg") right bottom / 44px 44px no-repeat;
 }

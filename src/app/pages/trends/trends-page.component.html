@@ -10,51 +10,59 @@
                     <h1>mimiTrendsIOS</h1>
                     <p class="hero-lede">Track recent moves at a glance.</p>
                     <div class="hero-actions">
-                        <a class="button button-primary dmg-download-button hero-dmg-download-button" [href]="latestDmgUrl" target="_blank"
-                           rel="noopener noreferrer" aria-label="Download mimiTrendsIOS DMG for macOS 27 or newer">Download Mac DMG</a>
+                        <a [href]="latestDmgUrl" aria-label="Download mimiTrendsIOS DMG for macOS 27 or newer"
+                           class="button button-primary dmg-download-button hero-dmg-download-button"
+                           rel="noopener noreferrer" target="_blank">Download Mac DMG</a>
                     </div>
                     <p class="hero-download-note">Notarized Mac release · iPad App Store release in preparation</p>
                 </div>
 
-                <p class="hero-note">The development source follows recent moves in EIX-observed shares using completed Yahoo minute candles. Check source activity and inspect charts in one native SwiftUI workspace.</p>
+                <p class="hero-note">The development source follows recent moves in EIX-observed shares using completed Yahoo minute
+                    candles. Check source activity and inspect charts in one native SwiftUI workspace.</p>
             </div>
             <div class="hero-visual">
-                <section class="trends-hero-gallery" id="preview" aria-labelledby="trends-preview-title">
+                <section aria-labelledby="trends-preview-title" class="trends-hero-gallery" id="preview">
                     <div class="trends-gallery-intro">
                         <h2 id="trends-preview-title">A look inside mimiTrendsIOS</h2>
                     </div>
-                    <div class="trends-gallery" id="trends-gallery" aria-label="mimiTrendsIOS screenshot gallery">
-                        <swiper-container #gallery init="false" class="trends-gallery-track" aria-label="Screenshots">
+                    <div aria-label="mimiTrendsIOS screenshot gallery" class="trends-gallery" id="trends-gallery">
+                        <swiper-container #gallery aria-label="Screenshots" class="trends-gallery-track" init="false">
                             @for (screenshot of screenshots; track screenshot.src; let index = $index) {
                                 <swiper-slide [style.--native-width.px]="screenshot.width / displayPixelRatio">
-                                    <a class="trends-gallery-image" [href]="screenshot.src" [attr.data-pswp-width]="screenshot.width"
-                                       [attr.data-pswp-height]="screenshot.height"
-                                       [attr.aria-label]="'Open ' + screenshot.title + ' full size'" target="_blank">
-                                        <img [src]="screenshot.src" [alt]="screenshot.alt" [attr.width]="screenshot.width"
-                                             [attr.height]="screenshot.height" [attr.loading]="index === 0 ? 'eager' : 'lazy'"
-                                             [attr.fetchpriority]="index === 0 ? 'high' : 'auto'" decoding="async">
-                                        <span class="trends-gallery-zoom"><span class="material-icons-outlined"
-                                                                                aria-hidden="true">zoom_in</span> View full size</span>
+                                    <a [attr.aria-label]="'Open ' + screenshot.title + ' full size'"
+                                       [attr.data-pswp-height]="screenshot.height" [attr.data-pswp-width]="screenshot.width"
+                                       [href]="screenshot.src"
+                                       class="trends-gallery-image" target="_blank">
+                                        <img [alt]="screenshot.alt" [attr.fetchpriority]="index === 0 ? 'high' : 'auto'"
+                                             [attr.height]="screenshot.height"
+                                             [attr.loading]="index === 0 ? 'eager' : 'lazy'" [attr.width]="screenshot.width"
+                                             [src]="screenshot.src" decoding="async">
+                                        <span class="trends-gallery-zoom"><span aria-hidden="true"
+                                                                                class="material-icons-outlined">zoom_in</span> View full size</span>
                                     </a>
                                     <div class="trends-gallery-caption"><h3>{{ screenshot.title }}</h3>
                                         <p>{{ screenshot.description }}</p></div>
                                 </swiper-slide>
                             }
                         </swiper-container>
-                        <div class="trends-gallery-controls" aria-label="Gallery controls">
-                            <button type="button" (click)="previousScreenshot()" [disabled]="activeScreenshot === 0"
-                                    aria-label="Previous screenshot"><span class="gallery-direction" aria-hidden="true">‹</span>
+                        <div aria-label="Gallery controls" class="trends-gallery-controls">
+                            <button (click)="previousScreenshot()" [disabled]="activeScreenshot === 0" aria-label="Previous screenshot"
+                                    type="button"><span aria-hidden="true" class="gallery-direction">‹</span>
                             </button>
-                            <span class="trends-gallery-count" aria-live="polite">{{ activeScreenshot + 1 }} / {{ screenshots.length }}</span>
-                            <button type="button" (click)="nextScreenshot()" [disabled]="activeScreenshot === screenshots.length - 1"
-                                    aria-label="Next screenshot"><span class="gallery-direction" aria-hidden="true">›</span>
+                            <span aria-live="polite" class="trends-gallery-count">{{ activeScreenshot + 1 }}
+                                / {{ screenshots.length }}</span>
+                            <button (click)="nextScreenshot()" [disabled]="activeScreenshot === screenshots.length - 1"
+                                    aria-label="Next screenshot"
+                                    type="button"><span aria-hidden="true" class="gallery-direction">›</span>
                             </button>
                         </div>
-                        <div class="trends-gallery-dots" aria-label="Choose screenshot">
+                        <div aria-label="Choose screenshot" class="trends-gallery-dots">
                             @for (screenshot of screenshots; track screenshot.src; let index = $index) {
-                                <button type="button" (click)="showScreenshot(index)" [attr.aria-label]="'Show ' + screenshot.title"
+                                <button (click)="showScreenshot(index)"
                                         [attr.aria-current]="activeScreenshot === index ? 'true' : null"
-                                        [class.active]="activeScreenshot === index"></button>
+                                        [attr.aria-label]="'Show ' + screenshot.title"
+                                        [class.active]="activeScreenshot === index"
+                                        type="button"></button>
                             }
                         </div>
                     </div>
@@ -62,21 +70,21 @@
             </div>
         </section>
 
-        <section class="pricing trends-download" id="download" aria-labelledby="trends-release-title">
+        <section aria-labelledby="trends-release-title" class="pricing trends-download" id="download">
             <div class="release-section-header">
                 <div class="section-kicker">Release Centre</div>
                 <h2 id="trends-release-title">Download the Mac build and inspect its changes</h2>
             </div>
             <div class="release-panel">
-                <section class="commit-feed" aria-label="Recent development and generated release notes">
+                <section aria-label="Recent development and generated release notes" class="commit-feed">
                     <div class="commit-feed-scroller">
                         <h3 class="release-feed-title">Development activity</h3>
                         <p class="release-feed-note">These recent commits may be newer than the downloadable build.</p>
-                        <div class="commit-list" role="list" aria-label="Recent mimiTrendsIOS commits">
+                        <div aria-label="Recent mimiTrendsIOS commits" class="commit-list" role="list">
                             @if (recentCommits.length) {
                                 @for (commit of recentCommits; track trackCommit($index, commit)) {
-                                    <a class="commit-item" [href]="commit.url" target="_blank" rel="noopener noreferrer"
-                                       [attr.title]="commit.message">
+                                    <a [attr.title]="commit.message" [href]="commit.url" class="commit-item" rel="noopener noreferrer"
+                                       target="_blank">
                                         <span class="commit-time">{{ commit.time }}</span>
                                         <code class="commit-sha">{{ commit.shortHash }}</code>
                                         <span class="commit-message">{{ commit.message }}</span>
@@ -84,13 +92,13 @@
                                 }
                             } @else {
                                 <div class="commit-feed-empty">Recent commits are unavailable. <a [href]="repositoryUrl"
-                                                                                                  target="_blank"
-                                                                                                  rel="noopener noreferrer">View
+                                                                                                  rel="noopener noreferrer"
+                                                                                                  target="_blank">View
                                     GitHub</a>.
                                 </div>
                             }
                         </div>
-                        <div class="release-notes-inline" id="release-changes" aria-label="Complete generated release changes">
+                        <div aria-label="Complete generated release changes" class="release-notes-inline" id="release-changes">
                             <h3 class="release-feed-title">Release notes · {{ latestVersion }}</h3>
                             @if (releaseCommits.length) {
                                 <p class="release-feed-note">All {{ releaseCommits.length }} commits included in this release, in
@@ -113,8 +121,8 @@
                                 </ol>
                             } @else {
                                 <p class="commit-feed-empty">The full release notes are available <a [href]="latestReleaseUrl"
-                                                                                                     target="_blank"
-                                                                                                     rel="noopener noreferrer">on
+                                                                                                     rel="noopener noreferrer"
+                                                                                                     target="_blank">on
                                     GitHub</a>.</p>
                             }
                         </div>
@@ -132,14 +140,15 @@
                         <p class="price-copy price-copy-platform">Signed and notarized DMG for macOS 27 or newer.</p>
                     </div>
                     <div class="download-direct-label">Download directly</div>
-                    <a class="button button-primary button-block dmg-download-button" [href]="latestDmgUrl" target="_blank"
-                       rel="noopener noreferrer" aria-label="Download mimiTrendsIOS DMG for macOS 27 or newer">Download Mac DMG</a>
+                    <a [href]="latestDmgUrl" aria-label="Download mimiTrendsIOS DMG for macOS 27 or newer"
+                       class="button button-primary button-block dmg-download-button"
+                       rel="noopener noreferrer" target="_blank">Download Mac DMG</a>
                     <div class="download-pitch"><h2>SwiftUI for iPad and Mac</h2>
                         <p>The Mac DMG is available now. The iPad App Store release is in preparation; the source is available on
                             GitHub.</p></div>
-                    <p class="price-copy trends-release-link"><a [href]="latestReleaseUrl" target="_blank" rel="noopener noreferrer">Open
+                    <p class="price-copy trends-release-link"><a [href]="latestReleaseUrl" rel="noopener noreferrer" target="_blank">Open
                         this release on GitHub</a></p>
-                    <p class="price-copy trends-release-link"><a [href]="releasesUrl" target="_blank" rel="noopener noreferrer">Browse
+                    <p class="price-copy trends-release-link"><a [href]="releasesUrl" rel="noopener noreferrer" target="_blank">Browse
                         all releases</a></p>
                 </article>
                 <aside class="development-update trends-ipad-note">
@@ -151,34 +160,38 @@
             </div>
         </section>
 
-        <aside class="development-update trends-prototype-notice" aria-label="Project status">
+        <aside aria-label="Project status" class="development-update trends-prototype-notice">
             <div>
                 <span class="development-update-kicker">Project status</span>
                 <h3>SwiftUI prototype for iPad and Mac</h3>
                 <p>The earlier Kotlin version was made for faster experimentation and is archived. Active development is in
                     mimiTrendsIOS.</p>
             </div>
-            <a [href]="archiveUrl" target="_blank" rel="noopener noreferrer">View the Kotlin archive <span aria-hidden="true">↗</span></a>
+            <a [href]="archiveUrl" rel="noopener noreferrer" target="_blank">View the Kotlin archive <span aria-hidden="true">↗</span></a>
         </aside>
 
-        <section class="latest-improvements" aria-labelledby="trends-latest-title">
+        <section aria-labelledby="trends-latest-title" class="latest-improvements">
             <div class="section-kicker">The SwiftUI prototype</div>
             <div class="section-heading-block"><h2 id="trends-latest-title">One workflow across iPad and Mac</h2>
-                <p>In the current development source, Radar scans up to 255 US and German shares while the app is active. TradingView supplies candidates; only those with ISINs observed in EIX pre-trade data enter the scan pool. Signals, source status, candidates, and the selected chart stay in one workspace.</p></div>
+                <p>In the current development source, Radar scans up to 255 US and German shares while the app is active. TradingView
+                    supplies candidates; only those with ISINs observed in EIX pre-trade data enter the scan pool. Signals, source
+                    status, candidates, and the selected chart stay in one workspace.</p></div>
             <div class="improvement-grid">
-                <article><span class="material-icons-outlined" aria-hidden="true">radar</span>
+                <article><span aria-hidden="true" class="material-icons-outlined">radar</span>
                     <h3>Radar</h3>
-                    <p>Review recent and saved rapid drops, confirmed reversals, and sustained rises with measured move windows.</p></article>
-                <article><span class="material-icons-outlined" aria-hidden="true">monitor_heart</span>
+                    <p>Review recent and saved rapid drops, confirmed reversals, and sustained rises with measured move windows.</p>
+                </article>
+                <article><span aria-hidden="true" class="material-icons-outlined">monitor_heart</span>
                     <h3>Source telemetry</h3>
-                    <p>Check source status, the EIX-filtered candidate pool, scan progress, and which Yahoo candles have usable volume data.</p></article>
-                <article><span class="material-icons-outlined" aria-hidden="true">show_chart</span>
+                    <p>Check source status, the EIX-filtered candidate pool, scan progress, and which Yahoo candles have usable volume
+                        data.</p></article>
+                <article><span aria-hidden="true" class="material-icons-outlined">show_chart</span>
                     <h3>Charts and settings</h3>
                     <p>Inspect candles, volume, and moving averages; adjust signal rules and the display currency.</p></article>
             </div>
         </section>
 
-        <section class="feature-overview" id="features" aria-labelledby="trends-features-title">
+        <section aria-labelledby="trends-features-title" class="feature-overview" id="features">
             <div class="section-kicker">Features</div>
             <div class="section-heading-block"><h2 id="trends-features-title">Explore the development source</h2>
                 <p>Native panels keep the market context readable. The iPad and Mac builds share the Radar workflow, with
@@ -186,13 +199,16 @@
             <div class="feature-clusters">
                 <article class="feature-cluster">
                     <h3>Signals in context</h3>
-                    <p>Review recent and saved events with company identity, measured price move, time window, and age. Signals describe past moves, not forecasts.</p></article>
+                    <p>Review recent and saved events with company identity, measured price move, time window, and age. Signals
+                        describe past moves, not forecasts.</p></article>
                 <article class="feature-cluster">
                     <h3>Source activity</h3>
-                    <p>Open Sources to see Yahoo, ranking, and quote-source status plus searchable EIX candidates without leaving Radar.</p></article>
+                    <p>Open Sources to see Yahoo, ranking, and quote-source status plus searchable EIX candidates without leaving
+                        Radar.</p></article>
                 <article class="feature-cluster">
                     <h3>Selected chart</h3>
-                    <p>Inspect saved Yahoo minute candles, volume, and moving averages for the selected symbol. Longer ranges summarize saved bars.</p></article>
+                    <p>Inspect saved Yahoo minute candles, volume, and moving averages for the selected symbol. Longer ranges summarize
+                        saved bars.</p></article>
                 <article class="feature-cluster">
                     <h3>Personal settings</h3>
                     <p>Adjust rapid-move thresholds, table appearance, a device-local watchlist, and display currency.</p></article>
@@ -200,50 +216,61 @@
         </section>
 
 
-        <section class="trends-references" id="faq" aria-labelledby="trends-faq-title">
+        <section aria-labelledby="trends-faq-title" class="trends-references" id="faq">
             <div class="section-kicker">Availability</div>
             <div class="section-heading-block"><h2 id="trends-faq-title">Questions about the prototype</h2></div>
             <div class="trends-reference-grid">
-                <article class="trends-reference-card"><span class="material-icons-outlined" aria-hidden="true">radar</span>
+                <article class="trends-reference-card"><span aria-hidden="true" class="material-icons-outlined">radar</span>
                     <div><h3>Do I need a provider API key?</h3>
-                        <p>No. Open Radar while the app is active to scan completed Yahoo minute candles with reported volume. Sources shows scan progress and the status of ranking and quote providers.</p>
-                        <p>Market hours, provider availability, EIX data, and candle quality affect coverage. A completed scan does not mean every candidate had usable candle data; detected moves are historical observations, not trading advice.</p></div>
+                        <p>No. Open Radar while the app is active to scan completed Yahoo minute candles with reported volume. Sources
+                            shows scan progress and the status of ranking and quote providers.</p>
+                        <p>Market hours, provider availability, EIX data, and candle quality affect coverage. A completed scan does not
+                            mean every candidate had usable candle data; detected moves are historical observations, not trading
+                            advice.</p></div>
                 </article>
-                <article class="trends-reference-card"><span class="material-icons-outlined" aria-hidden="true">account_balance</span>
+                <article class="trends-reference-card"><span aria-hidden="true" class="material-icons-outlined">account_balance</span>
                     <div><h3>Does an EIX candidate mean I can buy it through Scalable?</h3>
-                        <p>No. The current source matches TradingView candidates by ISIN against public EIX pre-trade observations before filling up to 255 scan slots. Shares missing from that file are skipped and the next eligible candidates take their places. Saved signals are shown only for currently verified candidates.</p>
-                        <p>The <a href="https://european-investor-exchange.com/de/pretrade" target="_blank" rel="noopener noreferrer">public EIX file</a> is not a complete broker catalogue. A match does not guarantee a live quote or order access in Scalable, and an absent ISIN does not prove the share is unavailable at every venue. The app does not connect to a Scalable account. Check the release notes to see whether this development change is included in the downloadable Mac build.</p></div>
+                        <p>No. The current source matches TradingView candidates by ISIN against public EIX pre-trade observations
+                            before filling up to 255 scan slots. Shares missing from that file are skipped and the next eligible
+                            candidates take their places. Saved signals are shown only for currently verified candidates.</p>
+                        <p>The <a href="https://european-investor-exchange.com/de/pretrade" rel="noopener noreferrer" target="_blank">public
+                            EIX file</a> is not a complete broker catalogue. A match does not guarantee a live quote or order access in
+                            Scalable, and an absent ISIN does not prove the share is unavailable at every venue. The app does not
+                            connect to a Scalable account. Check the release notes to see whether this development change is included
+                            in the downloadable Mac build.</p></div>
                 </article>
-                <article class="trends-reference-card"><span class="material-icons-outlined" aria-hidden="true">tablet_mac</span>
+                <article class="trends-reference-card"><span aria-hidden="true" class="material-icons-outlined">tablet_mac</span>
                     <div><h3>Can I install it on iPad now?</h3>
                         <p>The iPad App Store release is pending while its design is refined. The current source and a Mac DMG are
                             available on GitHub.</p></div>
                 </article>
-                <article class="trends-reference-card"><span class="material-icons-outlined" aria-hidden="true">phone_iphone</span>
+                <article class="trends-reference-card"><span aria-hidden="true" class="material-icons-outlined">phone_iphone</span>
                     <div><h3>What about iPhone?</h3>
                         <p>The mobile layout is designed for iPad. iPhone support is not planned for this prototype.</p></div>
                 </article>
-                <article class="trends-reference-card"><span class="material-icons-outlined" aria-hidden="true">code</span>
+                <article class="trends-reference-card"><span aria-hidden="true" class="material-icons-outlined">code</span>
                     <div><h3>Where is the Kotlin edition?</h3>
-                        <p>It remains available as an <a [href]="archiveUrl" target="_blank" rel="noopener noreferrer">archived
+                        <p>It remains available as an <a [href]="archiveUrl" rel="noopener noreferrer" target="_blank">archived
                             reference project</a>. Active development is in the SwiftUI repository.</p></div>
                 </article>
-                <article class="trends-reference-card"><span class="material-icons-outlined" aria-hidden="true">menu_book</span>
+                <article class="trends-reference-card"><span aria-hidden="true" class="material-icons-outlined">menu_book</span>
                     <div><h3>How does it work?</h3>
-                        <p>Read the <a [href]="repositoryUrl" target="_blank" rel="noopener noreferrer">current README and source</a>
+                        <p>Read the <a [href]="repositoryUrl" rel="noopener noreferrer" target="_blank">current README and source</a>
                             for data sources, signal rules and build instructions.</p></div>
                 </article>
             </div>
         </section>
     </main>
-    <footer class="footer"><a class="brand footer-brand" [routerLink]="['/mimitrendsios']" fragment="top"><span
-            class="brand-logo-shell brand-logo-shell-footer trends-logo-shell"><img src="/images/trends/AppIcon-1024.png"
-                                                                                    alt=""></span><span class="brand-text">mimiTrendsIOS</span></a>
+    <footer class="footer"><a [routerLink]="['/mimitrendsios']" class="brand footer-brand" fragment="top"><span
+            class="brand-logo-shell brand-logo-shell-footer trends-logo-shell"><img alt=""
+                                                                                    src="/images/trends/AppIcon-1024.png"></span><span
+            class="brand-text">mimiTrendsIOS</span></a>
         <div class="footer-links"><a [routerLink]="['/mimitrendsios']" fragment="features">Features</a><a
                 [routerLink]="['/mimitrendsios']" fragment="preview">Screenshots</a><a [routerLink]="['/mimitrendsios']"
                                                                                        fragment="download">Download</a><a
-                [href]="repositoryUrl" target="_blank" rel="noopener noreferrer">GitHub</a><a [href]="linkedInUrl" target="_blank"
-                                                                                              rel="noopener noreferrer">LinkedIn</a>
+                [href]="repositoryUrl" rel="noopener noreferrer" target="_blank">GitHub</a><a [href]="linkedInUrl"
+                                                                                              rel="noopener noreferrer"
+                                                                                              target="_blank">LinkedIn</a>
         </div>
     </footer>
 </div>

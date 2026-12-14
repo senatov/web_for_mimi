@@ -9,7 +9,18 @@
 //  Route component for the MiMiNavigator landing page.
 //
 
-import {afterNextRender, ChangeDetectionStrategy, ChangeDetectorRef, Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, inject, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {
+        afterNextRender,
+        ChangeDetectionStrategy,
+        ChangeDetectorRef,
+        Component,
+        CUSTOM_ELEMENTS_SCHEMA,
+        ElementRef,
+        inject,
+        OnDestroy,
+        OnInit,
+        ViewChild
+} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {GitHubReleaseAsset} from '../../github.models';
 import {GitHubService, RecentCommitViewModel} from '../../github.service';
@@ -26,6 +37,8 @@ import {GalleryImageItem, navigatorGalleryImages} from './navigator-gallery';
 import {extractReleaseNoteSections, extractReleaseSummary, ReleaseNoteSection} from './navigator-release-notes';
 import {register, SwiperContainer} from 'swiper/element/bundle';
 
+
+
 type AnalyticsEventName =
     | 'download_click'
     | 'github_click'
@@ -34,11 +47,15 @@ type AnalyticsEventName =
     | 'releases_click'
     | 'screenshot_open';
 
+
+
 interface PageTip {
         title: string;
         text?: string;
-        image?: {src: string; alt: string};
+        image?: { src: string; alt: string };
 }
+
+
 
 @Component({
         selector: 'app-navigator-page',
@@ -50,11 +67,6 @@ interface PageTip {
         changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class NavigatorPageComponent implements OnInit, OnDestroy {
-        private readonly cdr = inject(ChangeDetectorRef);
-        private readonly gitHubService = inject(GitHubService);
-        private readonly pageMetadata = inject(PageMetadataService);
-        @ViewChild('gallery') private gallery?: ElementRef<SwiperContainer>;
-
         protected latestVersion = 'Loading...';
         protected latestReleaseDate = 'Loading...';
         protected latestReleaseAge = 'Checking release age...';
@@ -67,11 +79,6 @@ export class NavigatorPageComponent implements OnInit, OnDestroy {
         protected latestReleaseUrl = this.releasesPageUrl;
         protected minimumMacOSVersion = 'macOS 27';
         protected readonly linkedInProfileUrl = 'https://www.linkedin.com/in/iakov-senatov-07060765/';
-        private homebrewCopyTimerId: number | null = null;
-        private latestReleaseIsoDate: string | null = null;
-        private latestDmgIsoDate: string | null = null;
-        private releaseAgeTimerId: number | null = null;
-
         protected recentCommits: RecentCommitViewModel[] = [];
         protected readonly highlightGroups = [
                 {id: 'hero-product-details-title', title: 'Product details', cards: productDetailCards, proof: true},
@@ -87,8 +94,17 @@ export class NavigatorPageComponent implements OnInit, OnDestroy {
         protected readonly heroGalleryImages: GalleryImageItem[] = navigatorGalleryImages;
         protected displayPixelRatio = 1;
         protected readonly homebrewInstallCommand = 'brew tap senatov/tap >/dev/null && "$(brew --repo senatov/tap)/scripts/install-miminavigator"';
-
         protected readonly downloadPitchText = 'Work in two persistent panels with exact active-panel mirroring, TC-style hotkeys, document content search, read-only Git status, List, Preview, and Tree views, remote servers, archive folders, media conversion, and cloud sharing. The native SwiftUI + AppKit app is free, open source, and distributed as a signed, notarized DMG.';
+        private readonly cdr = inject(ChangeDetectorRef);
+        private readonly gitHubService = inject(GitHubService);
+        private readonly pageMetadata = inject(PageMetadataService);
+        @ViewChild('gallery') private gallery?: ElementRef<SwiperContainer>;
+        private homebrewCopyTimerId: number | null = null;
+        private latestReleaseIsoDate: string | null = null;
+        private latestDmgIsoDate: string | null = null;
+        private releaseAgeTimerId: number | null = null;
+
+
 
         constructor() {
                 afterNextRender(() => {
@@ -100,35 +116,27 @@ export class NavigatorPageComponent implements OnInit, OnDestroy {
                 });
         }
 
+
+
+        protected get heroGalleryProgressLabel(): string {
+                return `${this.heroCarouselIndex + 1} / ${this.heroGalleryImages.length}`;
+        }
+
+
+
         ngOnInit(): void {
                 this.pageMetadata.restoreNavigator();
         }
 
-        private initializeGallery(): void {
-                const gallery = this.gallery?.nativeElement;
-                if (!gallery) return;
-                register();
-                const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                Object.assign(gallery, {
-                        slidesPerView: 'auto', centeredSlides: true, spaceBetween: 20,
-                        speed: reducedMotion ? 0 : 500, grabCursor: true, watchOverflow: true,
-                        keyboard: {enabled: true, onlyInViewport: true},
-                        a11y: {enabled: true, prevSlideMessage: 'Previous screenshot', nextSlideMessage: 'Next screenshot'}
-                });
-                gallery.addEventListener('swiperslidechange', this.onSlideChange);
-                gallery.initialize();
-        }
 
-        private readonly onSlideChange = () => {
-                this.heroCarouselIndex = this.gallery?.nativeElement.swiper?.activeIndex ?? 0;
-                this.cdr.markForCheck();
-        };
 
         ngOnDestroy(): void {
                 this.gallery?.nativeElement.removeEventListener('swiperslidechange', this.onSlideChange);
                 this.stopReleaseAgeTimer();
                 this.stopHomebrewCopyTimer();
         }
+
+
 
         protected trackDownloadClick(location: 'hero' | 'pricing'): void {
                 this.trackEvent('download_click', {
@@ -139,12 +147,16 @@ export class NavigatorPageComponent implements OnInit, OnDestroy {
                 });
         }
 
+
+
         protected trackGitHubClick(location: 'hero' | 'footer'): void {
                 this.trackEvent('github_click', {
                         location,
                         version: this.latestVersion
                 });
         }
+
+
 
         protected trackLinkedInClick(location: 'hero' | 'footer'): void {
                 this.trackEvent('linkedin_click', {
@@ -153,12 +165,16 @@ export class NavigatorPageComponent implements OnInit, OnDestroy {
                 });
         }
 
+
+
         protected trackReleasesClick(location: 'pricing'): void {
                 this.trackEvent('releases_click', {
                         location,
                         version: this.latestVersion
                 });
         }
+
+
 
         protected async copyHomebrewCommands(): Promise<void> {
                 this.stopHomebrewCopyTimer();
@@ -180,12 +196,16 @@ export class NavigatorPageComponent implements OnInit, OnDestroy {
                 }, 2_400);
         }
 
+
+
         protected selectHeroGalleryImage(index: number): void {
                 if (index < 0 || index >= this.heroGalleryImages.length) return;
                 this.heroCarouselIndex = index;
                 this.gallery?.nativeElement.swiper?.slideTo(index);
                 this.cdr.markForCheck();
         }
+
+
 
         protected showPreviousHeroGalleryImage(event?: Event): void {
                 event?.preventDefault();
@@ -195,6 +215,8 @@ export class NavigatorPageComponent implements OnInit, OnDestroy {
                 this.selectHeroGalleryImage(nextIndex);
         }
 
+
+
         protected showNextHeroGalleryImage(event?: Event): void {
                 event?.preventDefault();
                 event?.stopPropagation();
@@ -203,21 +225,25 @@ export class NavigatorPageComponent implements OnInit, OnDestroy {
                 this.selectHeroGalleryImage(nextIndex);
         }
 
+
+
         protected trackRecentCommit(_: number, commit: RecentCommitViewModel): string {
                 return commit.hash;
         }
+
+
 
         protected trackReleaseNoteSection(_: number, section: ReleaseNoteSection): string {
                 return section.title;
         }
 
+
+
         protected trackReleaseNoteItem(_: number, item: string): string {
                 return item;
         }
 
-        protected get heroGalleryProgressLabel(): string {
-                return `${this.heroCarouselIndex + 1} / ${this.heroGalleryImages.length}`;
-        }
+
 
         protected showPageTip(popover: Popover, event: MouseEvent, tip: PageTip): void {
                 const trigger = event.currentTarget as HTMLButtonElement;
@@ -234,10 +260,38 @@ export class NavigatorPageComponent implements OnInit, OnDestroy {
                 popover.toggle(event, trigger);
         }
 
+
+
         protected closePageTip(popover: Popover): void {
                 popover.hide();
                 this.tipTrigger?.focus();
         }
+
+
+
+        private initializeGallery(): void {
+                const gallery = this.gallery?.nativeElement;
+                if (!gallery) return;
+                register();
+                const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                Object.assign(gallery, {
+                        slidesPerView: 'auto', centeredSlides: true, spaceBetween: 20,
+                        speed: reducedMotion ? 0 : 500, grabCursor: true, watchOverflow: true,
+                        keyboard: {enabled: true, onlyInViewport: true},
+                        a11y: {enabled: true, prevSlideMessage: 'Previous screenshot', nextSlideMessage: 'Next screenshot'}
+                });
+                gallery.addEventListener('swiperslidechange', this.onSlideChange);
+                gallery.initialize();
+        }
+
+
+
+        private readonly onSlideChange = () => {
+                this.heroCarouselIndex = this.gallery?.nativeElement.swiper?.activeIndex ?? 0;
+                this.cdr.markForCheck();
+        };
+
+
 
         private stopHomebrewCopyTimer(): void {
                 if (this.homebrewCopyTimerId === null) return;
@@ -245,9 +299,13 @@ export class NavigatorPageComponent implements OnInit, OnDestroy {
                 this.homebrewCopyTimerId = null;
         }
 
+
+
         private trackEvent(name: AnalyticsEventName, params: Record<string, unknown> = {}): void {
                 window.gtag?.('event', name, params);
         }
+
+
 
         private async loadLatestRelease(): Promise<void> {
                 const release = await this.gitHubService.loadLatestRelease();
@@ -274,6 +332,8 @@ export class NavigatorPageComponent implements OnInit, OnDestroy {
                 this.cdr.markForCheck();
         }
 
+
+
         private applyReleaseDate(releaseDate?: string): void {
                 this.latestReleaseIsoDate = releaseDate || null;
                 this.latestReleaseDate = releaseDate
@@ -288,12 +348,16 @@ export class NavigatorPageComponent implements OnInit, OnDestroy {
                 }
         }
 
+
+
         private applyDmgDate(asset: GitHubReleaseAsset | undefined, releaseDate?: string): void {
                 const dmgDate = asset?.updated_at || asset?.created_at;
                 this.latestDmgIsoDate = dmgDate || releaseDate || null;
                 this.latestDmgFileDate = this.resolveDmgFileDate(releaseDate, dmgDate);
                 this.updateDmgFileAge();
         }
+
+
 
         private resolveDmgFileDate(
             releaseDate?: string,
@@ -317,10 +381,14 @@ export class NavigatorPageComponent implements OnInit, OnDestroy {
                 return formattedDmg;
         }
 
+
+
         private async loadRecentCommits(): Promise<void> {
                 this.recentCommits = await this.gitHubService.loadRecentCommits();
                 this.cdr.markForCheck();
         }
+
+
 
         private startReleaseAgeTimer(): void {
                 this.stopReleaseAgeTimer();
@@ -332,6 +400,8 @@ export class NavigatorPageComponent implements OnInit, OnDestroy {
                 }, 60_000);
         }
 
+
+
         private stopReleaseAgeTimer(): void {
                 if (this.releaseAgeTimerId === null) {
                         return;
@@ -340,6 +410,8 @@ export class NavigatorPageComponent implements OnInit, OnDestroy {
                 window.clearInterval(this.releaseAgeTimerId);
                 this.releaseAgeTimerId = null;
         }
+
+
 
         private updateReleaseAge(): void {
                 if (!this.latestReleaseIsoDate) {
@@ -350,6 +422,8 @@ export class NavigatorPageComponent implements OnInit, OnDestroy {
                 this.latestReleaseAge = this.gitHubService.formatReleaseAge(this.latestReleaseIsoDate);
         }
 
+
+
         private updateDmgFileAge(): void {
                 if (!this.latestDmgIsoDate) {
                         this.latestDmgFileAge = '';
@@ -359,6 +433,8 @@ export class NavigatorPageComponent implements OnInit, OnDestroy {
                 this.latestDmgFileAge = this.gitHubService.formatReleaseAge(this.latestDmgIsoDate)
                     .replace('Released ', 'Updated ');
         }
+
+
 
         private applyReleaseFallback(): void {
                 this.latestReleaseIsoDate = null;

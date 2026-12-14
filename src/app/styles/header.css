@@ -1,72 +1,72 @@
 .site-header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  border-bottom: 1px solid var(--gd-line);
-  background: rgba(255, 255, 255, .96);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid var(--gd-line);
+    background: rgba(255, 255, 255, .96);
 }
 
 .topbar {
-  display: flex;
-  align-items: center;
-  gap: clamp(16px, 3vw, 44px);
-  max-width: var(--gd-max-width);
-  margin-inline: auto;
-  padding: 8px var(--gd-gutter);
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 3vw, 44px);
+    max-width: var(--gd-max-width);
+    margin-inline: auto;
+    padding: 8px var(--gd-gutter);
 }
 
 .brand {
-  color: var(--gd-ink);
-  font-size: 1rem;
-  font-weight: 650;
-  text-decoration: none;
-  white-space: nowrap;
+    color: var(--gd-ink);
+    font-size: 1rem;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
 }
 
 .topnav {
-  display: flex;
-  align-items: center;
-  gap: clamp(10px, 1.6vw, 24px);
-  margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 1.6vw, 24px);
+    margin-left: auto;
 }
 
 .topnav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--gd-ink-soft);
-  font-size: .875rem;
-  text-decoration: none;
-  white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--gd-ink-soft);
+    font-size: .875rem;
+    text-decoration: none;
+    white-space: nowrap;
 }
 
 .brand:hover,
 .topnav a:hover {
-  color: var(--gd-blue-dark);
-  text-decoration: underline;
-  text-underline-offset: .25em;
+    color: var(--gd-blue-dark);
+    text-decoration: underline;
+    text-underline-offset: .25em;
 }
 
 .topnav .topnav-download {
-  color: var(--gd-blue-dark);
-  font-weight: 600;
+    color: var(--gd-blue-dark);
+    font-weight: 600;
 }
 
 @media (max-width: 1040px) {
-  .topbar {
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0 12px;
-  }
+    .topbar {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0 12px;
+    }
 
-  .topnav {
-    justify-content: space-between;
-    flex: 0 0 100%;
-    min-width: 0;
-    gap: 6px;
-    margin: 0;
-    border-top: 1px solid var(--gd-line);
-  }
+    .topnav {
+        justify-content: space-between;
+        flex: 0 0 100%;
+        min-width: 0;
+        gap: 6px;
+        margin: 0;
+        border-top: 1px solid var(--gd-line);
+    }
 }
 
 .topbar a:focus-visible {

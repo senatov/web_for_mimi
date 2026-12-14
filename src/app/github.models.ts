@@ -10,29 +10,33 @@
 //
 
 export interface GitHubReleaseAsset {
-  name: string;
-  browser_download_url: string;
-  created_at?: string;
-  updated_at?: string;
+        name: string;
+        browser_download_url: string;
+        created_at?: string;
+        updated_at?: string;
 }
+
+
 
 export interface GitHubLatestRelease {
-  tag_name?: string;
-  name?: string;
-  html_url?: string;
-  published_at?: string;
-  created_at?: string;
-  body?: string;
-  assets: GitHubReleaseAsset[];
+        tag_name?: string;
+        name?: string;
+        html_url?: string;
+        published_at?: string;
+        created_at?: string;
+        body?: string;
+        assets: GitHubReleaseAsset[];
 }
 
+
+
 export interface GitHubCommitItem {
-  sha: string;
-  html_url: string;
-  commit: {
-    message: string;
-    author?: {
-      date?: string;
-    };
-  };
+        sha: string;
+        html_url: string;
+        commit: {
+                message: string;
+                author?: {
+                        date?: string;
+                };
+        };
 }
