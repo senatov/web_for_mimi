@@ -120,6 +120,7 @@
 .trends-gallery { max-width: 100%; margin: 0 auto; overflow: hidden; }
 .trends-gallery-track { display: block; overflow: visible; padding: 8px 0 14px; }
 .trends-gallery-track swiper-slide {
+  --native-width: 100%;
   width: min(94%, var(--native-width));
   overflow: hidden;
   border: 1px solid rgba(24, 63, 111, .18);

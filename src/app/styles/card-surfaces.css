@@ -139,8 +139,8 @@
   inset: -1px;
   pointer-events: none;
   background:
-    url("/images/card-corner-flourish.svg") left top / 44px 44px no-repeat,
-    url("/images/card-corner-flourish-end.svg") right bottom / 44px 44px no-repeat;
+    url("../../../public/images/card-corner-flourish.svg") left top / 44px 44px no-repeat,
+    url("../../../public/images/card-corner-flourish-end.svg") right bottom / 44px 44px no-repeat;
 }
 
 :host ::ng-deep .prime-workflow .p-card::after,
@@ -150,6 +150,6 @@
   inset: -1px;
   pointer-events: none;
   background:
-    url("/images/card-corner-flourish.svg") left top / 44px 44px no-repeat,
-    url("/images/card-corner-flourish-end.svg") right bottom / 44px 44px no-repeat;
+    url("../../../public/images/card-corner-flourish.svg") left top / 44px 44px no-repeat,
+    url("../../../public/images/card-corner-flourish-end.svg") right bottom / 44px 44px no-repeat;
 }

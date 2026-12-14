@@ -1,3 +1,4 @@
+const {load} = require('cheerio');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -40,17 +41,19 @@ test('Navigator gallery dimensions match the PNG files', () => {
 });
 
 test('static screenshot metadata and guide dimensions match their PNG files', () => {
-    const index = fs.readFileSync(path.join(root, 'src/index.html'), 'utf8');
-    const image = index.match(/<meta property="og:image" content="https:\/\/miminavi\.tech\/images\/([^"]+)">/);
-    const width = index.match(/<meta property="og:image:width" content="(\d+)">/);
-    const height = index.match(/<meta property="og:image:height" content="(\d+)">/);
-    assert.ok(image && width && height, 'homepage image metadata is present');
-    assert.deepEqual(pngSize(image[1]), [Number(width[1]), Number(height[1])]);
+    const home = load(fs.readFileSync(path.join(root, 'src/index.html'), 'utf8'));
+    const meta = key => home(`meta[property="og:image${key}"]`).attr('content');
+    const image = meta('');
+    assert.match(image, /^https:\/\/miminavi\.tech\/images\//);
+    assert.deepEqual(pngSize(image.slice('https://miminavi.tech/images/'.length)),
+        [Number(meta(':width')), Number(meta(':height'))]);
 
-    const guide = fs.readFileSync(path.join(root, 'public/share-link/index.html'), 'utf8');
-    const screenshot = guide.match(/<img src="\/images\/([^"]+\.png)" alt="[^"]+" width="(\d+)" height="(\d+)"/);
-    assert.ok(screenshot, 'Share+Link guide screenshot is present');
-    assert.deepEqual(pngSize(screenshot[1]), [Number(screenshot[2]), Number(screenshot[3])]);
+    const guide = load(fs.readFileSync(path.join(root, 'public/share-link/index.html'), 'utf8'));
+    const screenshot = guide('figure img[src^="/images/"][src$=".png"]');
+    assert.equal(screenshot.length, 1);
+    assert.ok(screenshot.attr('alt')?.trim());
+    assert.deepEqual(pngSize(screenshot.attr('src').slice('/images/'.length)),
+        [Number(screenshot.attr('width')), Number(screenshot.attr('height'))]);
 });
 
 test('mimiTrends gallery includes every numbered PNG in order and uses its actual dimensions', () => {

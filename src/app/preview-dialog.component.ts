@@ -41,7 +41,7 @@ export interface PreviewDialogData {
         :host { display: block; height: 100%; color: #e7edf6; }
         .screenshot-viewer { display: flex; flex-direction: column; height: 100%; background: #111b2a; }
         header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 18px; }
-        h2.mat-mdc-dialog-title { margin: 0; padding: 0; color: #e7edf6; font-size: 16px; line-height: 1.4; }
+        h2[mat-dialog-title] { margin: 0; padding: 0; color: #e7edf6; font-size: 16px; line-height: 1.4; }
         h2::before { display: none; }
         .viewer-toolbar { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px; padding: 6px 10px; border-block: 1px solid #344155; }
         .screenshot-viewer button, .screenshot-viewer a { --mat-button-text-label-text-color: #e7edf6; --mat-button-text-disabled-label-text-color: #7e8b9e; }

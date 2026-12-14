@@ -84,6 +84,7 @@ select {
 .p-popover:is(.release-popover-panel, .highlight-bubble) {
     --bubble-rim: #b9ccdd;
     --bubble-tip: #f5faff;
+    --p-popover-arrow-left: 0px;
     --p-popover-background: var(--bubble-tip);
     --p-popover-border-color: var(--bubble-rim);
     max-width: min(420px, calc(100vw - 24px));

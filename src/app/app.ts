@@ -41,8 +41,10 @@ export class AppComponent {
         }, {injector: this.injector});
     }
 
-    // Capture the server-provided Navigator metadata before a routed page can replace it.
-    private readonly pageMetadata = inject(PageMetadataService);
-    // Keep page-view accounting aligned with Angular route changes.
-    private readonly analytics = inject(AnalyticsService);
+    constructor() {
+        // Capture the server-provided Navigator metadata before a routed page can replace it.
+        inject(PageMetadataService);
+        // Keep page-view accounting aligned with Angular route changes.
+        inject(AnalyticsService);
+    }
 }

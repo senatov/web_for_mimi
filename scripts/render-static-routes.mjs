@@ -85,7 +85,7 @@ sitemap = updateSitemapDate(sitemap, 'https://miminavi.tech/mimitrendsios', tren
 await writeFile(sitemapPath, sitemap);
 
 const browserShellPath = join(outputDirectory, 'index.csr.html');
-let trendsHtml = await readFile(browserShellPath, 'utf8');
+const $trends = load(await readFile(browserShellPath, 'utf8'));
 // A direct visit to this static route must still restore Navigator metadata
 // when the visitor switches projects without a full page reload.
 const $navigator = load(navigatorHtml);
@@ -105,28 +105,35 @@ const title = 'mimiTrendsIOS — Stock Market Radar for iPad and Mac';
 const description = 'Track recent stock price moves, inspect price charts, and keep a local watchlist on iPad and Mac. A notarized download is available for macOS 27 or newer.';
 const imageUrl = 'https://miminavi.tech/images/trends/AppIcon-1024.png';
 const pageUrl = 'https://miminavi.tech/mimitrendsios';
-const metadata = [
-    [/<title>[^<]*<\/title>/, `<title>${title}</title>`, 'title'],
-    [/<meta name="description" content="[^"]*">/, `<meta name="description" content="${description}">`, 'description'],
-    [/<meta name="application-name" content="[^"]*">/, '<meta name="application-name" content="mimiTrendsIOS">', 'application name'],
-    [/<meta name="apple-mobile-web-app-title" content="[^"]*">/, '<meta name="apple-mobile-web-app-title" content="mimiTrendsIOS">', 'mobile application title'],
-    [/<meta property="og:site_name" content="[^"]*">/, '<meta property="og:site_name" content="mimiTrendsIOS">', 'Open Graph site name'],
-    [/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${title}">`, 'Open Graph title'],
-    [/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${description}">`, 'Open Graph description'],
-    [/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${pageUrl}">`, 'Open Graph URL'],
-    [/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${imageUrl}">`, 'Open Graph image'],
-    [/<meta property="og:image:alt" content="[^"]*">/, '<meta property="og:image:alt" content="mimiTrendsIOS application icon">', 'Open Graph image alt'],
-    [/<meta property="og:image:width" content="[^"]*">/, '<meta property="og:image:width" content="1024">', 'Open Graph image width'],
-    [/<meta property="og:image:height" content="[^"]*">/, '<meta property="og:image:height" content="1024">', 'Open Graph image height'],
-    [/<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="${title}">`, 'Twitter title'],
-    [/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${description}">`, 'Twitter description'],
-    [/<meta name="twitter:image" content="[^"]*">/, `<meta name="twitter:image" content="${imageUrl}">`, 'Twitter image'],
-    [/<meta name="twitter:image:alt" content="[^"]*">/, '<meta name="twitter:image:alt" content="mimiTrendsIOS application icon">', 'Twitter image alt'],
-    [/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${pageUrl}">`, 'canonical URL'],
-    [/(<link rel="icon"[^>]*href=")[^"]*("[^>]*>)/, '$1/images/trends/AppIcon-1024.png$2', 'favicon']
-];
-for (const [pattern, replacement, label] of metadata) {
-    trendsHtml = replaceOnce(trendsHtml, pattern, replacement, label);
+function requiredElement(selector) {
+    const element = $trends(selector);
+    if (element.length !== 1) throw new Error(`Expected one ${selector} in the browser shell`);
+    return element;
+}
+
+requiredElement('title').text(title);
+requiredElement('link[rel="canonical"]').attr('href', pageUrl);
+requiredElement('link[rel="icon"]').attr('href', '/images/trends/AppIcon-1024.png');
+const metadata = {
+    description,
+    'application-name': 'mimiTrendsIOS',
+    'apple-mobile-web-app-title': 'mimiTrendsIOS',
+    'og:site_name': 'mimiTrendsIOS',
+    'og:title': title,
+    'og:description': description,
+    'og:url': pageUrl,
+    'og:image': imageUrl,
+    'og:image:alt': 'mimiTrendsIOS application icon',
+    'og:image:width': '1024',
+    'og:image:height': '1024',
+    'twitter:title': title,
+    'twitter:description': description,
+    'twitter:image': imageUrl,
+    'twitter:image:alt': 'mimiTrendsIOS application icon'
+};
+for (const [key, content] of Object.entries(metadata)) {
+    const attribute = key.startsWith('og:') ? 'property' : 'name';
+    requiredElement(`meta[${attribute}="${key}"]`).attr('content', content);
 }
 const structuredData = {
     '@context': 'https://schema.org', '@type': 'SoftwareApplication',
@@ -143,9 +150,9 @@ const structuredData = {
     offers: {'@type': 'Offer', price: '0', priceCurrency: 'EUR'},
     author: {'@type': 'Person', name: 'Iakov Senatov', url: 'https://www.linkedin.com/in/iakov-senatov-07060765/'}
 };
-trendsHtml = trendsHtml.replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
+$trends('script[type="application/ld+json"]').remove();
 const structuredDataTag = `<script type="application/ld+json">${JSON.stringify(structuredData)}</script>`;
-trendsHtml = replaceOnce(trendsHtml, /(<script src="\/analytics\.js" defer(?:="")?><\/script>)/, `${navigatorSnapshotTag}${structuredDataTag}$1`, 'analytics script insertion point');
+requiredElement('script[src="/analytics.js"][defer]').before(navigatorSnapshotTag + structuredDataTag);
 const staticFallback = `<main class="seo-static-fallback">
     <h1>mimiTrendsIOS — Stock Market Radar for iPad and Mac</h1>
     <p>${description}</p>
@@ -154,9 +161,9 @@ const staticFallback = `<main class="seo-static-fallback">
     <p><a href="${trendsRelease.downloadUrl}">Download the Mac release</a> · <a href="https://github.com/senatov/mimiTrendsIOS">View the source code</a></p>
     <nav aria-label="Product pages"><a href="/">MiMiNavigator dual-pane file manager for Mac</a></nav>
 </main>`;
-trendsHtml = replaceOnce(trendsHtml, /<app-root><\/app-root>/, `<app-root>${staticFallback}</app-root>`, 'static product content');
+requiredElement('app-root').html(staticFallback);
 await mkdir(trendsDirectory, {recursive: true});
-await writeFile(trendsPath, trendsHtml);
+await writeFile(trendsPath, $trends.html());
 await unlink(browserShellPath);
 console.log(`Rendered current release metadata: ${sourcePath}`);
 console.log(`Rendered current release metadata: ${trendsPath}`);

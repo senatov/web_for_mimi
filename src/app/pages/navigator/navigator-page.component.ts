@@ -120,8 +120,7 @@ export class NavigatorPageComponent implements OnInit, OnDestroy {
         }
 
         private readonly onSlideChange = () => {
-                const index = this.gallery?.nativeElement.swiper?.activeIndex ?? 0;
-                this.heroCarouselIndex = index;
+                this.heroCarouselIndex = this.gallery?.nativeElement.swiper?.activeIndex ?? 0;
                 this.cdr.markForCheck();
         };
 

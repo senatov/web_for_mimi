@@ -52,6 +52,15 @@ function parsePerformancePage(html) {
   return periods;
 }
 
+async function loadPeriods() {
+  const upstream = await fetch(SOURCE_URL, {
+    signal: AbortSignal.timeout(12000),
+    headers: { 'User-Agent': 'Mozilla/5.0 (compatible; MiMiInfo1/1.0)' }
+  });
+  if (!upstream.ok) throw new Error(`Source returned HTTP ${upstream.status}`);
+  return parsePerformancePage(await upstream.text());
+}
+
 async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store');
@@ -63,13 +72,7 @@ async function handler(req, res) {
   }
 
   try {
-    const upstream = await fetch(SOURCE_URL, {
-      signal: AbortSignal.timeout(12000),
-      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; MiMiInfo1/1.0)' }
-    });
-    if (!upstream.ok) throw new Error(`Source returned HTTP ${upstream.status}`);
-
-    const periods = parsePerformancePage(await upstream.text());
+    const periods = await loadPeriods();
     return res.status(200).json({
       source: SOURCE_URL,
       generatedAt: new Date().toISOString(),

@@ -17,7 +17,7 @@
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"WebPage","name":"Media Converter for Mac — MiMiNavigator","url":"https://miminavi.tech/media-converter","about":{"@type":"SoftwareApplication","name":"MiMiNavigator","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS","url":"https://miminavi.tech/","featureList":["Video conversion","Audio conversion","Image conversion","GIF conversion","Telegram TGS and Lottie JSON rendering","Media previews and details"]},"primaryImageOfPage":"https://miminavi.tech/images/navigator/gallery/003.png"}
   </script>
-  <script src="/analytics.js" data-static-page defer></script>
+  <script type="text/javascript" src="/analytics.js" defer data-static-page></script>
 </head>
 <body>
   <header class="site-header">
@@ -36,11 +36,11 @@
       <p class="eyebrow">Telegram media</p>
       <h2 id="telegram-heading">Sticker formats, with a native TGS renderer</h2>
       <p>MiMiNavigator includes <a href="https://github.com/TelegramMessenger/rlottie" target="_blank" rel="noopener noreferrer">TelegramMessenger/rlottie</a> for reading animated <code>.tgs</code> stickers and <strong>Lottie JSON</strong>. The bundled renderer creates frames; <strong>FFmpeg</strong> encodes the selected output. Python and python-lottie are no longer part of this workflow.</p>
-      <div class="telegram-flow" role="list">
-        <article role="listitem"><span class="flow-tag">Animated</span><h3>TGS or Lottie JSON</h3><p>Export an animated GIF or MP4, or save the first frame as PNG. FFmpeg is needed for output encoding.</p></article>
-        <article role="listitem"><span class="flow-tag">Static</span><h3>WebP stickers</h3><p>Create a transparent WebP still image with the Telegram sticker option. This path uses the separately installed cwebp encoder.</p></article>
-        <article role="listitem"><span class="flow-tag">Video</span><h3>VP9 in WebM</h3><p>Use the Telegram video sticker option to prepare a silent, size-limited WebM from video or GIF input.</p></article>
-      </div>
+      <ul class="telegram-flow">
+        <li><span class="flow-tag">Animated</span><h3>TGS or Lottie JSON</h3><p>Export an animated GIF or MP4, or save the first frame as PNG. FFmpeg is needed for output encoding.</p></li>
+        <li><span class="flow-tag">Static</span><h3>WebP stickers</h3><p>Create a transparent WebP still image with the Telegram sticker option. This path uses the separately installed cwebp encoder.</p></li>
+        <li><span class="flow-tag">Video</span><h3>VP9 in WebM</h3><p>Use the Telegram video sticker option to prepare a silent, size-limited WebM from video or GIF input.</p></li>
+      </ul>
       <p class="format-note">The app currently reads TGS; it does not create new TGS files. Available output presets depend on the input file.</p>
     </section>
     <section aria-labelledby="formats-heading">
