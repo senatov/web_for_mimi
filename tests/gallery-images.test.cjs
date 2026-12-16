@@ -77,3 +77,15 @@ test('drop target example links to the full SwiftUI rendering with the correct a
     assert.deepEqual(pngSize(image.attr('src').slice('/images/'.length)),
         [Number(image.attr('width')), Number(image.attr('height'))]);
 });
+
+test('Navigator 0.9.3.0 highlights link to the original menu and settings screenshots', () => {
+    const page = load(fs.readFileSync(path.join(root, 'public/whats-new/index.html'), 'utf8'));
+    for (const name of ['quick-actions', 'finder-tags', 'window-materials']) {
+        const file = 'navigator/' + name + '.png';
+        const image = page(`[data-day="2026-12-16"] img[src="/images/${file}"]`);
+        assert.equal(image.length, 1, file);
+        assert.equal(image.parent('a').attr('href'), image.attr('src'));
+        assert.ok(image.attr('alt')?.trim());
+        assert.deepEqual(pngSize(file), [Number(image.attr('width')), Number(image.attr('height'))]);
+    }
+});

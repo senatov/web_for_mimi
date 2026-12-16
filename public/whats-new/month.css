@@ -21,3 +21,5 @@
 @media (max-width: 820px) {
     .spotlight:not([hidden]) { grid-template-columns: minmax(0, 1fr) }
 }
+.spotlight img[width] { max-width: 100%; width: auto; height: auto; margin-inline: auto }
+.spotlight figure + figure { margin-top: 24px }
