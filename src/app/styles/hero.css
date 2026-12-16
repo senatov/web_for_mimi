@@ -120,6 +120,7 @@
 }
 
 .hero-highlight {
+    overflow-wrap: anywhere;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -148,9 +149,14 @@
     color: var(--gd-green);
 }
 
-.hero-highlight .hero-highlight-chevron {
-    margin-inline-start: auto;
-    font-size: 16px;
+.hero-highlight-chevron {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    margin-inline: auto 4px;
+    border: solid var(--gd-blue-dark);
+    border-width: 2px 2px 0 0;
+    transform: rotate(45deg);
 }
 
 .hero-highlight:hover,

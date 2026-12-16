@@ -42,14 +42,21 @@
         <p>Install CMake with <code>brew install cmake</code>, then run these commands:</p>
         <pre><code>git clone https://github.com/senatov/MiMiNavigator.git
 cd MiMiNavigator
+git switch --detach v0.9.3.0
 zsh Scripts/build_debug.zsh</code></pre>
         <p>To run from Xcode, run <code>zsh Scripts/stamp_version.zsh</code>, open <code>MiMiNavigator.xcodeproj</code>, select the
             MiMiNavigator scheme, and press <kbd>⌘R</kbd>.</p>
         <p>Swift Package Manager resolves checksum-pinned MiMiKits XCFrameworks through the public wrappers. The public checkout
             contains everything needed to resolve them. All eleven packages, including ScannerKit and FileModelKit, use
-            downloadable archives. The <a href="https://github.com/senatov/MiMiNavigator/releases/tag/kits-b5d8f8c4ef6b6b41">binary release for v0.9.2.9</a>
+            downloadable archives. The <a href="https://github.com/senatov/MiMiNavigator/releases/tag/kits-2b95bcf6e1432039">binary release for v0.9.3.0</a>
             includes the build metadata and redistribution license.</p>
-        <p>To reproduce the release, check out <code>v0.9.2.9</code> before building. For drag-and-drop changes, run
+        <p>Both the public manifests and the release build use MiMiKits revision <code>24ceab1</code>.
+            Compare <code>BinaryPackages/<wbr>MiMiKits.revision</code> with <code>Scripts/<wbr>BinaryPackages/<wbr>MiMiKits.revision</code>
+            before testing a change to the libraries.</p>
+        <p>To check the context menu, open <code>/tmp</code> and right-click a local file.
+            Choose <strong>Programs Using This File…</strong> and refresh the results. The sheet should stay open
+            as the log changes. Hover over a path segment and resize the window to check the button shadow and toolbar border.</p>
+        <p>For drag-and-drop changes, run
             <code>PanelDropTests</code> in Xcode. The tests render the destination row at 1× and 2× and check that adjacent
             rows stay in place. Also try dragging between scrolled panels and cancelling with Esc.</p>
         <a href="https://github.com/senatov/MiMiNavigator/blob/master/GUI/Docs/Binary_Packages.md">Read the binary package distribution

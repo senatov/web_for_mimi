@@ -54,7 +54,7 @@ script; the site reads the latest app version from GitHub at build time and in t
 - Release metadata comes from GitHub. Development commits are labelled separately because they may not be part of the downloadable
   release. The Navigator download card links directly to the current published release, and its DMG timestamp remains bound to the
   GitHub asset date.
-- The Navigator improvements section shows the v0.9.2.9 drop target, marked-item menus and filename cleanup. The image
+- The What’s new timeline covers the v0.9.3.0 Shelf and file usage sheet, the attributes editor and the earlier drop target. The image
   in `public/images/navigator/drop-target.png` is a 2× SwiftUI rendering of the actual file table. Keep its intrinsic dimensions
   and alt text in sync when replacing it. The photo workflow remains available in the linked guide.
 - The release card reads GitHub notes dynamically. Use headings such as `Changed`, `Fixed` and `Also included since …` to
