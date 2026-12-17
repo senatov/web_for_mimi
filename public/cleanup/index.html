@@ -135,7 +135,7 @@
             default. Choose <strong>Automatic</strong> to prefer Apple Intelligence, then a model installed through Setup or an existing
             <code>local-qwen</code> helper running Qwen3 1.7B or 8B through llama.cpp.</p>
         <p><strong>Discover</strong> refreshes the list of models. It also checks running llama.cpp, Ollama and LM Studio
-            servers on their usual local ports. Select a model you trust, then use <strong>Test Connection</strong> to try a
+            servers on their usual local ports. Select a model, then use <strong>Test Connection</strong> to try a
             sample request without sending any filenames. The test can load the model into memory.</p>
         <p>Check that your server processes requests offline. A server on your Mac can forward requests elsewhere.
             Choose <strong>Off</strong> to stop new AI reviews. Earlier suggestions may remain until the next scan finishes.</p>
@@ -145,14 +145,30 @@
         <p class="eyebrow">Development preview</p>
         <h2 id="setup-heading">Optional setup on your Mac</h2>
         <p>On first launch, if Apple Intelligence cannot answer a test request, eligible Macs can show an optional setup
-            window. Try a trusted existing model first. Close the window to skip setup or return through
+            window. Try an existing model first. Close the window to skip setup or return through
             <strong>Find Files → Cleanup → Setup</strong>. The file manager and standard checks work without AI.</p>
         <p><strong>Install and Test Qwen3</strong> downloads the 1.11 GB Qwen3 1.7B model from Unsloth on Hugging Face
             and verifies its checksum. Setup requires Apple silicon, at least 8 GB of memory, 3 GB of free storage and
             llama.cpp or Homebrew under /opt/homebrew. If needed, Homebrew also installs llama.cpp and its dependencies.
-            Only the install button starts these downloads.</p>
+            Setup downloads these files only when you choose to install.</p>
         <p>The managed model runs offline and exits after each request. Background reviews pause when you return to
             MiMiNavigator, switch to battery power or the Mac needs resources.</p>
+    </section>
+
+    <section aria-labelledby="model-updates-heading">
+        <p class="eyebrow">Development preview</p>
+        <h2 id="model-updates-heading">Connect a model and check for updates</h2>
+        <p>Every installed model can review app leftovers and diagnostic statistics without a separate trust prompt.
+            In <strong>Setup</strong>, select a model to see how it connects. <strong>Test and Use</strong> sends a sample
+            without filenames and selects the model if it replies correctly. <strong>Test Connection</strong> in Cleanup
+            checks the current choice without changing it.</p>
+        <p>For Qwen3 installed through Setup or the shared local-qwen helper, use <strong>Check for Updates</strong>.
+            This compares the local file checksum with the matching 1.7B or 8B weights on Hugging Face.
+            <strong>Download and Update</strong> appears only when the weights differ. It verifies and tests the replacement,
+            keeps one previous copy and leaves the model size unchanged.</p>
+        <p>Shared weights affect other apps too. Restart the shared helper when idle to load new weights.
+            Apple manages its model through macOS. For Ollama, LM Studio or a separate llama.cpp server, update the model in
+            its own application, then select <strong>Discover</strong> in Cleanup.</p>
     </section>
 
     <section aria-labelledby="diagnostics-heading">
