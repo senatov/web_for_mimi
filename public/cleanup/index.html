@@ -132,13 +132,41 @@
         <p class="eyebrow">Development preview · after v0.9.3.0</p>
         <h2 id="local-ai-heading">Choose a local model for Cleanup</h2>
         <p>In the development build, open <strong>Find Files → Cleanup → Local AI</strong>. Apple Intelligence remains the
-            default. Choose <strong>Automatic</strong> to use Apple Intelligence when ready or fall back to an installed
+            default. Choose <strong>Automatic</strong> to prefer Apple Intelligence, then a model installed through Setup or an existing
             <code>local-qwen</code> helper running Qwen3 1.7B or 8B through llama.cpp.</p>
         <p><strong>Discover</strong> refreshes the list of models. It also checks running llama.cpp, Ollama and LM Studio
             servers on their usual local ports. Select a model you trust, then use <strong>Test Connection</strong> to try a
             sample request without sending any filenames. The test can load the model into memory.</p>
         <p>Check that your server processes requests offline. A server on your Mac can forward requests elsewhere.
             Choose <strong>Off</strong> to stop new AI reviews. Earlier suggestions may remain until the next scan finishes.</p>
+    </section>
+
+    <section aria-labelledby="setup-heading">
+        <p class="eyebrow">Development preview</p>
+        <h2 id="setup-heading">Optional setup on your Mac</h2>
+        <p>On first launch, if Apple Intelligence cannot answer a test request, eligible Macs can show an optional setup
+            window. Try a trusted existing model first. Close the window to skip setup or return through
+            <strong>Find Files → Cleanup → Setup</strong>. The file manager and standard checks work without AI.</p>
+        <p><strong>Install and Test Qwen3</strong> downloads the 1.11 GB Qwen3 1.7B model from Unsloth on Hugging Face
+            and verifies its checksum. Setup requires Apple silicon, at least 8 GB of memory, 3 GB of free storage and
+            llama.cpp or Homebrew under /opt/homebrew. If needed, Homebrew also installs llama.cpp and its dependencies.
+            Only the install button starts these downloads.</p>
+        <p>The managed model runs offline and exits after each request. Background reviews pause when you return to
+            MiMiNavigator, switch to battery power or the Mac needs resources.</p>
+    </section>
+
+    <section aria-labelledby="diagnostics-heading">
+        <p class="eyebrow">Development preview</p>
+        <h2 id="diagnostics-heading">Inspect memory, the Cleanup database and launch services</h2>
+        <p>Open <strong>Cleanup → Diagnostics</strong> to compare memory and cached panel rows around navigation,
+            tab closures and searches. A rise in memory use alone does not establish a leak.</p>
+        <p>See the size of the Cleanup database, its write-ahead log and the number of expired hashes.
+            <strong>Maintain Cache</strong> removes up to 500 expired hashes and requests a database checkpoint.
+            It leaves your files untouched.</p>
+        <p>The read-only launch service report flags missing executable paths and shows possible ownership clues.
+            Check whether the app is still installed or the service is shared before taking any action.</p>
+        <p><strong>Review Statistics with AI</strong> sends aggregate figures and the missing service count to the selected
+            provider. The model cannot run database commands or remove services.</p>
     </section>
 
     <section aria-labelledby="safety-heading">
