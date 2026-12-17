@@ -117,16 +117,28 @@
     <section aria-labelledby="ai-heading" class="ai-section">
         <p class="eyebrow">Built-in AI assistance</p>
         <h2 id="ai-heading">What the on-device model does</h2>
-        <p>When Apple's on-device Apple Intelligence Foundation Models system model is available and ready, MiMiNavigator can ask it to
-            review possible leftovers from uninstalled applications. The model receives a candidate path and category, not file
-            contents. It returns a conservative <strong>KEEP</strong> or <strong>REVIEW</strong> suggestion.</p>
-        <p>If the model is unavailable, this optional leftover review is skipped. The standard file checks continue to work. An AI
-            suggestion never triggers deletion and does not prove that removing an item is safe.</p>
+        <p>Apple Intelligence can help review possible leftovers from uninstalled apps. For eligible items older than 180 days,
+            MiMiNavigator sends only the entry name and category. Full paths and file contents stay out of the request.</p>
+        <p><strong>KEEP</strong> leaves the item off the list. <strong>REVIEW</strong> invites you to inspect it. You decide
+            what to move to Trash. Standard file checks continue even when the model is unavailable.</p>
         <p><strong>Having trouble enabling Apple Intelligence?</strong> In one observed setup, it became available after changing both
             the Mac's region to the United States and Siri's language. Apple may change these setup requirements in future macOS
             releases, and this combination is not a guarantee for every Mac. Check <em>System Settings → Apple Intelligence &amp;
                 Siri</em> and <em>General → Language &amp; Region</em>; make sure Apple Intelligence is enabled and its model has
             finished preparing.</p>
+    </section>
+
+    <section aria-labelledby="local-ai-heading" class="ai-section">
+        <p class="eyebrow">Development preview · after v0.9.3.0</p>
+        <h2 id="local-ai-heading">Choose a local model for Cleanup</h2>
+        <p>In the development build, open <strong>Find Files → Cleanup → Local AI</strong>. Apple Intelligence remains the
+            default. Choose <strong>Automatic</strong> to use Apple Intelligence when ready or fall back to an installed
+            <code>local-qwen</code> helper running Qwen3 1.7B or 8B through llama.cpp.</p>
+        <p><strong>Discover</strong> refreshes the list of models. It also checks running llama.cpp, Ollama and LM Studio
+            servers on their usual local ports. Select a model you trust, then use <strong>Test Connection</strong> to try a
+            sample request without sending any filenames. The test can load the model into memory.</p>
+        <p>Check that your server processes requests offline. A server on your Mac can forward requests elsewhere.
+            Choose <strong>Off</strong> to stop new AI reviews. Earlier suggestions may remain until the next scan finishes.</p>
     </section>
 
     <section aria-labelledby="safety-heading">
