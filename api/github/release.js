@@ -45,6 +45,13 @@ async function handler(req, res) {
         'User-Agent': 'web_for_mimi'
     };
 
+    // A native updater may confirm an offer long after the panel first appeared.
+    const updater = project === 'navigator' && (req.query.macos !== undefined || req.query.channel !== 'latest');
+    if (updater) {
+        headers['Cache-Control'] = 'no-cache';
+        res.setHeader('Cache-Control', 'private, no-store');
+    }
+
     if (process.env.GITHUB_TOKEN) {
         headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
     }
@@ -78,7 +85,7 @@ async function handler(req, res) {
             }
         }
         const assets = Array.isArray(release.assets) ? release.assets : [];
-        res.setHeader('Cache-Control', 's-maxage=30, stale-while-revalidate=60');
+        if (!updater) res.setHeader('Cache-Control', 's-maxage=30, stale-while-revalidate=60');
         res.status(200).json({...release, assets});
     } catch (error) {
         const message = error instanceof Error ? error.message : 'Unknown server error';

@@ -9,8 +9,8 @@ afterEach(() => {
 
 async function requestRelease(query, latestTag = 'v0.9.1.3') {
     const requests = [];
-    global.fetch = async url => {
-        requests.push(url);
+    global.fetch = async (url, options) => {
+        requests.push({url, headers: options.headers});
         return {
             ok: true,
             json: async () => ({tag_name: url.includes('/tags/') ? 'v0.9.1.2' : latestTag, assets: []})
@@ -80,4 +80,17 @@ test('legacy updater fails closed when the compatible release is unavailable', a
     await releaseHandler({method: 'GET', query: {}}, response);
     assert.equal(result.status, 503);
     assert.equal(result.body.error, 'Compatible macOS 26 release is unavailable');
+});
+
+test('a delayed install sees the latest published release without serving a cached intermediate build', async () => {
+    const query = {project: 'navigator', channel: 'latest', macos: '27'};
+    const offer = await requestRelease(query, 'v0.9.2.1');
+    const install = await requestRelease(query, 'v0.9.3.0');
+    assert.equal(offer.result.body.tag_name, 'v0.9.2.1');
+    assert.equal(install.result.body.tag_name, 'v0.9.3.0');
+    assert.equal(install.result.headers['Cache-Control'], 'private, no-store');
+    assert.equal(install.requests[0].headers['Cache-Control'], 'no-cache');
+    assert.match(install.requests[0].url, /releases\/latest$/);
+    const page = await requestRelease({project: 'navigator', channel: 'latest'});
+    assert.match(page.result.headers['Cache-Control'], /s-maxage/);
 });

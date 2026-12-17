@@ -14,7 +14,9 @@ The `/api/github/release` endpoint returns v0.9.1.2 to legacy in-app updaters wh
 page requests `channel=latest`; new app builds send their macOS major version. Keep the API and site changes deployed together before
 publishing a macOS 27 release.
 Since the published v0.9.1.2 updater cannot identify whether it runs on macOS 26 or 27, users already on macOS 27 must install the
-first 27-only release manually. Later releases can update automatically through the OS-aware request.
+latest compatible 27-only release manually. Later releases can update automatically through the OS-aware request.
+Native updater responses bypass shared caches. The updater checks the latest compatible release again before downloading so an
+open update panel can skip intermediate releases and pick up a newer DMG published under the same tag.
 
 The macOS 27 roadmap evaluates native toolbar overflow, collection reordering, and item-bound dialogs. Those improvements are plans,
 not claims about the published DMG. See the application's staged improvement plan for verification gates.
