@@ -5,6 +5,8 @@
   "description": "Product portal for MiMiNavigator and mimiTrendsIOS.",
   "scripts": {
     "start": "ng serve",
+    "screenshots:trends": "node scripts/trends-screenshots.mts",
+    "prebuild": "node scripts/trends-screenshots.mts --check",
     "build": "ng build",
     "build:production": "npm run build && node scripts/render-static-routes.mjs",
     "watch": "ng build --watch --configuration development",

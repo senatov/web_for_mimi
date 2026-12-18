@@ -20,6 +20,7 @@
                         <button (click)="releasePopover.toggle($event)" aria-label="Show what changed in the latest release"
                                 class="button button-secondary" type="button">What's new</button>
                         <a [routerLink]="['/mimitrendsios']" class="button button-secondary" fragment="preview">View screenshots</a>
+                        <a [routerLink]="['/mimitrendsios']" class="button button-secondary" fragment="methods">Radar methods</a>
                     </div>
                     <p class="hero-download-note">Signed and notarized Mac DMG</p>
                     <p-popover #releasePopover aria-label="Latest release highlights" styleClass="release-popover-panel">
@@ -55,12 +56,12 @@
             <div class="hero-visual">
                 <section aria-labelledby="trends-preview-title" class="trends-hero-gallery" id="preview">
                     <div class="trends-gallery-intro">
-                        <h2 id="trends-preview-title">A look inside mimiTrendsIOS</h2>
+                        <h2 id="trends-preview-title">iPad preview · Development build</h2>
                     </div>
                     <div aria-label="mimiTrendsIOS screenshot gallery" class="trends-gallery" id="trends-gallery">
                         <swiper-container #gallery aria-label="Screenshots" class="trends-gallery-track" init="false">
                             @for (screenshot of screenshots; track screenshot.src; let index = $index) {
-                                <swiper-slide [style.--native-width.px]="screenshot.width / displayPixelRatio">
+                                <swiper-slide [style.--native-width.px]="nativeWidth(screenshot.width)">
                                     <a [attr.aria-label]="'Open ' + screenshot.title + ' full size'"
                                        [attr.data-pswp-height]="screenshot.height" [attr.data-pswp-width]="screenshot.width"
                                        [href]="screenshot.src"
@@ -246,13 +247,62 @@
         </section>
 
 
+        <section class="feature-overview trends-methods" id="methods" aria-labelledby="methods-title">
+            <div class="section-kicker">Development build</div>
+            <div class="section-heading-block">
+                <h2 id="methods-title">How Radar measures a price move</h2>
+                <p>These rules describe the upcoming version. Volume is optional after candidate selection.
+                    A signal describes an observed move and cannot predict the next price.</p>
+            </div>
+            <div class="feature-clusters">
+                <article class="feature-cluster">
+                    <h3>Sharp candle</h3>
+                    <p>For open O, high H, low L and close C, the body must span at least 65% of a positive range.</p>
+                    <code>r = 100(C/O − 1) &nbsp; · &nbsp; |C − O| / (H − L) ≥ 0.65</code>
+                    <p>The default rise and drop thresholds are 0.2%. The latest close must retain at least half the move.</p>
+                </article>
+                <article class="feature-cluster">
+                    <h3>Rebound or pullback</h3>
+                    <p>From a prior high or low A, price turns at P and reaches C. Both legs must clear their thresholds
+                        within their windows, five minutes each by default.</p>
+                    <code>Recovery = |C − P| / |A − P| ≥ 0.50</code>
+                    <p>100 → 98 → 99.30 recovers 65% of the drop. Radar adapts
+                        <a href="https://doi.org/10.1080/14697688.2019.1669809">directional change</a> to closing prices.</p>
+                </article>
+                <article class="feature-cluster">
+                    <h3>Historical rank</h3>
+                    <p>Count k earlier moves at least as large in absolute percentage terms among N comparable observations.
+                        Compare candle bodies with bodies and reversals with returns of the same duration.</p>
+                    <code>q = (k + 1) / (N + 1) ≤ 0.02</code>
+                    <p>Radar requires at least 200 comparisons from up to 1,200 earlier bars. This rank measures rarity.</p>
+                </article>
+                <article class="feature-cluster">
+                    <h3>Steady rise</h3>
+                    <p>Let σ be the root mean square of at least 40 earlier five-minute log returns. Over n ≥ 6 blocks the gain must satisfy</p>
+                    <code>ln(end / start) ≥ 2.5 × σ × √n</code>
+                    <p>At least two thirds of the blocks must rise. Each half must contribute at least 20% of the gain.</p>
+                </article>
+                <article class="feature-cluster">
+                    <h3>Early quote jump</h3>
+                    <p>For consecutive bid/ask midpoints on one venue, scale the log return by elapsed seconds.</p>
+                    <code>x = ln(new / old) / √Δt</code>
+                    <code>|x − median| ≥ 3.5 × MAD / 0.6745</code>
+                    <p>Radar uses 12–59 prior increments and checks the direction and percentage floor.
+                        A gap over 90 seconds resets the sample. Quotes can move when the spread changes.</p>
+                    <p>See NIST on <a href="https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/mad.htm">median absolute deviation</a>
+                        and <a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda35h.htm">modified Z-scores</a>.
+                        The thresholds are Radar settings and heuristics.</p>
+                </article>
+            </div>
+        </section>
+
         <section aria-labelledby="trends-faq-title" class="trends-references" id="faq">
             <div class="section-kicker">Availability</div>
             <div class="section-heading-block"><h2 id="trends-faq-title">Data sources and availability</h2></div>
             <div class="trends-reference-grid">
                 <article class="trends-reference-card"><span aria-hidden="true" class="material-icons-outlined">radar</span>
                     <div><h3>Do I need a provider API key?</h3>
-                        <p>No. Open Radar while the app is active to scan completed Yahoo minute candles with reported volume. Sources
+                        <p>No. Open Radar while the app is active to scan completed Yahoo minute candles. The development build also accepts candles without volume. Sources
                             shows scan progress and the status of ranking and quote providers.</p>
                         <p>Market hours, provider availability, EIX data, and candle quality affect coverage. A completed scan does not
                             mean every candidate had usable candle data; detected moves are historical observations, not trading

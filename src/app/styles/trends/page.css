@@ -401,3 +401,15 @@
     color: #d3e4f0;
     font-size: .9rem;
 }
+
+.trends-methods code {
+    display: block;
+    margin-block: .65rem;
+    padding: .65rem .8rem;
+    border-radius: .5rem;
+    background: rgb(88 143 204 / 10%);
+    color: inherit;
+    overflow-wrap: anywhere;
+    font: 600 .95rem/1.5 ui-monospace, monospace;
+}
+.trends-methods a { text-decoration: underline; }

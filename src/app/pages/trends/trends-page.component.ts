@@ -56,7 +56,9 @@ export class TrendsPageComponent implements OnInit, AfterViewInit, OnDestroy {
         private readonly gitHubService = inject(GitHubService);
         private readonly cdr = inject(ChangeDetectorRef);
         private readonly document = inject(DOCUMENT);
-        protected readonly displayPixelRatio = Math.max(1, this.document.defaultView?.devicePixelRatio || 1);
+        protected nativeWidth(width: number): number {
+                return Math.floor(width / Math.max(1, this.document.defaultView?.devicePixelRatio || 1));
+        }
         @ViewChild('gallery') private gallery?: ElementRef<SwiperContainer>;
         private lightbox?: PhotoSwipeLightbox;
 
@@ -93,6 +95,12 @@ export class TrendsPageComponent implements OnInit, AfterViewInit, OnDestroy {
                 this.lightbox = new PhotoSwipeLightbox({
                         gallery: '#trends-gallery', children: 'a.trends-gallery-image',
                         pswpModule: () => import('photoswipe'),
+                        secondaryZoomLevel: item => {
+                                const width = item.elementSize?.x;
+                                const native = width ? this.nativeWidth(width) / width : 1;
+                                return native > item.fit ? native : 1;
+                        },
+                        maxZoomLevel: item => Math.max(1, item.fit),
                         bgOpacity: 0.9, showHideAnimationType: reducedMotion ? 'none' : 'zoom', wheelToZoom: true
                 });
                 this.lightbox.on('change', () => {
