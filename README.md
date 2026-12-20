@@ -26,8 +26,7 @@ not claims about the published DMG. See the application's staged improvement pla
 - Angular standalone application structure
 - Dedicated `/mimitrendsios` page with the current Mac DMG, iPad and Mac screenshots, platform details, and FAQ. The former `/trends`
   URL redirects permanently.
-- Standalone `/cleanup` user guide for automatic scan scope, saved progress, optional on-device AI, review, and development-build table
-  behavior
+- Standalone `/cleanup` user guide for automatic scan scope, saved progress, optional local AI, model updates and diagnostics
 - Clean landing page inspired by the product-first layout rhythm of Fork
 - Git-ready folder with `.gitignore`
 - IntelliJ IDEA friendly project folder with minimal `.idea` metadata
@@ -56,7 +55,8 @@ script; the site reads the latest app version from GitHub at build time and in t
 - Release metadata comes from GitHub. Development commits are labelled separately because they may not be part of the downloadable
   release. The Navigator download card links directly to the current published release, and its DMG timestamp remains bound to the
   GitHub asset date.
-- The What’s new timeline covers the v0.9.3.0 Shelf and file usage sheet, the attributes editor and the earlier drop target. The image
+- The What’s new timeline covers v0.9.3.3 installation and shared Mac permissions, the v0.9.3.0 Shelf and file usage sheet,
+  the attributes editor and the earlier drop target. The image
   in `public/images/navigator/drop-target.png` is a 2× SwiftUI rendering of the actual file table. Keep its intrinsic dimensions
   and alt text in sync when replacing it. The photo workflow remains available in the linked guide.
 - The release card reads GitHub notes dynamically. Use headings such as `Changed`, `Fixed` and `Also included since …` to

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://miminavi.tech/</loc>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-20</lastmod>
     </url>
     <url>
         <loc>https://miminavi.tech/mimitrendsios</loc>
@@ -10,6 +10,7 @@
     </url>
     <url>
         <loc>https://miminavi.tech/cleanup</loc>
+        <lastmod>2026-12-20</lastmod>
     </url>
     <url>
         <loc>https://miminavi.tech/media-converter</loc>
@@ -23,10 +24,10 @@
     </url>
     <url>
         <loc>https://miminavi.tech/developers</loc>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-20</lastmod>
     </url>
     <url>
         <loc>https://miminavi.tech/whats-new</loc>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-20</lastmod>
     </url>
 </urlset>

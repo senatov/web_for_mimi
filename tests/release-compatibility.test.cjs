@@ -85,12 +85,25 @@ test('legacy updater fails closed when the compatible release is unavailable', a
 test('a delayed install sees the latest published release without serving a cached intermediate build', async () => {
     const query = {project: 'navigator', channel: 'latest', macos: '27'};
     const offer = await requestRelease(query, 'v0.9.2.1');
-    const install = await requestRelease(query, 'v0.9.3.0');
+    const install = await requestRelease(query, 'v0.9.3.3');
     assert.equal(offer.result.body.tag_name, 'v0.9.2.1');
-    assert.equal(install.result.body.tag_name, 'v0.9.3.0');
+    assert.equal(install.result.body.tag_name, 'v0.9.3.3');
     assert.equal(install.result.headers['Cache-Control'], 'private, no-store');
     assert.equal(install.requests[0].headers['Cache-Control'], 'no-cache');
     assert.match(install.requests[0].url, /releases\/latest$/);
     const page = await requestRelease({project: 'navigator', channel: 'latest'});
     assert.match(page.result.headers['Cache-Control'], /s-maxage/);
+});
+
+test('Navigator installation guidance and verification link match the fallback release', () => {
+    const {readFileSync} = require('node:fs');
+    const {load} = require('cheerio');
+    const read = path => readFileSync(require.resolve('../' + path), 'utf8');
+    const version = read('src/index.html').match(/"softwareVersion"\s*:\s*"([\d.]+)"/)[1];
+    const page = load(read('src/app/pages/navigator/navigator-page.component.html'));
+    assert.equal(page('a[href="#first-launch"]').length, 1);
+    assert.match(page('#first-launch').text(), /brew install sevenzip unar/);
+    const developers = load(read('public/developers/index.html'));
+    const dmg = developers('section[aria-labelledby="verify-download"] a').attr('href');
+    assert.equal(dmg, 'https://github.com/senatov/MiMiNavigator/releases/download/v' + version + '/MiMiNavigator-' + version + '.dmg');
 });

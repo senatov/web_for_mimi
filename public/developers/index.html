@@ -42,17 +42,21 @@
         <p>Install CMake with <code>brew install cmake</code>, then run these commands:</p>
         <pre><code>git clone https://github.com/senatov/MiMiNavigator.git
 cd MiMiNavigator
-git switch --detach v0.9.3.0
+git switch --detach v0.9.3.3
 zsh Scripts/build_debug.zsh</code></pre>
         <p>To run from Xcode, run <code>zsh Scripts/stamp_version.zsh</code>, open <code>MiMiNavigator.xcodeproj</code>, select the
             MiMiNavigator scheme, and press <kbd>⌘R</kbd>.</p>
         <p>Swift Package Manager resolves checksum-pinned MiMiKits XCFrameworks through the public wrappers. The public checkout
             contains everything needed to resolve them. All eleven packages, including ScannerKit and FileModelKit, use
-            downloadable archives. The <a href="https://github.com/senatov/MiMiNavigator/releases/tag/kits-2b95bcf6e1432039">binary release for v0.9.3.0</a>
+            downloadable archives. The <a href="https://github.com/senatov/MiMiNavigator/releases/tag/kits-2b95bcf6e1432039">binary release for v0.9.3.3</a>
             includes the build metadata and redistribution license.</p>
         <p>Both the public manifests and the release build use MiMiKits revision <code>24ceab1</code>.
             Compare <code>BinaryPackages/<wbr>MiMiKits.revision</code> with <code>Scripts/<wbr>BinaryPackages/<wbr>MiMiKits.revision</code>
             before testing a change to the libraries.</p>
+        <p>Test first launch in a standard account with no saved settings, Homebrew or existing folder grants.
+            Choose Continue and check ZIP and TAR. On a shared Mac, verify that a read-only Homebrew installation offers
+            owner instructions without opening Terminal. Run <code>StartupAccessTests</code> and <code>HomebrewAccessTests</code>
+            for permission paths and lock access.</p>
         <p>To check the context menu, open <code>/tmp</code> and right-click a local file.
             Choose <strong>Programs Using This File…</strong> and refresh the results. The sheet should stay open
             as the log changes. Hover over a path segment and resize the window to check the button shadow and toolbar border.</p>
@@ -63,13 +67,13 @@ zsh Scripts/build_debug.zsh</code></pre>
             guide</a>
     </section>
     <section aria-labelledby="verify-download">
-        <h2 id="verify-download">Verify the v0.9.3.0 installer</h2>
-        <p>Download <a href="https://github.com/senatov/MiMiNavigator/releases/download/v0.9.3.0/MiMiNavigator-0.9.3.0.dmg">MiMiNavigator 0.9.3.0 (build 163)</a>
+        <h2 id="verify-download">Verify the v0.9.3.3 installer</h2>
+        <p>Download <a href="https://github.com/senatov/MiMiNavigator/releases/download/v0.9.3.3/MiMiNavigator-0.9.3.3.dmg">MiMiNavigator 0.9.3.3 (build 173)</a>
             for Apple silicon and macOS 27 or later. In the download folder, run the following commands.</p>
-        <pre><code>shasum -a 256 MiMiNavigator-0.9.3.0.dmg
-spctl --assess --type open --context context:primary-signature --verbose=2 MiMiNavigator-0.9.3.0.dmg</code></pre>
+        <pre><code>shasum -a 256 MiMiNavigator-0.9.3.3.dmg
+spctl --assess --type open --context context:primary-signature --verbose=2 MiMiNavigator-0.9.3.3.dmg</code></pre>
         <p>Compare the SHA-256 digest with the value below. Gatekeeper should report an accepted image from a notarized Developer ID.</p>
-        <pre><code>98913a0a2e95a3616b1f5a484bc2d6a9420a49824525ea3c3dbfab3be8d86c5f</code></pre>
+        <pre><code>00e935382644e98760b737d45e3a95550df0506b23cb3ae83b93f4c88ca2d083</code></pre>
     </section>
     <section aria-labelledby="dependencies">
         <h2 id="dependencies">Dependencies and licenses</h2>

@@ -191,6 +191,9 @@
                     <div class="download-pitch">
                         <h2>Free, open-source, native macOS software</h2>
                         <p>{{ downloadPitchText }}</p>
+                        <p>Open the DMG and drag MiMiNavigator to Applications. On a shared Mac, use <code>~/Applications</code>
+                            for your account. Homebrew and Full Disk Access are optional.
+                            <a href="#first-launch">First launch and archive tools</a></p>
                     </div>
                     <p class="price-copy release-card-link">
                         <a [href]="latestReleaseUrl" rel="noopener noreferrer" target="_blank">Open this release on GitHub</a>
@@ -205,7 +208,7 @@
                     <div class="homebrew-card-heading">
                         <span class="homebrew-kicker">Command line</span>
                         <h2 id="homebrew-title">Install MiMiNavigator with Homebrew</h2>
-                        <p>One command installs the current Homebrew release on your Mac.</p>
+                        <p>Homebrew updates separately. For the latest release, use the DMG above.</p>
                     </div>
                     <div class="homebrew-step">
                         <span aria-hidden="true" class="homebrew-step-number">1</span>
@@ -583,9 +586,20 @@
                             *ngTemplateOutlet="textTip; context: {title: 'What about file and directory comparison or synchronization?', text: 'Set your comparison tool in Settings, then select the files or folders you want to pass to it.'}"/>
                 </article>
 
+                <article class="faq-item" id="first-launch">
+                    <h3>Do I need administrator access or Homebrew?</h3>
+                    <p>You can browse files and work with ZIP and TAR without Homebrew. If you cannot write to the shared
+                        Applications folder, drag the app to <code>~/Applications</code> and open that copy for updates.</p>
+                    <p>Choose <strong>Continue</strong> to keep your current permissions. To review protected folders later,
+                        open <strong>Settings → Permissions</strong>. If macOS opens the privacy overview, follow the path
+                        shown in your system language.</p>
+                    <p>For more archive formats, open <strong>Settings → External Tools</strong>. If another user owns Homebrew,
+                        ask them to run <code>brew install sevenzip unar</code> in their account. Then choose <strong>Check Tools</strong> in yours.</p>
+                </article>
+
                 <article class="faq-item">
                     <h3>How can I customize the toolbar without dragging?</h3>
-                    <p>In the development build, open <strong>Settings → Toolbar</strong>. Use the switches to show or hide
+                    <p>Open <strong>Settings → Toolbar</strong>. Use the switches to show or hide
                         commands and the arrows to change their order. Labels, icon colors and menu bar visibility are here too.
                         A two-finger click on the title bar no longer opens an editor.</p>
                     <p>For tab actions, select a tab and tap the ellipsis beside the new tab button to duplicate it,
@@ -613,7 +627,7 @@
                     <h3>Does Cleanup delete files automatically?</h3>
                     <p>No. The automatic scan gradually adds suggestions from eligible local locations to the Cleanup tab. You select
                         what to remove; duplicate groups retain at least one copy, and the app checks candidates again before moving
-                        them to Trash. Apple Intelligence can review possible app leftovers. The development build also lets you
+                        them to Trash. Apple Intelligence can review possible app leftovers. You can also
                         <a href="/cleanup/#local-ai-heading">choose a local model</a> such as Qwen3 and
                         <a href="/cleanup/#diagnostics-heading">inspect memory, cache usage and missing service executables</a>.</p>
                     <ng-container
