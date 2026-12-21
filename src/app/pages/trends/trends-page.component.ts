@@ -45,7 +45,11 @@ export class TrendsPageComponent implements OnInit, AfterViewInit, OnDestroy {
         protected readonly releasesUrl = `${trendsRepositoryUrl}/releases`;
         protected readonly archiveUrl = 'https://github.com/senatov/mimiTrends';
         protected readonly linkedInUrl = 'https://www.linkedin.com/in/iakov-senatov-07060765/';
-        protected readonly screenshots = screenshots;
+        protected readonly screenshots = screenshots.map(slide => ({
+                ...slide,
+                // Two-digit URLs previously served permanent redirects. Bypass cached responses.
+                src: slide.src + '?v=' + slide.width + 'x' + slide.height
+        }));
         protected activeScreenshot = 0;
         protected latestVersion = 'Latest release';
         protected latestReleaseDate = 'See GitHub for the publication date';
@@ -57,7 +61,7 @@ export class TrendsPageComponent implements OnInit, AfterViewInit, OnDestroy {
         private readonly cdr = inject(ChangeDetectorRef);
         private readonly document = inject(DOCUMENT);
         protected nativeWidth(width: number): number {
-                return Math.floor(width / Math.max(1, this.document.defaultView?.devicePixelRatio || 1));
+                return width / Math.max(1, this.document.defaultView?.devicePixelRatio || 1);
         }
         @ViewChild('gallery') private gallery?: ElementRef<SwiperContainer>;
         private lightbox?: PhotoSwipeLightbox;
@@ -83,7 +87,7 @@ export class TrendsPageComponent implements OnInit, AfterViewInit, OnDestroy {
                 if (!gallery) return;
                 const reducedMotion = this.document.defaultView?.matchMedia('(prefers-reduced-motion: reduce)').matches ?? false;
                 Object.assign(gallery, {
-                        slidesPerView: 'auto', centeredSlides: true, spaceBetween: 20, speed: reducedMotion ? 0 : 600,
+                        slidesPerView: 'auto', autoHeight: true, centeredSlides: true, spaceBetween: 20, speed: reducedMotion ? 0 : 600,
                         grabCursor: true, watchOverflow: true,
                         mousewheel: {enabled: true, releaseOnEdges: true, thresholdDelta: 8},
                         keyboard: {enabled: true, onlyInViewport: true},

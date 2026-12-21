@@ -163,9 +163,11 @@
 }
 
 .trends-gallery-track swiper-slide {
-    --native-width: 100%;
-    width: min(94%, var(--native-width));
+    /* Include both card borders so the PNG gets its full pixel budget. */
+    --slide-width: calc(var(--native-width, 100%) + 2px);
+    width: min(94%, var(--slide-width));
     overflow: hidden;
+    height: auto;
     border: 1px solid rgba(24, 63, 111, .18);
     border-radius: 14px;
     background: #fff;
@@ -305,19 +307,13 @@
     background: var(--gd-blue-dark);
 }
 
-@media (max-width: 1100px) {
-    .trends-gallery-track swiper-slide {
-        width: min(94%, var(--native-width));
-    }
-}
-
 @media (max-width: 700px) {
     .trends-reference-grid {
         grid-template-columns: 1fr;
     }
 
     .trends-gallery-track swiper-slide {
-        width: min(90%, var(--native-width));
+        width: min(90%, var(--slide-width));
     }
 
     .trends-gallery-caption {

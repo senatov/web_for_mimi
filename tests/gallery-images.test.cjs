@@ -63,9 +63,13 @@ test('mimiTrends gallery includes every numbered PNG in order and uses its actua
 
     const galleryFiles = fs.readdirSync(path.join(root, 'public/images/trends'))
         .filter(file => /^\d+\.png$/.test(file))
-        .sort();
+        .sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
     assert.deepEqual(images.map(([file]) => file), galleryFiles.map(file => `trends/${file}`));
-    assert.deepEqual(galleryFiles, galleryFiles.map((_, index) => `${String(index + 1).padStart(3, '0')}.png`));
+    const redirects = require('../vercel.json').redirects;
+    screenshots.forEach(({src}, index) => {
+        assert.equal(parseInt(galleryFiles[index], 10), index + 1);
+        assert.ok(!redirects.some(rule => rule.source === src), src);
+    });
 });
 
 test('drop target example links to the full SwiftUI rendering with the correct aspect ratio', () => {

@@ -154,38 +154,48 @@
       "permanent": true
     },
     {
-      "source": "/images/trends/05.png",
-      "destination": "/images/trends/001.png",
-      "permanent": true
-    },
-    {
       "source": "/images/trends/00.png",
-      "destination": "/images/trends/004.png",
-      "permanent": true
-    },
-    {
-      "source": "/images/trends/07.png",
-      "destination": "/images/trends/003.png",
-      "permanent": true
-    },
-    {
-      "source": "/images/trends/06.png",
-      "destination": "/images/trends/008.png",
-      "permanent": true
-    },
-    {
-      "source": "/images/trends/03.png",
-      "destination": "/images/trends/005.png",
-      "permanent": true
-    },
-    {
-      "source": "/images/trends/04.png",
-      "destination": "/images/trends/006.png",
+      "destination": "/images/trends/04.png",
       "permanent": true
     },
     {
       "source": "/images/trends/01.png",
-      "destination": "/images/trends/007.png",
+      "destination": "/images/trends/07.png",
+      "permanent": true
+    },
+    {
+      "source": "/images/trends/002.png",
+      "destination": "/images/trends/02.png",
+      "permanent": true
+    },
+    {
+      "source": "/images/trends/003.png",
+      "destination": "/images/trends/03.png",
+      "permanent": true
+    },
+    {
+      "source": "/images/trends/004.png",
+      "destination": "/images/trends/04.png",
+      "permanent": true
+    },
+    {
+      "source": "/images/trends/005.png",
+      "destination": "/images/trends/05.png",
+      "permanent": true
+    },
+    {
+      "source": "/images/trends/006.png",
+      "destination": "/images/trends/06.png",
+      "permanent": true
+    },
+    {
+      "source": "/images/trends/007.png",
+      "destination": "/images/trends/07.png",
+      "permanent": true
+    },
+    {
+      "source": "/images/trends/008.png",
+      "destination": "/images/trends/08.png",
       "permanent": true
     },
     {

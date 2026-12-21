@@ -8,59 +8,59 @@
     "height": 2420
   },
   {
-    "src": "/images/trends/002.png",
-    "alt": "Scanner settings showing history limits and Yahoo price action with optional volume",
-    "title": "Scanner settings",
-    "description": "Choose how many saved signals to show and when they expire.",
-    "width": 1668,
-    "height": 2420
-  },
-  {
-    "src": "/images/trends/003.png",
-    "alt": "Dark Radar with insider purchases and an Intel candlestick chart",
-    "title": "Radar in dark mode",
-    "description": "Read the price chart and moving averages in dark mode.",
-    "width": 1668,
-    "height": 2420
-  },
-  {
-    "src": "/images/trends/004.png",
-    "alt": "Radar, source connection status and an Intel chart on iPad",
-    "title": "Radar with Sources",
-    "description": "Open Sources alongside the table to check provider activity.",
-    "width": 1668,
-    "height": 2420
-  },
-  {
-    "src": "/images/trends/005.png",
-    "alt": "Drop, rebound and smooth rise controls in Rapid moves settings",
-    "title": "Rapid moves",
-    "description": "Set percentage thresholds, time windows and the maximum pullback.",
-    "width": 1668,
-    "height": 2420
-  },
-  {
-    "src": "/images/trends/006.png",
-    "alt": "CSV import and provider controls for TradingView, Yahoo Finance and Lang & Schwarz",
+    "src": "/images/trends/02.png",
+    "alt": "Mac settings with provider status, API key fields and connection tests",
     "title": "Market data providers",
-    "description": "Check a data source or import transaction history from a CSV file.",
-    "width": 1668,
-    "height": 2420
+    "description": "Check provider connections and configure access to market data.",
+    "width": 1357,
+    "height": 1437
   },
   {
-    "src": "/images/trends/007.png",
-    "alt": "Appearance settings for theme, typography and button design",
+    "src": "/images/trends/03.png",
+    "alt": "Radar table above a Fresenius Medical candlestick chart on Mac",
+    "title": "Radar on Mac",
+    "description": "Select a signal to compare its price move with recent candles.",
+    "width": 1357,
+    "height": 1437
+  },
+  {
+    "src": "/images/trends/04.png",
+    "alt": "Mac Radar with the Sources panel beside the signal table and an SAP chart below",
+    "title": "Radar and Sources",
+    "description": "Check provider activity while keeping the selected chart in view.",
+    "width": 1357,
+    "height": 1437
+  },
+  {
+    "src": "/images/trends/05.png",
+    "alt": "Mac settings for intraday drops, smooth rises and sharp moves",
+    "title": "Rapid moves",
+    "description": "Adjust time windows, percentage thresholds and the maximum pullback.",
+    "width": 1357,
+    "height": 1437
+  },
+  {
+    "src": "/images/trends/06.png",
+    "alt": "Appearance settings on Mac with theme, typography and action button controls",
     "title": "Appearance",
-    "description": "Choose a theme and adjust text and action buttons.",
-    "width": 1668,
-    "height": 2420
+    "description": "Choose a theme and adjust the font, colors and shadows of action buttons.",
+    "width": 1291,
+    "height": 1371
   },
   {
-    "src": "/images/trends/008.png",
-    "alt": "Empty watchlist editor with a ticker entry field over Radar",
-    "title": "Local watchlist",
-    "description": "Enter a ticker to start a watchlist on this device.",
-    "width": 1668,
-    "height": 2420
+    "src": "/images/trends/07.png",
+    "alt": "Rising green SAP candles with moving averages below the Mac Radar table",
+    "title": "SAP price chart",
+    "description": "Follow the rise across successive candles and compare it with the moving averages.",
+    "width": 1357,
+    "height": 1437
+  },
+  {
+    "src": "/images/trends/08.png",
+    "alt": "Watchlist dialog over Mac Radar with a search field and a list of companies",
+    "title": "Watchlist",
+    "description": "Search for instruments and add them to your watchlist.",
+    "width": 1275,
+    "height": 1360
   }
 ]
