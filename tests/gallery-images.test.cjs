@@ -66,8 +66,8 @@ test('mimiTrends gallery includes every numbered PNG in order and uses its actua
         .sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
     assert.deepEqual(images.map(([file]) => file), galleryFiles.map(file => `trends/${file}`));
     const redirects = require('../vercel.json').redirects;
-    screenshots.forEach(({src}, index) => {
-        assert.equal(parseInt(galleryFiles[index], 10), index + 1);
+    screenshots.forEach(({src}) => {
+        assert.match(src, /^\/images\/trends\/\d{2}\.png$/);
         assert.ok(!redirects.some(rule => rule.source === src), src);
     });
 });

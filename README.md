@@ -113,6 +113,6 @@ secret and do not commit it to either repository.
 
 Run `npm run build:production` to validate the production bundle and route-specific static metadata. Before publishing, inspect `/` and
 `/mimitrendsios` at desktop and mobile widths, test screenshot zoom, and confirm the download link against the GitHub release.
-### mimiTrends iPad and Mac gallery
+### mimiTrends Mac gallery
 
-Save Mac windows as native PNGs or capture the iPad simulator at native resolution with `xcrun simctl io booted screenshot <file.png>`. Check the image for personal data before placing it in `public/images/trends/`. Keep the original PNG and update its title, alt text and caption in `src/app/pages/trends/trends-screenshots.json`. Run `npm run screenshots:trends` with Node 24 to read width and height from each PNG. The build checks these dimensions and requires at least 1,200 pixels on the shorter side. PhotoSwipe opens the same file and uses the screen pixel ratio for its first zoom step.
+Save Mac windows at native resolution using two-digit PNG filenames in display order. Check the image for personal data before placing it in `public/images/trends/`. Keep the original PNG and update its title, alt text and caption in `src/app/pages/trends/trends-screenshots.json`. Run `npm run screenshots:trends` with Node 24 to read width and height from each PNG. The build checks these dimensions and requires at least 1,200 pixels on the shorter side. PhotoSwipe opens the same file and uses the screen pixel ratio for its first zoom step.

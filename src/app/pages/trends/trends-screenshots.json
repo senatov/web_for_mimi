@@ -1,13 +1,5 @@
 [
   {
-    "src": "/images/trends/001.png",
-    "alt": "iPad Radar with insider purchase disclosures above an Oracle candlestick chart",
-    "title": "Market Radar",
-    "description": "Compare recent filings with the selected chart. A disclosure can appear without a price signal.",
-    "width": 1668,
-    "height": 2420
-  },
-  {
     "src": "/images/trends/02.png",
     "alt": "Mac settings with provider status, API key fields and connection tests",
     "title": "Market data providers",

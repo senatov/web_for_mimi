@@ -4,7 +4,7 @@ const manifest = new URL('../src/app/pages/trends/trends-screenshots.json', impo
 const original = readFileSync(manifest, 'utf8');
 const slides: {src: string; width: number; height: number}[] = JSON.parse(original);
 for (const slide of slides) {
-    if (!/^\/images\/trends\/\d{2,3}\.png$/.test(slide.src)) throw new Error(slide.src);
+    if (!/^\/images\/trends\/\d{2}\.png$/.test(slide.src)) throw new Error(slide.src);
     const png = readFileSync(new URL('../public' + slide.src, import.meta.url));
     if (png.toString('hex', 0, 8) !== '89504e470d0a1a0a' || png.toString('ascii', 12, 16) !== 'IHDR') {
         throw new Error('Invalid PNG header in ' + slide.src);
