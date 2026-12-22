@@ -27,7 +27,7 @@ export function extractReleaseNoteSections(body?: string): ReleaseNoteSection[] 
                 if (headingMatch) {
                         sawSectionHeading = true;
                         const title = headingMatch[1].trim();
-                        const isChangeSection = /^(highlights|added|changed|fixed|improvements(?: since .+)?|(?:new|also included) since .+)$/i.test(title);
+                        const isChangeSection = /^(highlights|added|changed|fixed|improvements(?: since .+)?|new since .+|also included\b.*)$/i.test(title);
                         currentSection = isChangeSection ? {title, items: []} : null;
 
                         if (currentSection) {
@@ -55,41 +55,20 @@ export function extractReleaseNoteSections(body?: string): ReleaseNoteSection[] 
 
 
 export function extractReleaseSummary(body?: string): string {
-        const summaryLines: string[] = [];
-
+        const lines: string[] = [];
         for (const rawLine of (body || '').split('\n')) {
                 const line = rawLine.trim();
-
-                if (line === '---') {
-                        break;
-                }
-
-                if (!line || line.startsWith('#')) {
-                        if (summaryLines.length > 0) {
-                                break;
-                        }
-
+                if (!lines.length && (!line || /^#\s/.test(line))) {
                         continue;
                 }
-
-                if (line.startsWith('-')) {
-                        if (summaryLines.length === 0) {
-                                return cleanReleaseNoteMarkdown(line.replace(/^-\s*/, ''))
-                                    .replace(/\s+/g, ' ');
-                        }
-
+                if (line === '---' || /^(?:#+|[-*+])\s/.test(line)) {
                         break;
                 }
-
-                summaryLines.push(line);
+                if (line) {
+                        lines.push(line);
+                }
         }
-
-        if (summaryLines.length === 0) {
-                return 'See the release notes below for current improvements.';
-        }
-
-        return cleanReleaseNoteMarkdown(summaryLines.join(' '))
-            .replace(/\s+/g, ' ');
+        return cleanReleaseNoteMarkdown(lines.join(' '));
 }
 
 

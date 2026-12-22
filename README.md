@@ -59,7 +59,7 @@ script; the site reads the latest app version from GitHub at build time and in t
   the attributes editor and the earlier drop target. The image
   in `public/images/navigator/drop-target.png` is a 2× SwiftUI rendering of the actual file table. Keep its intrinsic dimensions
   and alt text in sync when replacing it. The photo workflow remains available in the linked guide.
-- The release card reads GitHub notes dynamically. Use headings such as `Changed`, `Fixed` and `Also included since …` to
+- The release card shows the GitHub introduction and bullet lists. Use headings such as `Changed`, `Fixed` and `Also included in recent builds` to
   distinguish new features from earlier rebuilds. Fallback metadata links to the latest release without pinning a version. Production rendering inserts the verified published version.
 - The first Navigator screen links directly to the latest published DMG on Mac, while the release card supplies version and
   compatibility details.

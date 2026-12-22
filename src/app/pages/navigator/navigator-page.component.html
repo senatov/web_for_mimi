@@ -139,9 +139,12 @@
                                 </div>
                             }
                         </div>
-                        @if (releaseNoteSections.length > 0) {
+                        @if (releaseSummary || releaseNoteSections.length > 0) {
                             <div aria-label="Latest release changes" class="release-notes-inline">
                                 <h3 class="release-feed-title">Release notes · {{ latestVersion }}</h3>
+                                @if (releaseSummary) {
+                                    <p>{{ releaseSummary }}</p>
+                                }
                                 <section *ngFor="let section of releaseNoteSections; trackBy: trackReleaseNoteSection"
                                          class="release-note-section">
                                     <h4>{{ section.title }}</h4>

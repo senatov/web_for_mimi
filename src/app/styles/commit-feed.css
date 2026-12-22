@@ -135,7 +135,7 @@
     margin-bottom: 12px;
 }
 
-.release-note-section h3 {
+.release-note-section h4 {
     margin: 0 0 6px;
     color: var(--gd-grey-900);
     font-family: var(--gd-font-display), sans-serif;
@@ -149,6 +149,7 @@
     list-style: disc;
 }
 
+.release-notes-inline > p,
 .release-note-section li {
     color: var(--gd-ink-soft);
     font-family: var(--gd-font-text), sans-serif;

@@ -35,7 +35,7 @@ import {PageMetadataService} from '../../page-metadata.service';
 import {navigatorMinimumMacOS} from '../../navigator-platform';
 import {coreToolCards, productDetailCards} from './navigator-feature-cards';
 import {GalleryImageItem, navigatorGalleryImages} from './navigator-gallery';
-import {extractReleaseNoteSections, ReleaseNoteSection} from './navigator-release-notes';
+import {extractReleaseNoteSections, extractReleaseSummary, ReleaseNoteSection} from './navigator-release-notes';
 import {register, SwiperContainer} from 'swiper/element/bundle';
 
 
@@ -85,6 +85,7 @@ export class NavigatorPageComponent implements OnInit, OnDestroy {
                 {id: 'hero-core-tools-title', title: 'Core tools', cards: coreToolCards, proof: false}
         ];
         protected releaseNotesLoading = true;
+        protected releaseSummary = '';
         protected releaseNoteSections: ReleaseNoteSection[] = [];
         protected heroCarouselIndex = 0;
         protected activeTip?: PageTip;
@@ -323,6 +324,7 @@ export class NavigatorPageComponent implements OnInit, OnDestroy {
                 this.minimumMacOSVersion = `macOS ${navigatorMinimumMacOS(this.latestVersion)}`;
                 this.latestDmgUrl = dmgAsset?.browser_download_url || release.html_url || this.releasesPageUrl;
                 this.latestReleaseUrl = release.html_url || this.releasesPageUrl;
+                this.releaseSummary = extractReleaseSummary(release.body);
                 this.releaseNoteSections = extractReleaseNoteSections(release.body);
                 this.pageMetadata.updateNavigatorRelease(this.latestVersion, releaseDate, this.latestDmgUrl);
 
@@ -447,6 +449,7 @@ export class NavigatorPageComponent implements OnInit, OnDestroy {
                 this.latestDmgFileDate = 'Unknown DMG file date';
                 this.latestDmgReleaseNote = '';
                 this.latestDmgFileAge = '';
+                this.releaseSummary = '';
                 this.releaseNoteSections = [];
                 this.cdr.markForCheck();
         }
