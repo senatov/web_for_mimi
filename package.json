@@ -22,7 +22,7 @@
     "@angular/platform-browser": "^22.2.6",
     "@angular/platform-server": "^22.2.6",
     "@angular/router": "^22.2.6",
-    "@angular/ssr": "~22.2.7",
+    "@angular/ssr": "~22.3.2",
     "@primeuix/themes": "^2.0.3",
     "cheerio": "^1.2.0",
     "photoswipe": "^5.4.4",
@@ -35,12 +35,17 @@
     "@angular/build": "^22.2.7",
     "@angular/cli": "^22.2.7",
     "@angular/compiler-cli": "^22.2.6",
+    "chokidar": "^6.0.1",
     "typescript": "^6.0.3"
   },
   "overrides": {
     "cheerio": {
       "encoding-sniffer": "1.0.2"
     },
-    "css-what": "8.1.0"
+    "css-what": "8.1.0",
+    "@angular/build": {
+      "rolldown@1.3.1": "1.5.1",
+      "rolldown-plugin-dts@0.30.1": "0.31.3"
+    }
   }
 }
