@@ -51,14 +51,13 @@ async function loadLatestRelease(repository) {
 }
 
 function updateNavigatorReleaseMetadata(html, release) {
-    let updated = replaceOnce(html, /(\"softwareVersion\"\s*:\s*)\"[^\"]*\"/, `$1"${release.version}"`, 'MiMiNavigator softwareVersion');
+    let updated = replaceOnce(html, /("downloadUrl"\s*:\s*)/, `"softwareVersion": "${release.version}",\n            "datePublished": "${release.datePublished}",\n            $1`, 'MiMiNavigator release metadata');
     const parts = release.version.split('.').map(Number);
     const finalMacOS26Release = [0, 9, 1, 2];
     const firstDifference = parts.findIndex((part, index) => part !== finalMacOS26Release[index]);
     const requiresMacOS27 = parts.length === 4 && parts.every(Number.isInteger)
         && firstDifference >= 0 && parts[firstDifference] > finalMacOS26Release[firstDifference];
     updated = replaceOnce(updated, /("softwareRequirements"\s*:\s*)"[^"]*"/, `$1"macOS ${requiresMacOS27 ? 27 : 26} or newer"`, 'MiMiNavigator softwareRequirements');
-    updated = replaceOnce(updated, /(\"datePublished\"\s*:\s*)\"[^\"]*\"/, `$1"${release.datePublished}"`, 'MiMiNavigator datePublished');
     return replaceOnce(updated, /(\"downloadUrl\"\s*:\s*)\"[^\"]*\"/, `$1"${release.downloadUrl}"`, 'MiMiNavigator downloadUrl');
 }
 
@@ -104,7 +103,7 @@ const navigatorSnapshot = {
 };
 const navigatorSnapshotTag = `<script id="navigator-metadata" type="application/json">${JSON.stringify(navigatorSnapshot).replace(/</g, '\\u003c')}</script>`;
 const title = 'mimiTrendsIOS — Stock Market Radar for iPad and Mac';
-const description = 'Compare stock moves across trading sessions and open charts in Radar, Yahoo Finance, Lang & Schwarz or Tradegate BSX. Download the notarized app for macOS 27+.';
+const description = 'Explore statistical price-movement signals, compare quotes and inspect disclosed insider purchase plans. An educational market-data demonstration for macOS 27+ and iPad.';
 const imageUrl = 'https://miminavi.tech/images/trends/AppIcon-1024.png';
 const pageUrl = 'https://miminavi.tech/mimitrendsios';
 function requiredElement(selector) {
@@ -158,7 +157,7 @@ requiredElement('script[src="/analytics.js"][defer]').before(navigatorSnapshotTa
 const staticFallback = `<main class="seo-static-fallback">
     <h1>mimiTrendsIOS — Stock Market Radar for iPad and Mac</h1>
     <p>${description}</p>
-    <p>The radar checks TradingView candidates against EIX observations and completed Yahoo minute candles. Review recent price moves, inspect sources and charts, and save stocks to a local watchlist.</p>
+    <p>The radar checks TradingView candidates against EIX observations and completed Yahoo minute candles. Review observed price moves and check announced insider trading plans for selected US tickers. EIX source data are fetched locally, not bundled or redistributed. No orders are placed.</p>
     <p>Choose Settings → Chart links to set the default site. <a href="https://github.com/senatov/mimiTrendsIOS/blob/main/Docs/ChartLinks.md">Read the chart guide</a>.</p>
     <p>The iPad App Store release is in preparation.</p>
     <p><a href="${trendsRelease.downloadUrl}">Download the Mac release</a> · <a href="https://github.com/senatov/mimiTrendsIOS">View the source code</a></p>

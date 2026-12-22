@@ -207,8 +207,7 @@
                 <aside class="development-update trends-ipad-note">
                     <div><span class="development-update-kicker">iPad availability</span>
                         <h3>Designed for iPad</h3>
-                        <p>The mobile layout is being refined before App Store publication. There is no iPhone release planned for this
-                            prototype.</p></div>
+                        <p>The mobile layout targets iPad. iPhone remains supported by the source target; there is no mobile App Store release yet.</p></div>
                 </aside>
             </div>
         </section>
@@ -216,7 +215,7 @@
         <aside aria-label="Project status" class="development-update trends-prototype-notice">
             <div>
                 <span class="development-update-kicker">Project status</span>
-                <h3>SwiftUI prototype for iPad and Mac</h3>
+                <h3>Native SwiftUI project for iPad and Mac</h3>
                 <p>The earlier Kotlin version was made for faster experimentation and is archived. Active development is in
                     mimiTrendsIOS.</p>
             </div>
@@ -241,17 +240,23 @@
                     <p>Inspect saved Yahoo minute candles, volume, and moving averages for the selected symbol. Longer ranges summarize
                         saved bars.</p></article>
                 <article class="feature-cluster">
+                    <h3>Upcoming Market Events</h3>
+                    <p>Check a selected or saved US ticker for announced insider trading plans. Purchases are shown by default; open the SEC filing for dates, conditions and quantities. A disclosed plan does not establish that it was executed. This replaces the earlier Form 4 history view.</p></article>
+                <article class="feature-cluster">
+                    <h3>Quote freshness</h3>
+                    <p>Compare newer Lang &amp; Schwarz or optional Scalable CLI midpoints with saved candle prices. Radar keeps the quote source, age and original event distinct.</p></article>
+                <article class="feature-cluster">
                     <h3>Personal settings</h3>
-                    <p>Adjust rapid-move thresholds, table appearance, a device-local watchlist, and display currency.</p></article>
+                    <p>Adjust rapid-move thresholds, borders, selection contrast, price colors, a local watchlist and display currency. On Mac, configure Memory and Threads indicators independently.</p></article>
             </div>
         </section>
 
 
         <section class="feature-overview trends-methods" id="methods" aria-labelledby="methods-title">
-            <div class="section-kicker">Development build</div>
+            <div class="section-kicker">Radar methods</div>
             <div class="section-heading-block">
                 <h2 id="methods-title">How Radar measures a price move</h2>
-                <p>These rules describe the upcoming version. Volume is optional after candidate selection.
+                <p>Volume and turnover are optional after candidate selection; the candidate universe still has liquidity filters.
                     A signal describes an observed move and cannot predict the next price.</p>
             </div>
             <div class="feature-clusters">
@@ -259,7 +264,7 @@
                     <h3>Sharp candle</h3>
                     <p>For open O, high H, low L and close C, the body must span at least 65% of a positive range.</p>
                     <code>r = 100(C/O − 1) &nbsp; · &nbsp; |C − O| / (H − L) ≥ 0.65</code>
-                    <p>The default rise and drop thresholds are 0.2%. The latest close must retain at least half the move.</p>
+                    <p>Sharp candles require at least 0.75% in either direction and stricter user thresholds apply. Fast Rise requires a distributed gain of at least 1% in five consecutive minutes.</p>
                 </article>
                 <article class="feature-cluster">
                     <h3>Rebound or pullback</h3>
@@ -302,7 +307,7 @@
             <div class="trends-reference-grid">
                 <article class="trends-reference-card"><span aria-hidden="true" class="material-icons-outlined">radar</span>
                     <div><h3>Do I need a provider API key?</h3>
-                        <p>No. Open Radar while the app is active to scan completed Yahoo minute candles. The development build also accepts candles without volume. Sources
+                        <p>No. Open Radar while the app is active to scan completed Yahoo minute candles. Radar also accepts candles without volume. Sources
                             shows scan progress and the status of ranking and quote providers.</p>
                         <p>Market hours, provider availability, EIX data, and candle quality affect coverage. A completed scan does not
                             mean every candidate had usable candle data; detected moves are historical observations, not trading
@@ -315,9 +320,11 @@
                             candidates take their places. Saved signals are shown only for currently verified candidates.</p>
                         <p>The <a href="https://european-investor-exchange.com/de/pretrade" rel="noopener noreferrer" target="_blank">public
                             EIX file</a> is not a complete broker catalogue. A match does not guarantee a live quote or order access in
-                            Scalable, and an absent ISIN does not prove the share is unavailable at every venue. The app does not
-                            connect to a Scalable account. Check the release notes to see whether this development change is included
-                            in the downloadable Mac build.</p></div>
+                            Scalable, and an absent ISIN does not prove the share is unavailable at every venue. The optional official Scalable CLI connection is disabled by default and uses a local read-only session on supported Mac builds. No orders are placed.</p></div>
+                </article>
+                <article class="trends-reference-card"><span aria-hidden="true" class="material-icons-outlined">storage</span>
+                    <div><h3>Does the app distribute exchange data?</h3>
+                        <p>MiMiTrends is an independent demonstration and educational research project. No EIX data file or precomputed EIX universe is bundled. Each installation downloads the file directly on the device, extracts only distinct ISINs, deletes the temporary raw file and retains the local identifier cache for up to 48 hours. Provider terms still apply.</p></div>
                 </article>
                 <article class="trends-reference-card"><span aria-hidden="true" class="material-icons-outlined">tablet_mac</span>
                     <div><h3>Can I install it on iPad now?</h3>
@@ -326,7 +333,7 @@
                 </article>
                 <article class="trends-reference-card"><span aria-hidden="true" class="material-icons-outlined">phone_iphone</span>
                     <div><h3>What about iPhone?</h3>
-                        <p>The mobile layout is designed for iPad. iPhone support is not planned for this prototype.</p></div>
+                        <p>The source target still supports iPhone, but the mobile layout prioritizes iPad and is not published in the App Store.</p></div>
                 </article>
                 <article class="trends-reference-card"><span aria-hidden="true" class="material-icons-outlined">code</span>
                     <div><h3>Where is the Kotlin edition?</h3>

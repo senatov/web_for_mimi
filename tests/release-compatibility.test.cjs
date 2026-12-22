@@ -95,15 +95,35 @@ test('a delayed install sees the latest published release without serving a cach
     assert.match(page.result.headers['Cache-Control'], /s-maxage/);
 });
 
-test('Navigator installation guidance and verification link match the fallback release', () => {
+test('Navigator installation guidance and verification link follow the latest release', () => {
     const {readFileSync} = require('node:fs');
     const {load} = require('cheerio');
     const read = path => readFileSync(require.resolve('../' + path), 'utf8');
-    const version = read('src/index.html').match(/"softwareVersion"\s*:\s*"([\d.]+)"/)[1];
+    const fallback = read('src/index.html');
+    assert.match(fallback, /"downloadUrl"\s*:\s*"https:\/\/github\.com\/senatov\/MiMiNavigator\/releases\/latest"/);
     const page = load(read('src/app/pages/navigator/navigator-page.component.html'));
     assert.equal(page('a[href="#first-launch"]').length, 1);
     assert.match(page('#first-launch').text(), /brew install sevenzip unar/);
     const developers = load(read('public/developers/index.html'));
     const dmg = developers('section[aria-labelledby="verify-download"] a').attr('href');
-    assert.equal(dmg, 'https://github.com/senatov/MiMiNavigator/releases/download/v' + version + '/MiMiNavigator-' + version + '.dmg');
+    assert.equal(dmg, 'https://github.com/senatov/MiMiNavigator/releases/latest');
+    assert.match(developers('#verify-download').parent().text(), /\.digest/);
+});
+
+test('Trends release documentation separates plans, price events and on-device EIX data', () => {
+    const {readFileSync} = require('node:fs');
+    const {load} = require('cheerio');
+    const page = load(readFileSync(require.resolve('../src/app/pages/trends/trends-page.component.html'), 'utf8'));
+    const features = page('#features').text();
+    const methods = page('#methods').text();
+    const faq = page('#faq').text();
+    assert.match(features, /Upcoming Market Events/);
+    assert.match(features, /does not establish that it was executed/);
+    assert.match(features, /Quote freshness/);
+    assert.match(methods, /at least 0\.75%/);
+    assert.match(methods, /at least 1% in five consecutive minutes/);
+    assert.doesNotMatch(methods, /default rise and drop thresholds are 0\.2%/);
+    assert.match(faq, /local read-only session/);
+    assert.match(faq, /extracts only distinct ISINs/);
+    assert.match(faq, /48 hours/);
 });

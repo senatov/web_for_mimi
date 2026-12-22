@@ -6,7 +6,7 @@ const pageUrl = 'https://miminavi.tech/mimitrendsios';
 export const trendsRepositoryUrl = 'https://github.com/senatov/mimiTrendsIOS';
 const iconUrl = 'https://miminavi.tech/images/trends/AppIcon-1024.png';
 const title = 'mimiTrendsIOS — Stock Market Radar for iPad and Mac';
-const description = 'Compare stock moves across trading sessions and open charts in Radar, Yahoo Finance, Lang & Schwarz or Tradegate BSX. Download the notarized app for macOS 27+.';
+const description = 'Explore statistical price-movement signals, compare quotes and inspect disclosed insider purchase plans. An educational market-data demonstration for macOS 27+ and iPad.';
 
 
 

@@ -33,25 +33,25 @@
     <div class="intro">
         <h1>Build MiMiNavigator from source</h1>
         <p class="lead">Build the public SwiftUI and AppKit project on an Apple silicon Mac with macOS 27 or later, Xcode 27 with Swift
-            6.4, Git, and CMake for the bundled rlottie renderer.</p>
+            6.4, Git, GitHub CLI (gh), and CMake for the bundled rlottie renderer.</p>
         <div class="actions"><a class="primary" href="https://github.com/senatov/MiMiNavigator">Browse the source on GitHub</a><a
                 href="https://github.com/senatov/MiMiNavigator/releases/latest">Download the signed release</a></div>
     </div>
     <section aria-labelledby="debug-build">
         <h2 id="debug-build">Run a Debug build</h2>
-        <p>Install CMake with <code>brew install cmake</code>, then run these commands:</p>
+        <p>Install the build tools with <code>brew install cmake gh</code>, then run these commands:</p>
         <pre><code>git clone https://github.com/senatov/MiMiNavigator.git
 cd MiMiNavigator
-git switch --detach v0.9.3.3
+git fetch --tags
+git switch --detach "$(gh api repos/senatov/MiMiNavigator/releases/latest --jq .tag_name)"
 zsh Scripts/build_debug.zsh</code></pre>
         <p>To run from Xcode, run <code>zsh Scripts/stamp_version.zsh</code>, open <code>MiMiNavigator.xcodeproj</code>, select the
             MiMiNavigator scheme, and press <kbd>⌘R</kbd>.</p>
         <p>Swift Package Manager resolves checksum-pinned MiMiKits XCFrameworks through the public wrappers. The public checkout
             contains everything needed to resolve them. All eleven packages, including ScannerKit and FileModelKit, use
-            downloadable archives. The <a href="https://github.com/senatov/MiMiNavigator/releases/tag/kits-2b95bcf6e1432039">binary release for v0.9.3.3</a>
-            includes the build metadata and redistribution license.</p>
-        <p>Both the public manifests and the release build use MiMiKits revision <code>24ceab1</code>.
-            Compare <code>BinaryPackages/<wbr>MiMiKits.revision</code> with <code>Scripts/<wbr>BinaryPackages/<wbr>MiMiKits.revision</code>
+            downloadable archives whose release URLs and SHA-256 checksums are pinned in the checked-out manifests.
+            The corresponding binary release includes build metadata and a redistribution license.</p>
+        <p>Compare <code>BinaryPackages/<wbr>MiMiKits.revision</code> with <code>Scripts/<wbr>BinaryPackages/<wbr>MiMiKits.revision</code>
             before testing a change to the libraries.</p>
         <p>Test first launch in a standard account with no saved settings, Homebrew or existing folder grants.
             Choose Continue and check ZIP and TAR. On a shared Mac, verify that a read-only Homebrew installation offers
@@ -67,13 +67,14 @@ zsh Scripts/build_debug.zsh</code></pre>
             guide</a>
     </section>
     <section aria-labelledby="verify-download">
-        <h2 id="verify-download">Verify the v0.9.3.3 installer</h2>
-        <p>Download <a href="https://github.com/senatov/MiMiNavigator/releases/download/v0.9.3.3/MiMiNavigator-0.9.3.3.dmg">MiMiNavigator 0.9.3.3 (build 173)</a>
-            for Apple silicon and macOS 27 or later. In the download folder, run the following commands.</p>
-        <pre><code>shasum -a 256 MiMiNavigator-0.9.3.3.dmg
-spctl --assess --type open --context context:primary-signature --verbose=2 MiMiNavigator-0.9.3.3.dmg</code></pre>
-        <p>Compare the SHA-256 digest with the value below. Gatekeeper should report an accepted image from a notarized Developer ID.</p>
-        <pre><code>00e935382644e98760b737d45e3a95550df0506b23cb3ae83b93f4c88ca2d083</code></pre>
+        <h2 id="verify-download">Verify the current installer</h2>
+        <p>Download the DMG from the <a href="https://github.com/senatov/MiMiNavigator/releases/latest">latest published release</a>
+            for Apple silicon and macOS 27 or later. Run these commands in the download folder for that release:</p>
+        <pre><code>asset=$(gh api repos/senatov/MiMiNavigator/releases/latest --jq '.assets[] | select(.name | endswith(".dmg")) | .name')
+gh api repos/senatov/MiMiNavigator/releases/latest --jq '.assets[] | select(.name | endswith(".dmg")) | .digest'
+shasum -a 256 "$asset"
+spctl --assess --type open --context context:primary-signature --verbose=2 "$asset"</code></pre>
+        <p>Compare the local checksum with the GitHub asset digest if supplied. Gatekeeper should report an accepted image from a notarized Developer ID. If the latest release has changed since your download, use the matching version's release rather than comparing different builds.</p>
     </section>
     <section aria-labelledby="dependencies">
         <h2 id="dependencies">Dependencies and licenses</h2>

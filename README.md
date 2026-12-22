@@ -55,12 +55,12 @@ script; the site reads the latest app version from GitHub at build time and in t
 - Release metadata comes from GitHub. Development commits are labelled separately because they may not be part of the downloadable
   release. The Navigator download card links directly to the current published release, and its DMG timestamp remains bound to the
   GitHub asset date.
-- The What’s new timeline covers v0.9.3.3 installation and shared Mac permissions, the v0.9.3.0 Shelf and file usage sheet,
+- The What’s new timeline covers current file artwork, optional tools, editor inspection, GIF conversion, shared Mac permissions, the Shelf and file usage sheet,
   the attributes editor and the earlier drop target. The image
   in `public/images/navigator/drop-target.png` is a 2× SwiftUI rendering of the actual file table. Keep its intrinsic dimensions
   and alt text in sync when replacing it. The photo workflow remains available in the linked guide.
 - The release card reads GitHub notes dynamically. Use headings such as `Changed`, `Fixed` and `Also included since …` to
-  distinguish new features from earlier rebuilds. Keep fallback metadata in `src/index.html` consistent with the published DMG.
+  distinguish new features from earlier rebuilds. Fallback metadata links to the latest release without pinning a version. Production rendering inserts the verified published version.
 - The first Navigator screen links directly to the latest published DMG on Mac, while the release card supplies version and
   compatibility details.
 - Share+Link uses Google Drive and Dropbox for provider view links. Optional Cloudflare R2 uploads image, video, and audio files to a
@@ -73,7 +73,7 @@ script; the site reads the latest app version from GitHub at build time and in t
   design targets iPad, and an iPad App Store release is pending.
 - Current source filters TradingView Radar candidates by ISIN against public EIX pre-trade observations before filling a pool of up to
   255 shares. Present this as a conservative exchange observation, not Scalable order eligibility or a complete EIX catalogue. The
-  published DMG may lag source changes; keep the release-center distinction clear.
+  EIX files are streamed on-device, not bundled; only distinct ISINs remain in an expiring local cache. Events searches targeted SEC filings for announced plans, not proof of executed trades. Optional Scalable quotes are read-only and distinct from candle histories. Keep these released features distinct from later development commits.
 - The page images were captured from an earlier running iPad Simulator and macOS build. The gallery says so because the current source
   uses an EIX candidate label and filter that those images do not show. Refresh images from actual builds when the next product
   screenshot set is prepared.

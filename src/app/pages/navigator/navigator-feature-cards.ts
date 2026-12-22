@@ -81,14 +81,14 @@ export const coreToolCards: HighlightCard[] = [
                 title: 'Archives',
                 icon: 'folder_zip',
                 emoji: '📦',
-                description: 'Open supported archives as folder-like locations, so you can inspect and work with their contents without first extracting everything.',
+                description: 'Browse supported archives as folders. ZIP and TAR work with system tools; optional archivers extend format coverage. RAR creation needs a separately installed RARLAB executable.',
                 commitUrl: navigatorCommit
         },
         {
                 title: 'Media tools',
                 icon: 'perm_media',
                 emoji: '🎞️',
-                description: 'Batch convert files with the same extension and keep supported metadata. Convert HEIC to JPEG or PNG with EXIF dates, or use media presets for audio and video including WMA, WMV, and ASF.',
+                description: 'Batch convert files with the same extension and keep supported metadata. Convert HEIC with EXIF dates, audio and video, or use Automatic GIF encoding with Supergif, gifski and FFmpeg.',
                 commitUrl: portalCommit
         }
 ];
