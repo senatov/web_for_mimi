@@ -25,7 +25,12 @@ export class AnalyticsService {
                     filter((event): event is NavigationEnd => event instanceof NavigationEnd),
                     map(event => event.urlAfterRedirects.split('#', 1)[0] || '/'),
                     distinctUntilChanged()
-                ).subscribe(path => this.trackPageView(path));
+                ).subscribe(path => {
+                        if (typeof window === 'undefined') return;
+                        // Route components update metadata in ngOnInit after NavigationEnd.
+                        // Defer the event so GA4 receives the title of the destination page.
+                        window.setTimeout(() => this.trackPageView(path), 0);
+                });
         }
 
 
