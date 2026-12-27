@@ -217,7 +217,7 @@
 .page-shell :is(
   .site-header, .hero-visual, .hero-summary, .hero-note,
   .development-update, .navigator-command-center, .price-card, .known-issues-card,
-  .feedback-card, .homebrew-card, .commit-feed, .preview-card, .feature-cluster,
+  .feedback-card, .homebrew-card, .commit-feed-scroller, .preview-card, .feature-cluster,
   .faq-item, .roadmap-card,
   .trends-reference-card, .linkedin-card, .trends-gallery-track swiper-slide
 ) {
@@ -234,7 +234,7 @@
 }
 
 .page-shell :is(
-  .hero-highlight-group, .commit-feed, .price-card, .known-issues-card,
+  .hero-highlight-group, .commit-feed-scroller, .price-card, .known-issues-card,
   .feedback-card, .homebrew-card, .development-update, .trends-reference-card,
   .preview-card, .feature-cluster, .faq-item, .roadmap-card
 ) {
