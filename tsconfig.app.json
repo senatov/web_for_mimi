@@ -9,7 +9,9 @@
     "src/main.server.ts"
   ],
   "include": [
-    "src/**/*.d.ts"
+    "src/**/*.d.ts",
+    "shared/**/*.d.ts",
+    "shared/**/*.d.cts"
   ],
   "angularCompilerOptions": {
     "extendedDiagnostics": {

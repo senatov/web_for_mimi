@@ -65,8 +65,10 @@ export class PageMetadataService {
                                         continue;
                                 }
 
+                                const minimumMacOS = navigatorMinimumMacOS(version);
+                                if (minimumMacOS === null) return;
                                 data['softwareVersion'] = version.replace(/^v/, '');
-                                data['softwareRequirements'] = `macOS ${navigatorMinimumMacOS(version)} or newer`;
+                                data['softwareRequirements'] = `macOS ${minimumMacOS} or newer`;
                                 data['downloadUrl'] = downloadUrl;
                                 if (datePublished) {
                                         data['datePublished'] = datePublished.slice(0, 10);

@@ -32,14 +32,14 @@ function handler(req, res) {
     };
 
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
-    res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=300');
+    res.setHeader('Cache-Control', 'no-store');
     res.setHeader('X-Robots-Tag', 'noindex, nofollow');
     res.status(404).json(body);
 }
 
 function getRequestedPath(req) {
     const rawPath = parsePathFromUrl(req.url);
-    if (!rawPath) {
+    if (!rawPath || rawPath.length > 2048 || /[\u0000-\u001f\u007f]/.test(rawPath)) {
         return '/';
     }
     return rawPath.startsWith('/') ? rawPath : `/${rawPath}`;

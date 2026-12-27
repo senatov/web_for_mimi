@@ -321,7 +321,12 @@ export class NavigatorPageComponent implements OnInit, OnDestroy {
                 const releaseDate = release.published_at || release.created_at;
 
                 this.latestVersion = release.tag_name || 'Latest release';
-                this.minimumMacOSVersion = `macOS ${navigatorMinimumMacOS(this.latestVersion)}`;
+                const minimumMacOS = navigatorMinimumMacOS(this.latestVersion);
+                if (minimumMacOS === null) {
+                        this.applyReleaseFallback();
+                        return;
+                }
+                this.minimumMacOSVersion = `macOS ${minimumMacOS}`;
                 this.latestDmgUrl = dmgAsset?.browser_download_url || release.html_url || this.releasesPageUrl;
                 this.latestReleaseUrl = release.html_url || this.releasesPageUrl;
                 this.releaseSummary = extractReleaseSummary(release.body);

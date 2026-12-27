@@ -2,6 +2,9 @@ import {mkdir, readFile, unlink, writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {load} from 'cheerio';
 import trendsScreenshots from '../src/app/pages/trends/trends-screenshots.json' with {type: 'json'};
+import releasePolicy from '../shared/release-policy.cjs';
+
+const {navigatorMacOSRequirement} = releasePolicy;
 
 const outputDirectory = join(process.cwd(), 'dist', 'web-for-mimi');
 const sourcePath = join(outputDirectory, 'index.html');
@@ -13,6 +16,28 @@ const repositories = {
     navigator: 'senatov/MiMiNavigator',
     trends: 'senatov/mimiTrendsIOS'
 };
+
+function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[character]);
+}
+
+function jsonString(value) {
+    return JSON.stringify(String(value)).slice(1, -1).replace(/</g, '\\u003c');
+}
+
+function scriptJson(value) {
+    return JSON.stringify(value).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+}
+
+function githubUrl(value, label) {
+    const url = new URL(value);
+    if (url.protocol !== 'https:' || url.hostname !== 'github.com') {
+        throw new Error(`Invalid ${label} URL`);
+    }
+    return url.href;
+}
 
 function replaceOnce(source, pattern, replacement, label) {
     if (!pattern.test(source)) {
@@ -30,35 +55,70 @@ async function loadLatestRelease(repository) {
         headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
     }
 
-    const response = await fetch(`https://api.github.com/repos/${repository}/releases/latest`, {headers});
+    const response = await fetch(`https://api.github.com/repos/${repository}/releases/latest`, {
+        headers,
+        signal: AbortSignal.timeout(15_000)
+    });
     if (!response.ok) {
         throw new Error(`GitHub returned ${response.status} for ${repository}`);
     }
 
     const release = await response.json();
-    const publishedAt = release.published_at || release.created_at;
-    if (!release.tag_name || !publishedAt) {
+    const publishedAt = release?.published_at || release?.created_at;
+    if (typeof release?.tag_name !== 'string' || !release.tag_name
+        || typeof publishedAt !== 'string' || !/^\d{4}-\d{2}-\d{2}/.test(publishedAt)
+        || Number.isNaN(Date.parse(publishedAt))) {
         throw new Error(`Latest release metadata is incomplete for ${repository}`);
     }
 
+    const assets = Array.isArray(release.assets) ? release.assets.filter(asset =>
+        asset && typeof asset.name === 'string' && typeof asset.browser_download_url === 'string'
+    ) : [];
+    const dmg = assets.find(asset => asset.name.toLowerCase().endsWith('.dmg'));
+    const htmlUrl = githubUrl(release.html_url || `https://github.com/${repository}/releases`, 'release');
+    const downloadUrl = repository === repositories.trends
+        ? dmg?.browser_download_url
+        : dmg?.browser_download_url || htmlUrl;
+    if (!downloadUrl) {
+        throw new Error(`No downloadable Mac release asset for ${repository}`);
+    }
+
     return {
+        tagName: release.tag_name,
         version: release.tag_name.replace(/^v/, ''),
         datePublished: publishedAt.slice(0, 10),
-        downloadUrl: (repository === repositories.trends
-            ? release.assets?.find(asset => asset.name.toLowerCase().endsWith('.dmg'))?.browser_download_url
-            : undefined) || release.html_url || `https://github.com/${repository}/releases`
+        downloadUrl: githubUrl(downloadUrl, 'download'),
+        htmlUrl
     };
 }
 
 function updateNavigatorReleaseMetadata(html, release) {
-    let updated = replaceOnce(html, /("downloadUrl"\s*:\s*)/, `"softwareVersion": "${release.version}",\n            "datePublished": "${release.datePublished}",\n            $1`, 'MiMiNavigator release metadata');
-    const parts = release.version.split('.').map(Number);
-    const finalMacOS26Release = [0, 9, 1, 2];
-    const firstDifference = parts.findIndex((part, index) => part !== finalMacOS26Release[index]);
-    const requiresMacOS27 = parts.length === 4 && parts.every(Number.isInteger)
-        && firstDifference >= 0 && parts[firstDifference] > finalMacOS26Release[firstDifference];
-    updated = replaceOnce(updated, /("softwareRequirements"\s*:\s*)"[^"]*"/, `$1"macOS ${requiresMacOS27 ? 27 : 26} or newer"`, 'MiMiNavigator softwareRequirements');
-    return replaceOnce(updated, /(\"downloadUrl\"\s*:\s*)\"[^\"]*\"/, `$1"${release.downloadUrl}"`, 'MiMiNavigator downloadUrl');
+    const requirement = navigatorMacOSRequirement(release.tagName);
+    if (requirement === null) {
+        throw new Error(`Invalid Navigator release version: ${release.tagName}`);
+    }
+
+    const version = jsonString(release.version);
+    const datePublished = jsonString(release.datePublished);
+    const downloadUrl = jsonString(release.downloadUrl);
+    let updated = replaceOnce(
+        html,
+        /("downloadUrl"\s*:\s*)/,
+        (...args) => `"softwareVersion": "${version}",\n            "datePublished": "${datePublished}",\n            ${args[1]}`,
+        'MiMiNavigator release metadata'
+    );
+    updated = replaceOnce(
+        updated,
+        /("softwareRequirements"\s*:\s*)"[^"]*"/,
+        (...args) => `${args[1]}"macOS ${requirement} or newer"`,
+        'MiMiNavigator softwareRequirements'
+    );
+    return replaceOnce(
+        updated,
+        /(\"downloadUrl\"\s*:\s*)\"[^\"]*\"/,
+        (...args) => `${args[1]}"${downloadUrl}"`,
+        'MiMiNavigator downloadUrl'
+    );
 }
 
 function updateSitemapDate(sitemap, pageUrl, datePublished) {
@@ -101,7 +161,7 @@ const navigatorSnapshot = {
     })),
     structuredData: $navigator('script[type="application/ld+json"]').toArray().map(element => $navigator(element).html())
 };
-const navigatorSnapshotTag = `<script id="navigator-metadata" type="application/json">${JSON.stringify(navigatorSnapshot).replace(/</g, '\\u003c')}</script>`;
+const navigatorSnapshotTag = `<script id="navigator-metadata" type="application/json">${scriptJson(navigatorSnapshot)}</script>`;
 const title = 'mimiTrendsIOS — Stock Market Radar for iPad and Mac';
 const description = 'Explore statistical price-movement signals, compare quotes and inspect disclosed insider purchase plans. An educational market-data demonstration for macOS 27+ and iPad.';
 const imageUrl = 'https://miminavi.tech/images/trends/AppIcon-1024.png';
@@ -152,20 +212,21 @@ const structuredData = {
     author: {'@type': 'Person', name: 'Iakov Senatov', url: 'https://www.linkedin.com/in/iakov-senatov-07060765/'}
 };
 $trends('script[type="application/ld+json"]').remove();
-const structuredDataTag = `<script type="application/ld+json">${JSON.stringify(structuredData)}</script>`;
+const structuredDataTag = `<script type="application/ld+json">${scriptJson(structuredData)}</script>`;
 requiredElement('script[src="/analytics.js"][defer]').before(navigatorSnapshotTag + structuredDataTag);
 const staticFallback = `<main class="seo-static-fallback">
     <h1>mimiTrendsIOS — Stock Market Radar for iPad and Mac</h1>
-    <p>${description}</p>
+    <p>${escapeHtml(description)}</p>
     <p>The radar checks TradingView candidates against EIX observations and completed Yahoo minute candles. Review observed price moves and check announced insider trading plans for selected US tickers. EIX source data are fetched locally, not bundled or redistributed. No orders are placed.</p>
     <p>Choose Settings → Chart links to set the default site. <a href="https://github.com/senatov/mimiTrendsIOS/blob/main/Docs/ChartLinks.md">Read the chart guide</a>.</p>
     <p>The iPad App Store release is in preparation.</p>
-    <p><a href="${trendsRelease.downloadUrl}">Download the Mac release</a> · <a href="https://github.com/senatov/mimiTrendsIOS">View the source code</a></p>
+    <p><a href="${escapeHtml(trendsRelease.downloadUrl)}">Download the Mac release</a> · <a href="https://github.com/senatov/mimiTrendsIOS">View the source code</a></p>
     <nav aria-label="Product pages"><a href="/">MiMiNavigator dual-pane file manager for Mac</a></nav>
 </main>`;
 requiredElement('app-root').html(staticFallback);
 $trends('<meta name="trends-download">').attr('content', trendsRelease.downloadUrl).appendTo('head');
 $trends('<meta name="trends-version">').attr('content', trendsRelease.version).appendTo('head');
+$trends('<meta name="trends-release-url">').attr('content', trendsRelease.htmlUrl).appendTo('head');
 await mkdir(trendsDirectory, {recursive: true});
 await writeFile(trendsPath, $trends.html());
 await unlink(browserShellPath);

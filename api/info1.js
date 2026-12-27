@@ -1,4 +1,5 @@
 const cheerio = require('cheerio');
+const {fetchWithTimeout, readText} = require('./_utils');
 
 const SOURCE_URL = 'https://www.wallstreet-online.de/statistik/top-aktien-performance';
 const PERIODS = {
@@ -52,13 +53,22 @@ function parsePerformancePage(html) {
     return periods;
 }
 
+let pendingPeriodsRequest = null;
+
 async function loadPeriods() {
-    const upstream = await fetch(SOURCE_URL, {
-        signal: AbortSignal.timeout(12000),
-        headers: {'User-Agent': 'Mozilla/5.0 (compatible; MiMiInfo1/1.0)'}
-    });
-    if (!upstream.ok) throw new Error(`Source returned HTTP ${upstream.status}`);
-    return parsePerformancePage(await upstream.text());
+    if (!pendingPeriodsRequest) {
+        pendingPeriodsRequest = (async () => {
+            const upstream = await fetchWithTimeout(SOURCE_URL, {
+                timeoutMs: 12_000,
+                headers: {'User-Agent': 'Mozilla/5.0 (compatible; MiMiInfo1/1.0)'}
+            });
+            if (!upstream.ok) throw new Error(`Source returned HTTP ${upstream.status}`);
+            return parsePerformancePage(await readText(upstream, 2 * 1024 * 1024));
+        })().finally(() => {
+            pendingPeriodsRequest = null;
+        });
+    }
+    return pendingPeriodsRequest;
 }
 
 async function handler(req, res) {
