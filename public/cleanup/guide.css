@@ -20,6 +20,12 @@ html {
     scroll-behavior: smooth
 }
 
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto
+    }
+}
+
 body {
     margin: 0;
     background: linear-gradient(155deg, #eef5fb, #faf8f3 55%, #edf5f9);

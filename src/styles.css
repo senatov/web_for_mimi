@@ -55,6 +55,12 @@ html {
     scroll-padding-top: 76px;
 }
 
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
 @media (max-width: 1040px) {
     html {
         scroll-padding-top: 112px;
@@ -340,35 +346,6 @@ select {
 .release-popover-actions a:first-child:hover {
     background: var(--gd-blue-dark);
     text-decoration: none;
-}
-
-.preview-dialog-panel .mat-mdc-dialog-container,
-.preview-dialog-panel .mat-mdc-dialog-surface {
-    width: 100%;
-    height: 100%;
-    max-width: 100%;
-    max-height: 100%;
-}
-
-.preview-dialog-panel .mat-mdc-dialog-surface {
-    overflow: hidden;
-    border-radius: 14px;
-    background: transparent;
-    box-shadow: 0 24px 80px rgba(0, 0, 0, .35);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .preview-dialog-panel .mat-mdc-dialog-surface {
-        animation: none !important;
-    }
-}
-
-.preview-dialog-backdrop {
-    background: rgba(10, 20, 34, 0.72);
-}
-
-body.p-overflow-hidden .site-header {
-    z-index: 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {

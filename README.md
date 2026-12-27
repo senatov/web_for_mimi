@@ -33,16 +33,24 @@ not claims about the published DMG. See the application's staged improvement pla
 
 ## Run locally
 
+Requires Node 24 (see `.nvmrc`) and npm 11 or newer.
+
 ```bash
-npm install
+npm ci
+npm test
 npm start
 ```
+
+Localhost release and commit requests use GitHub directly. Production uses the Vercel `/api` functions.
 
 ## Build
 
 ```bash
 npm run build
+npm run build:production
 ```
+
+`build:production` fetches current release metadata from GitHub and therefore needs network access. Set `GITHUB_TOKEN` in the deployment environment if unauthenticated GitHub rate limits are a concern. `SITE_URL` can override the canonical origin used by `npm run notify:indexnow`.
 
 The portal's `package.json` version is independent of the application release. Increment it with
 `npm version patch --no-git-tag-version` when publishing portal changes. The mimiTrendsIOS app version is advanced by its release

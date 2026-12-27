@@ -33,6 +33,10 @@ export class GitHubService {
         private readonly latestReleaseUrl = '/api/github/release';
         private readonly publicLatestReleaseUrl = 'https://api.github.com/repos/senatov/MiMiNavigator/releases/latest';
         private readonly recentCommitsUrl = '/api/github/commits';
+        private readonly repositories = {
+                navigator: 'senatov/MiMiNavigator',
+                trendsios: 'senatov/mimiTrendsIOS'
+        } as const;
         private readonly requestHeaders: HeadersInit = {
                 Accept: 'application/vnd.github+json'
         };
@@ -64,7 +68,7 @@ export class GitHubService {
 
         async loadRecentCommits(project: 'navigator' | 'trendsios' = 'navigator'): Promise<RecentCommitViewModel[]> {
                 try {
-                        const response = await fetch(`${this.recentCommitsUrl}?project=${project}`);
+                        const response = await fetch(this.resolveRecentCommitsUrl(project));
 
                         if (!response.ok) {
                                 this.logRecentCommitsError(`Commits endpoint failed with status ${response.status}`);
@@ -177,13 +181,20 @@ export class GitHubService {
 
 
 
-        private resolveLatestReleaseUrl(project: 'navigator' | 'trendsios'): string {
-                if (typeof window === 'undefined') {
-                        return `${this.latestReleaseUrl}?project=${project}&channel=latest`;
-                }
+        private isLocalhost(): boolean {
+                return typeof window !== 'undefined'
+                    && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+        }
 
-                const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-                if (!isLocalhost) {
+        private resolveRecentCommitsUrl(project: 'navigator' | 'trendsios'): string {
+                if (this.isLocalhost()) {
+                        return `https://api.github.com/repos/${this.repositories[project]}/commits?per_page=18`;
+                }
+                return `${this.recentCommitsUrl}?project=${project}`;
+        }
+
+        private resolveLatestReleaseUrl(project: 'navigator' | 'trendsios'): string {
+                if (!this.isLocalhost()) {
                         return `${this.latestReleaseUrl}?project=${project}&channel=latest`;
                 }
 

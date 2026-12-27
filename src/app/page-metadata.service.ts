@@ -30,7 +30,7 @@ export class PageMetadataService {
         private readonly navigatorCanonical = this.embeddedNavigator?.canonical ?? this.document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href ?? 'https://miminavi.tech/';
         private readonly navigatorFavicon = this.embeddedNavigator?.favicon ?? this.document.querySelector<HTMLLinkElement>('link[rel="icon"]')?.getAttribute('href') ?? '/favicon.ico';
         private readonly navigatorMeta = this.embeddedNavigator?.meta ?? this.captureMeta();
-        private readonly navigatorStructuredData = this.embeddedNavigator?.structuredData ?? Array.from(
+        private navigatorStructuredData = this.embeddedNavigator?.structuredData ?? Array.from(
             this.document.querySelectorAll<HTMLScriptElement>('script[type="application/ld+json"]')
         ).map(element => element.text);
 
@@ -73,7 +73,10 @@ export class PageMetadataService {
                                 if (datePublished) {
                                         data['datePublished'] = datePublished.slice(0, 10);
                                 }
-                                element.text = JSON.stringify(data);
+                                element.text = JSON.stringify(data).replace(/</g, '\\u003c');
+                                this.navigatorStructuredData = Array.from(
+                                    this.document.querySelectorAll<HTMLScriptElement>('script[type="application/ld+json"]')
+                                ).map(script => script.text);
                                 return;
                         } catch {
                                 // Ignore unrelated or malformed structured-data blocks.

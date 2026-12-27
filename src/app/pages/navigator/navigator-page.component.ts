@@ -80,6 +80,7 @@ export class NavigatorPageComponent implements OnInit, OnDestroy {
         protected minimumMacOSVersion = 'macOS 27';
         protected readonly linkedInProfileUrl = 'https://www.linkedin.com/in/iakov-senatov-07060765/';
         protected recentCommits: RecentCommitViewModel[] = [];
+        protected recentCommitsLoading = true;
         protected readonly highlightGroups = [
                 {id: 'hero-product-details-title', title: 'Product details', cards: productDetailCards, proof: true},
                 {id: 'hero-core-tools-title', title: 'Core tools', cards: coreToolCards, proof: false}
@@ -391,6 +392,7 @@ export class NavigatorPageComponent implements OnInit, OnDestroy {
 
         private async loadRecentCommits(): Promise<void> {
                 this.recentCommits = await this.gitHubService.loadRecentCommits();
+                this.recentCommitsLoading = false;
                 this.cdr.markForCheck();
         }
 

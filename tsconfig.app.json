@@ -12,13 +12,5 @@
     "src/**/*.d.ts",
     "shared/**/*.d.ts",
     "shared/**/*.d.cts"
-  ],
-  "angularCompilerOptions": {
-    "extendedDiagnostics": {
-      "checks": {
-        "nullishCoalescingNotNullable": "suppress",
-        "optionalChainNotNullable": "suppress"
-      }
-    }
-  }
+  ]
 }

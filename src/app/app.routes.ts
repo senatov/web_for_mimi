@@ -21,6 +21,8 @@ export const routes: Routes = [
         },
         {
                 path: '**',
-                redirectTo: ''
+                title: 'Page not found',
+                loadComponent: () => import('./not-found.component')
+                    .then(module => module.NotFoundComponent)
         }
 ];

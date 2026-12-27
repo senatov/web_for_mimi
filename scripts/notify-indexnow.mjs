@@ -10,6 +10,7 @@ if (urls.length === 0) throw new Error('No URLs found in the sitemap.');
 
 const response = await fetch('https://api.indexnow.org/indexnow', {
     method: 'POST',
+    signal: AbortSignal.timeout(15_000),
     headers: {'Content-Type': 'application/json; charset=utf-8'},
     body: JSON.stringify({
         host: new URL(siteUrl).host,

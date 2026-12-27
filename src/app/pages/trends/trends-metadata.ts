@@ -1,16 +1,28 @@
 import screenshots from './trends-screenshots.json';
 
-
-
 const pageUrl = 'https://miminavi.tech/mimitrendsios';
 export const trendsRepositoryUrl = 'https://github.com/senatov/mimiTrendsIOS';
 const iconUrl = 'https://miminavi.tech/images/trends/AppIcon-1024.png';
 const title = 'mimiTrendsIOS — Stock Market Radar for iPad and Mac';
 const description = 'Explore statistical price-movement signals, compare quotes and inspect disclosed insider purchase plans. An educational market-data demonstration for macOS 27+ and iPad.';
 
+function readObject(element: HTMLScriptElement): Record<string, unknown> {
+        try {
+                const value: unknown = JSON.parse(element.text);
+                return value && typeof value === 'object' && !Array.isArray(value)
+                    ? value as Record<string, unknown>
+                    : {};
+        } catch {
+                return {};
+        }
+}
 
-
-export function applyTrendsMetadata(document: Document, latestVersion: string, latestDmgUrl: string): void {
+export function applyTrendsMetadata(
+        document: Document,
+        latestVersion: string,
+        latestDmgUrl: string,
+        datePublished?: string
+): void {
         document.title = title;
         const metas: Array<['name' | 'property', string, string]> = [
                 ['name', 'description', description],
@@ -35,10 +47,25 @@ export function applyTrendsMetadata(document: Document, latestVersion: string, l
         }
         document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.setAttribute('href', pageUrl);
         document.querySelector<HTMLLinkElement>('link[rel="icon"]')?.setAttribute('href', '/images/trends/AppIcon-1024.png');
-        document.querySelectorAll('script[type="application/ld+json"]').forEach(element => element.remove());
-        const structuredData = document.createElement('script');
-        structuredData.type = 'application/ld+json';
-        structuredData.text = JSON.stringify({
+
+        const scripts = Array.from(document.querySelectorAll<HTMLScriptElement>('script[type="application/ld+json"]'));
+        let structuredDataElement = scripts.find(element => {
+                const data = readObject(element);
+                return data['@type'] === 'SoftwareApplication' && data['name'] === 'mimiTrendsIOS';
+        });
+        const existing = structuredDataElement ? readObject(structuredDataElement) : {};
+
+        if (!structuredDataElement) {
+                structuredDataElement = document.createElement('script');
+                structuredDataElement.type = 'application/ld+json';
+                document.head.appendChild(structuredDataElement);
+        }
+        for (const element of scripts) {
+                if (element !== structuredDataElement) element.remove();
+        }
+
+        const structuredData = {
+                ...existing,
                 '@context': 'https://schema.org',
                 '@type': 'SoftwareApplication',
                 name: 'mimiTrendsIOS',
@@ -46,6 +73,7 @@ export function applyTrendsMetadata(document: Document, latestVersion: string, l
                 operatingSystem: ['iPadOS', 'macOS'],
                 softwareRequirements: 'macOS 27 or newer for the downloadable DMG',
                 ...(latestVersion === 'Latest release' ? {} : {softwareVersion: latestVersion}),
+                ...(datePublished ? {datePublished: datePublished.slice(0, 10)} : {}),
                 url: pageUrl,
                 downloadUrl: latestDmgUrl,
                 codeRepository: trendsRepositoryUrl,
@@ -53,6 +81,9 @@ export function applyTrendsMetadata(document: Document, latestVersion: string, l
                 screenshot: screenshots.map(screenshot => `https://miminavi.tech${screenshot.src}`),
                 programmingLanguage: 'Swift',
                 description
-        });
-        document.head.appendChild(structuredData);
+        };
+        structuredDataElement.text = JSON.stringify(structuredData)
+            .replace(/</g, '\\u003c')
+            .replace(/\u2028/g, '\\u2028')
+            .replace(/\u2029/g, '\\u2029');
 }

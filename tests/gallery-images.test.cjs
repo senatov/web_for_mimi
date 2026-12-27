@@ -1,4 +1,4 @@
-const {load} = require('cheerio');
+const {load} = require('../scripts/html-parser.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -35,7 +35,7 @@ test('Navigator gallery dimensions match the PNG files', () => {
         .map(([, file, width, height]) => [file, width, height]);
     checkImages(images);
     const galleryFiles = fs.readdirSync(path.join(root, 'public/images/navigator/gallery'))
-        .filter(file => /^\d+\.png$/.test(file) && file !== '000.png')
+        .filter(file => /^\d+\.png$/.test(file))
         .map(file => `navigator/gallery/${file}`).sort();
     assert.deepEqual(images.map(([file]) => file).sort(), galleryFiles, 'all published Navigator screenshots appear in the gallery');
 });

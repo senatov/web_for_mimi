@@ -1,4 +1,4 @@
-const cheerio = require('cheerio');
+const {parse} = require('node-html-parser');
 const {fetchWithTimeout, readText} = require('./_utils');
 
 const SOURCE_URL = 'https://www.wallstreet-online.de/statistik/top-aktien-performance';
@@ -17,32 +17,34 @@ function germanNumber(value) {
 }
 
 function parsePerformancePage(html) {
-    const $ = cheerio.load(html);
+    const root = parse(html);
     const periods = {};
 
     for (const [period, className] of Object.entries(PERIODS)) {
         const stocks = [];
-        $(`.tabpane.${className} table.t-data tbody tr`).each((_, row) => {
-            const cells = $(row).children('td');
-            if (cells.length < 9) return; // The source also has mobile-only detail rows.
+        const rows = root.querySelectorAll(`.tabpane.${className} table.t-data tbody tr`);
+        for (const row of rows) {
+            const cells = row.children.filter(cell => cell.tagName === 'TD');
+            if (cells.length < 9) continue; // The source also has mobile-only detail rows.
 
-            const nameLink = cells.eq(2).find('a[href^="/aktien/"]').first();
-            const rank = Number.parseInt(cells.eq(0).text().trim(), 10);
-            const name = nameLink.text().trim();
-            if (!name || !Number.isInteger(rank)) return;
+            const nameLink = cells[2].querySelectorAll('a')
+                .find(link => link.getAttribute('href')?.startsWith('/aktien/'));
+            const rank = Number.parseInt(cells[0].text.trim(), 10);
+            const name = nameLink?.text.trim() || '';
+            if (!name || !Number.isInteger(rank)) continue;
 
             stocks.push({
                 rank,
                 name,
-                url: new URL(nameLink.attr('href'), SOURCE_URL).href,
-                isNew: cells.eq(1).text().includes('Neu!'),
-                price: germanNumber(cells.eq(3).text()),
-                performance1dPercent: germanNumber(cells.eq(4).text()),
-                performance7dPercent: germanNumber(cells.eq(7).text()),
-                performance30dPercent: germanNumber(cells.eq(6).text()),
-                performance1yPercent: germanNumber(cells.eq(8).text())
+                url: new URL(nameLink.getAttribute('href'), SOURCE_URL).href,
+                isNew: cells[1].text.includes('Neu!'),
+                price: germanNumber(cells[3].text),
+                performance1dPercent: germanNumber(cells[4].text),
+                performance7dPercent: germanNumber(cells[7].text),
+                performance30dPercent: germanNumber(cells[6].text),
+                performance1yPercent: germanNumber(cells[8].text)
             });
-        });
+        }
 
         if (stocks.length === 0) {
             throw new Error(`Missing source table: ${period}`);

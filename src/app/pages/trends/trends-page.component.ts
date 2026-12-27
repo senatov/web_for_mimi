@@ -56,6 +56,7 @@ export class TrendsPageComponent implements OnInit, AfterViewInit, OnDestroy {
         protected latestDmgUrl = this.releasesUrl;
         protected latestReleaseUrl = this.releasesUrl;
         protected recentCommits: RecentCommitViewModel[] = [];
+        protected recentCommitsLoading = true;
         protected releaseCommits: ReleaseCommit[] = [];
         private readonly gitHubService = inject(GitHubService);
         private readonly cdr = inject(ChangeDetectorRef);
@@ -71,10 +72,11 @@ export class TrendsPageComponent implements OnInit, AfterViewInit, OnDestroy {
         ngOnInit(): void {
                 const download = this.document.querySelector<HTMLMetaElement>('meta[name="trends-download"]')?.content;
                 const version = this.document.querySelector<HTMLMetaElement>('meta[name="trends-version"]')?.content;
+                const releaseUrl = this.document.querySelector<HTMLMetaElement>('meta[name="trends-release-url"]')?.content;
                 if (download && version) {
                         this.latestDmgUrl = download;
                         this.latestVersion = version;
-                        this.latestReleaseUrl = `${this.releasesUrl}/tag/${version}`;
+                        this.latestReleaseUrl = releaseUrl || `${this.releasesUrl}/tag/${version}`;
                 }
                 applyTrendsMetadata(this.document, this.latestVersion, this.latestDmgUrl);
                 void Promise.all([this.loadRelease(), this.loadCommits()]);
@@ -167,7 +169,7 @@ export class TrendsPageComponent implements OnInit, AfterViewInit, OnDestroy {
                         this.releaseCommits = parseReleaseCommits(release.body || '');
                         const publishedAt = release.published_at || release.created_at;
                         if (publishedAt) this.latestReleaseDate = this.gitHubService.formatReleaseDate(publishedAt);
-                        applyTrendsMetadata(this.document, this.latestVersion, this.latestDmgUrl);
+                        applyTrendsMetadata(this.document, this.latestVersion, this.latestDmgUrl, publishedAt);
                 }
                 this.cdr.markForCheck();
         }
@@ -176,6 +178,7 @@ export class TrendsPageComponent implements OnInit, AfterViewInit, OnDestroy {
 
         private async loadCommits(): Promise<void> {
                 this.recentCommits = await this.gitHubService.loadRecentCommits('trendsios');
+                this.recentCommitsLoading = false;
                 this.cdr.markForCheck();
         }
 }

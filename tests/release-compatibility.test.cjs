@@ -97,7 +97,7 @@ test('a delayed install sees the latest published release without serving a cach
 
 test('Navigator installation guidance and verification link follow the latest release', () => {
     const {readFileSync} = require('node:fs');
-    const {load} = require('cheerio');
+    const {load} = require('../scripts/html-parser.cjs');
     const read = path => readFileSync(require.resolve('../' + path), 'utf8');
     const fallback = read('src/index.html');
     assert.match(fallback, /"downloadUrl"\s*:\s*"https:\/\/github\.com\/senatov\/MiMiNavigator\/releases\/latest"/);
@@ -112,7 +112,7 @@ test('Navigator installation guidance and verification link follow the latest re
 
 test('Trends release documentation separates plans, price events and on-device EIX data', () => {
     const {readFileSync} = require('node:fs');
-    const {load} = require('cheerio');
+    const {load} = require('../scripts/html-parser.cjs');
     const page = load(readFileSync(require.resolve('../src/app/pages/trends/trends-page.component.html'), 'utf8'));
     const features = page('#features').text();
     const methods = page('#methods').text();

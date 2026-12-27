@@ -18,12 +18,13 @@
                     <div class="hero-actions">
                         <ng-container *ngTemplateOutlet="macDownload"/>
                         <button (click)="releasePopover.toggle($event)" aria-label="Show what changed in the latest release"
+                                aria-haspopup="dialog" [attr.aria-expanded]="releasePopover.overlayVisible()"
                                 class="button button-secondary" type="button">What's new</button>
                         <a [routerLink]="['/mimitrendsios']" class="button button-secondary" fragment="preview">View screenshots</a>
                         <a [routerLink]="['/mimitrendsios']" class="button button-secondary" fragment="methods">Radar methods</a>
                     </div>
                     <p class="hero-download-note">Signed and notarized Mac DMG</p>
-                    <p-popover #releasePopover aria-label="Latest release highlights" styleClass="release-popover-panel">
+                    <p-popover #releasePopover [ariaLabel]="'Latest release highlights'" styleClass="release-popover-panel">
                         <div class="release-popover-content">
                             <div class="release-popover-header">
                                 <span>Latest release</span>
@@ -44,7 +45,7 @@
                                 <p>See the latest release on GitHub for details.</p>
                             }
                             <div class="release-popover-actions">
-                                <a (click)="releasePopover.hide()" [routerLink]="['/mimitrendsios']" fragment="download">Full release notes</a>
+                                <a (click)="releasePopover.hide()" [routerLink]="['/mimitrendsios']" fragment="release-changes">Full release notes</a>
                             </div>
                         </div>
                     </p-popover>
@@ -58,14 +59,14 @@
                     <div class="trends-gallery-intro">
                         <h2 id="trends-preview-title">Mac preview · Development build</h2>
                     </div>
-                    <div aria-label="mimiTrendsIOS screenshot gallery" class="trends-gallery" id="trends-gallery">
+                    <div aria-label="mimiTrendsIOS screenshot gallery" class="trends-gallery" id="trends-gallery" role="region">
                         <swiper-container #gallery aria-label="Screenshots" class="trends-gallery-track" init="false">
                             @for (screenshot of screenshots; track screenshot.src; let index = $index) {
                                 <swiper-slide [style.--native-width.px]="nativeWidth(screenshot.width)">
                                     <a [attr.aria-label]="'Open ' + screenshot.title + ' full size'"
                                        [attr.data-pswp-height]="screenshot.height" [attr.data-pswp-width]="screenshot.width"
                                        [href]="screenshot.src"
-                                       class="trends-gallery-image" target="_blank">
+                                       class="trends-gallery-image" target="_blank" rel="noopener noreferrer">
                                         <img [alt]="screenshot.alt" [attr.fetchpriority]="index === 0 ? 'high' : 'auto'"
                                              [attr.height]="screenshot.height"
                                              [attr.loading]="index === 0 ? 'eager' : 'lazy'" [attr.width]="screenshot.width"
@@ -78,7 +79,7 @@
                                 </swiper-slide>
                             }
                         </swiper-container>
-                        <div aria-label="Gallery controls" class="trends-gallery-controls">
+                        <div aria-label="Gallery controls" role="group" class="trends-gallery-controls">
                             <button (click)="previousScreenshot()" [disabled]="activeScreenshot === 0" aria-label="Previous screenshot"
                                     type="button"><span aria-hidden="true" class="gallery-direction">‹</span>
                             </button>
@@ -89,7 +90,7 @@
                                     type="button"><span aria-hidden="true" class="gallery-direction">›</span>
                             </button>
                         </div>
-                        <div aria-label="Choose screenshot" class="trends-gallery-dots">
+                        <div aria-label="Choose screenshot" role="group" class="trends-gallery-dots">
                             @for (screenshot of screenshots; track screenshot.src; let index = $index) {
                                 <button (click)="showScreenshot(index)"
                                         [attr.aria-current]="activeScreenshot === index ? 'true' : null"
@@ -136,8 +137,10 @@
                     <div class="commit-feed-scroller">
                         <h3 class="release-feed-title">Development activity</h3>
                         <p class="release-feed-note">These recent commits may be newer than the downloadable build.</p>
-                        <div aria-label="Recent mimiTrendsIOS commits" class="commit-list" role="list">
-                            @if (recentCommits.length) {
+                        <div aria-label="Recent mimiTrendsIOS commits" class="commit-list" role="group">
+                            @if (recentCommitsLoading) {
+                                <div class="commit-feed-empty" role="status">Loading recent commits…</div>
+                            } @else if (recentCommits.length) {
                                 @for (commit of recentCommits; track trackCommit($index, commit)) {
                                     <a [attr.title]="commit.message" [href]="commit.url" class="commit-item" rel="noopener noreferrer"
                                        target="_blank">

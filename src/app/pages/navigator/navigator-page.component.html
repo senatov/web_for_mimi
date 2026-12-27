@@ -63,12 +63,12 @@
                 </p>
             </div>
 
-            <div aria-label="MiMiNavigator screenshot gallery" class="hero-visual">
+            <div aria-label="MiMiNavigator screenshot gallery" class="hero-visual" role="region">
                 <section aria-label="MiMiNavigator screenshots" class="trends-hero-gallery" id="preview">
                     <div class="trends-gallery-intro">
                         <h2>A look inside MiMiNavigator</h2>
                     </div>
-                    <div aria-label="MiMiNavigator screenshot gallery" class="trends-gallery navigator-gallery">
+                    <div aria-label="MiMiNavigator screenshot gallery" class="trends-gallery navigator-gallery" role="region">
                         <swiper-container #gallery aria-label="Screenshots" class="trends-gallery-track" init="false">
                             @for (img of heroGalleryImages; track img.itemImageSrc; let index = $index) {
                                 <swiper-slide [style.--native-width.px]="img.width / displayPixelRatio">
@@ -88,7 +88,7 @@
                                 </swiper-slide>
                             }
                         </swiper-container>
-                        <div aria-label="Gallery controls" class="trends-gallery-controls">
+                        <div aria-label="Gallery controls" role="group" class="trends-gallery-controls">
                             <button (click)="showPreviousHeroGalleryImage($event)" [disabled]="heroCarouselIndex === 0" aria-label="Previous screenshot"
                                     type="button"><span aria-hidden="true" class="gallery-direction">‹</span>
                             </button>
@@ -97,7 +97,7 @@
                                     aria-label="Next screenshot"
                                     type="button"><span aria-hidden="true" class="gallery-direction">›</span></button>
                         </div>
-                        <div aria-label="Choose screenshot" class="trends-gallery-dots">
+                        <div aria-label="Choose screenshot" role="group" class="trends-gallery-dots">
                             @for (img of heroGalleryImages; track img.itemImageSrc; let index = $index) {
                                 <button (click)="selectHeroGalleryImage(index)" [attr.aria-current]="heroCarouselIndex === index ? 'true' : null"
                                         [attr.aria-label]="'Show ' + img.title"
@@ -121,8 +121,10 @@
                         <h3 class="release-feed-title">Development activity · <a href="/whats-new">Last 30 days</a></h3>
                         <p class="release-feed-note">Recent commits may include changes not yet included in the downloadable
                             release.</p>
-                        <div aria-label="Recent MiMiNavigator commits" class="commit-list" role="list">
-                            @if (recentCommits.length > 0) {
+                        <div aria-label="Recent MiMiNavigator commits" class="commit-list" role="group">
+                            @if (recentCommitsLoading) {
+                                <div class="commit-feed-empty" role="status">Loading recent commits…</div>
+                            } @else if (recentCommits.length > 0) {
                                 <a *ngFor="let commit of recentCommits; trackBy: trackRecentCommit"
                                    [attr.title]="commit.message"
                                    [href]="commit.url"

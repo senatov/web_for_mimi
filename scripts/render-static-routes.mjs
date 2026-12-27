@@ -1,6 +1,8 @@
 import {mkdir, readFile, unlink, writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
-import {load} from 'cheerio';
+import htmlParser from './html-parser.cjs';
+
+const {load} = htmlParser;
 import trendsScreenshots from '../src/app/pages/trends/trends-screenshots.json' with {type: 'json'};
 import releasePolicy from '../shared/release-policy.cjs';
 
@@ -29,6 +31,12 @@ function jsonString(value) {
 
 function scriptJson(value) {
     return JSON.stringify(value).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+}
+
+async function readJson(response) {
+    const text = await response.text();
+    if (text.length > 2 * 1024 * 1024) throw new Error('GitHub response is too large');
+    return JSON.parse(text);
 }
 
 function githubUrl(value, label) {
@@ -63,7 +71,7 @@ async function loadLatestRelease(repository) {
         throw new Error(`GitHub returned ${response.status} for ${repository}`);
     }
 
-    const release = await response.json();
+    const release = await readJson(response);
     const publishedAt = release?.published_at || release?.created_at;
     if (typeof release?.tag_name !== 'string' || !release.tag_name
         || typeof publishedAt !== 'string' || !/^\d{4}-\d{2}-\d{2}/.test(publishedAt)
@@ -121,6 +129,19 @@ function updateNavigatorReleaseMetadata(html, release) {
     );
 }
 
+function applyNavigatorStaticFallbacks(html, release) {
+    const commitsUrl = `https://github.com/${repositories.navigator}/commits/main`;
+    return html
+        .replace(
+            'Loading recent commits…',
+            `Recent commits are available <a href="${escapeHtml(commitsUrl)}" target="_blank" rel="noopener noreferrer">on GitHub</a>.`
+        )
+        .replace(
+            'Release changes are loading.',
+            `Release notes are available <a href="${escapeHtml(release.htmlUrl)}" target="_blank" rel="noopener noreferrer">on GitHub</a>.`
+        );
+}
+
 function updateSitemapDate(sitemap, pageUrl, datePublished) {
     const escapedUrl = pageUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     return replaceOnce(
@@ -138,6 +159,7 @@ const [navigatorRelease, trendsRelease] = await Promise.all([
 
 let navigatorHtml = await readFile(sourcePath, 'utf8');
 navigatorHtml = updateNavigatorReleaseMetadata(navigatorHtml, navigatorRelease);
+navigatorHtml = applyNavigatorStaticFallbacks(navigatorHtml, navigatorRelease);
 await writeFile(sourcePath, navigatorHtml);
 
 let sitemap = await readFile(sitemapPath, 'utf8');
