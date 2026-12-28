@@ -343,9 +343,9 @@
             </div>
             <p-divider></p-divider>
             <div class="prime-workflow-grid">
-                <p-card header="Find" subheader="Names, metadata and document content">
-                    <p>Search ordinary files, PDF and Microsoft Office content, archives, large forgotten items, empty folders, and
-                        application leftovers.</p>
+                <p-card header="Find" subheader="Mac file search by name, metadata, or content">
+                    <p>Search inside PDF and Microsoft Office documents, find files in archives, and locate large files, empty
+                        folders, and application leftovers.</p>
                     <p-tag severity="success" value="Actionable results"></p-tag>
                     <ng-container
                             *ngTemplateOutlet="textTip; context: {title: 'Find', text: 'Switch from name matching to content search when you know a phrase from a document.'}"/>
@@ -377,13 +377,13 @@
                 <div>
                     <span class="development-update-kicker">Feature guides</span>
                     <h3>Photo metadata, media conversion, Cleanup, and cloud sharing</h3>
-                    <p>Restore photo creation dates from EXIF, add GPS locations to Finder Comments, and batch convert HEIC images with
-                        metadata.</p>
+                    <p>Convert video, audio, and images offline on Mac. Batch convert HEIC to JPEG or PNG with EXIF metadata,
+                        restore photo creation dates, and add GPS locations to Finder Comments.</p>
                 </div>
                 <nav aria-label="MiMiNavigator feature guides">
                     <a href="/photo-metadata">Photo EXIF dates, GPS and batch HEIC conversion ↗</a>
-                    <a href="/cleanup">Mac Cleanup and local AI ↗</a>
-                    <a href="/media-converter">Media converter for macOS ↗</a>
+                    <a href="/cleanup">Mac disk cleanup and local AI ↗</a>
+                    <a href="/media-converter">Offline video, audio, and image converter ↗</a>
                     <a href="/share-link">Google Drive and Dropbox share links ↗</a>
                 </nav>
             </div>
@@ -643,25 +643,30 @@
                 </article>
 
                 <article class="faq-item">
-                    <h3>Does Cleanup delete files automatically?</h3>
-                    <p>No. The automatic scan gradually adds suggestions from eligible local locations to the Cleanup tab. You select
-                        what to remove; duplicate groups retain at least one copy, and the app checks candidates again before moving
-                        them to Trash. Apple Intelligence can review possible app leftovers. You can also
-                        <a href="/cleanup/#local-ai-heading">choose a local model</a> such as Qwen3 and
-                        <a href="/cleanup/#diagnostics-heading">inspect memory, cache usage and missing service executables</a>.</p>
-                    <ng-container
-                            *ngTemplateOutlet="textTip; context: {title: 'Does Cleanup delete files automatically?', text: 'Review duplicates as a group and choose which copy to keep before confirming.'}"/>
+                    <h3>Can I search files on my Mac by their contents?</h3>
+                    <p>Yes. Open Find Files to search by name or metadata, look for text inside PDF and Microsoft Office
+                        documents, or find files inside archives. You can also use Find Files to locate large files and empty folders.</p>
                 </article>
 
                 <article class="faq-item">
-                    <h3>Which remote and cloud connections are supported?</h3>
-                    <p>Open SFTP, FTP, WebDAV and S3 connections inside a panel. Network Neighborhood discovers SMB and AFP shares. Device profiles distinguish
-                        cached observations from live results. S3 supports copying only, with uploads up to 5 GB per object.
-                        Share+Link supports Google
-                        Drive, Dropbox, and optional Cloudflare R2 media uploads. <a href="/share-link">See how Share+Link works</a>.
+                    <h3>How can I free up disk space on my Mac?</h3>
+                    <p>Open <a href="/cleanup">Mac disk cleanup</a> to review duplicate files, old installers, temporary files,
+                        and possible app leftovers. You choose what goes to Trash, and Cleanup keeps at least one copy in each
+                        duplicate group. For app leftovers, use Apple Intelligence or
+                        <a href="/cleanup#local-ai-heading">connect a local AI model</a> through Ollama, LM Studio, or llama.cpp.</p>
+                    <ng-container
+                            *ngTemplateOutlet="textTip; context: {title: 'How can I free up disk space on my Mac?', text: 'Review duplicates as a group and choose which copy to keep before confirming.'}"/>
+                </article>
+
+                <article class="faq-item">
+                    <h3>Can I use MiMiNavigator as an SFTP client for Mac?</h3>
+                    <p>Yes. Browse an SFTP server in one pane and keep a local folder open in the other for file transfers.
+                        You can also browse FTP and WebDAV servers, copy files to and from S3, and discover SMB and AFP
+                        shares in Network Neighborhood. S3 uploads support up to 5 GB per object.
+                        <a href="/share-link">Share+Link</a> supports Google Drive, Dropbox, and optional Cloudflare R2 media uploads.
                     </p>
                     <ng-container
-                            *ngTemplateOutlet="textTip; context: {title: 'Which remote and cloud connections are supported?', text: 'Follow SFTP folder links in the current panel. If a saved server is unavailable, you can return to a previous local folder.'}"/>
+                            *ngTemplateOutlet="textTip; context: {title: 'Can I use MiMiNavigator as an SFTP client for Mac?', text: 'Follow SFTP folder links in the current panel. If a saved server is unavailable, you can return to a previous local folder.'}"/>
                 </article>
 
                 <article class="faq-item faq-item-installation">
