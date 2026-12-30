@@ -81,8 +81,9 @@ zsh Scripts/build_debug.zsh</code></pre>
         <pre><code>asset=$(gh api repos/senatov/MiMiNavigator/releases/latest --jq '.assets[] | select(.name | endswith(".dmg")) | .name')
 gh api repos/senatov/MiMiNavigator/releases/latest --jq '.assets[] | select(.name | endswith(".dmg")) | .digest'
 shasum -a 256 "$asset"
+xcrun stapler validate "$asset"
 spctl --assess --type open --context context:primary-signature --verbose=2 "$asset"</code></pre>
-        <p>Compare the local checksum with the GitHub asset digest if supplied. Gatekeeper should report an accepted image from a notarized Developer ID. If the latest release has changed since your download, use the matching version's release rather than comparing different builds.</p>
+        <p>Compare the local checksum with the GitHub asset digest if supplied. Stapler should confirm that the notarization ticket is attached to the downloaded image. Gatekeeper should report an accepted image from a notarized Developer ID. If the latest release has changed since your download, use the matching version's release rather than comparing different builds.</p>
     </section>
     <section aria-labelledby="dependencies">
         <h2 id="dependencies">Dependencies and licenses</h2>
