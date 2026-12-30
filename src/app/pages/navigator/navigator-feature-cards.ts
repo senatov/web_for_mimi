@@ -74,7 +74,7 @@ export const coreToolCards: HighlightCard[] = [
                 title: 'Remote servers',
                 icon: 'dns',
                 emoji: '🛰️',
-                description: 'Browse SFTP, FTP, WebDAV and S3 alongside local folders. Check the last observation and saved connections in a network device profile.',
+                description: 'Browse SFTP, FTP, WebDAV and S3 alongside local folders. Use the Connections menu to check session status, retry a failed connection or disconnect.',
                 commitUrl: navigatorCommit
         },
         {

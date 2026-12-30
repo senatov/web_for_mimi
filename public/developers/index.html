@@ -66,6 +66,14 @@ zsh Scripts/build_debug.zsh</code></pre>
         <a href="https://github.com/senatov/MiMiNavigator/blob/master/GUI/Docs/Binary_Packages.md">Read the binary package distribution
             guide</a>
     </section>
+    <section aria-labelledby="runtime-diagnostics">
+        <h2 id="runtime-diagnostics">Investigate folder totals and interface delays</h2>
+        <p>Reproduce the issue and note the time, build number and affected panel. Check the current process log on the same Mac.</p>
+        <pre><code>grep -F -e '[DirectorySizeService]' -e '[Responsiveness]' /private/tmp/MiMiNavigator.log | tail -60</code></pre>
+        <p>For a low folder total, look for a skipped directory. A metadata lookup can fail even when the fallback still finds the file size.</p>
+        <p>For a pause, match the incident identifier across the delay, stack sample and recovery. Memory and thread timers may overlap the pause. Check the main-thread stack to see where the app was waiting.</p>
+        <p>Review paths and server names before sharing excerpts. The <a href="https://github.com/senatov/MiMiNavigator/blob/master/GUI/Docs/Diagnostics.md">runtime diagnostics guide</a> explains sampling limits and where to find local reports.</p>
+    </section>
     <section aria-labelledby="verify-download">
         <h2 id="verify-download">Verify the current installer</h2>
         <p>Download the DMG from the <a href="https://github.com/senatov/MiMiNavigator/releases/latest">latest published release</a>
